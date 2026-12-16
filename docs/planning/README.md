@@ -1,4 +1,4 @@
-# 项目立项与规划
+# 动小伴（MoveMate）｜项目立项与规划
 
 **第 3 组 · V0.1 讨论稿 · 负责人周景昊**
 
@@ -11,7 +11,7 @@
 
 ## 第一阶段交付
 
-12 月 16 日至 17 日，成员按分工提交[竞品分析](../research/competitor/)、[技术调研](../research/technology/)和[用户研究方案](../research/users/)。组长汇总材料，会议后将可公开的决定与待办记入[会议记录](../meetings/)。
+12 月 16 日至 17 日，成员按分工提交[竞品分析](../research/competitor/)、[技术调研](../research/technology/)和[用户研究方案](../research/users/)。组长汇总材料，开会时复制[首次会议记录模板](../meetings/kickoff-template.md)，将可公开的决定与待办存入[会议记录目录](../meetings/)。
 
 技术选型方案待调研和组长确认后补充。当前的用户需求、功能范围和后续岗位均为讨论稿。
 
