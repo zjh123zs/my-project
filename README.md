@@ -1,6 +1,8 @@
 # 动小伴（MoveMate）｜人机交互技术课程大作业
 
-**第一阶段 · 项目立项与竞品分析**
+**12 月 17 日 · 第一阶段已完成，第二阶段任务已下达**
+
+[第二阶段任务单](docs/research/users/README.md) · 12 月 18–19 日集中完成用户研究与需求分析。周景昊逐项审阅，提前完成可提前衔接原型设计。
 
 [规划文档导航](docs/planning/README.md) · [成员分工](docs/planning/team-roles.md) · [进度计划](docs/planning/schedule.md)
 
@@ -73,21 +75,21 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 
 ## 五、第一阶段分工与交付
 
-12 月 17 日晚上前，组内只交以下四项。周景昊收齐后汇总[项目进度](docs/planning/schedule.md)与[分工表](docs/planning/team-roles.md)。
+[第一阶段进度与分工表](docs/planning/team-roles.md)记录每项成果、组长反馈及后续处理。[进度计划](docs/planning/schedule.md)列出阶段验收和用户研究安排。
 
-| 序号 | 交付物 | 负责人 | 当前状态 |
+| 序号 | 交付物 | 负责人 | 截至 12 月 17 日 |
 | --- | --- | --- | --- |
-| 1 | [项目名称与项目立项说明](docs/planning/project-proposal.md) | 周景昊 | 已整理，项目定名动小伴（MoveMate） |
-| 2 | [Miko 竞品分析报告](docs/research/competitor/) | 郝诗佳 | 待收件核实 |
-| 3 | [初步功能清单](docs/research/technology/submission.md) | 谭华斌 | 已交，组长认可。附[运动引导草图](docs/research/technology/figures/training-flow-sketch.jpg) |
-| 4 | 技术可行性分析 | 蒋会芃 | 待核实收件 |
+| 1 | [项目名称与立项说明 V0.3](docs/planning/project-proposal.md) | 周景昊 | 已提交，项目定名动小伴（MoveMate） |
+| 2 | [Miko 轻运动 App 竞品分析报告](docs/research/competitor/Miko轻运动App竞品分析报告.docx) | 郝诗佳 | 已提交、[已评价](https://github.com/zjh123zs/my-project/commit/87f112bc6cf5c126b3c9bb20ca0766064644efdd#commitcomment-215807555)，验收通过 |
+| 3 | [初步功能清单](docs/research/technology/submission.md) · [运动引导草图](docs/research/technology/figures/training-flow-sketch.jpg) | 谭华斌 | 已提交、[评价通过](https://github.com/zjh123zs/my-project/pull/3#issuecomment-7799378676)，技术建议已采纳 |
+| 4 | [整体项目技术可行性分析](docs/research/technology/feasibility.md) | 蒋会芃 | 已提交、[已评价](https://github.com/zjh123zs/my-project/pull/7#issuecomment-7807115658)，验收通过 |
 
 ## 六、项目阶段计划
 
 | 阶段 | 时间 | 主要任务 | 状态 |
 | --- | --- | --- | --- |
-| 阶段一 | 12.16—12.17 | 项目立项与竞品分析 | 进行中 |
-| 阶段二 | 12.18—12.20 | 用户研究与需求分析 | 未开始 |
+| 阶段一 | 12.16—12.17 | 项目立项与竞品分析 | 已完成（12 月 17 日） |
+| 阶段二 | 12.18—12.19 | [用户研究与需求分析](docs/research/users/README.md) | 已下达，12.20 预留复盘 |
 | 阶段三 | 12.21—12.23 | 交互设计与高保真原型 | 未开始 |
 | 阶段四 | 12.24—12.25 | 第一轮可用性评估 | 未开始 |
 | 阶段五 | 12.26—01.02 | 系统开发与功能实现 | 未开始 |
@@ -96,6 +98,10 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 
 ## 七、第一阶段任务反馈
 
+### 郝诗佳 · Miko 竞品分析报告
+
+[组长评价](https://github.com/zjh123zs/my-project/commit/87f112bc6cf5c126b3c9bb20ca0766064644efdd#commitcomment-215807555)肯定了独立体验和改进建议。后续可结合报告中的姿势限制、加练撤销和累计显示问题，了解学生在课间及宿舍的实际需求。
+
 ### 谭华斌 · 初步功能清单
 
 谭华斌在[《核心交互技术可行性评估》](docs/research/technology/submission.md)中梳理了动作列表、动作讲解、准备倒计时、跟练、暂停、退出和运动总结。
@@ -103,6 +109,10 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 > **组长评价 · 通过**　调研扎实，节拍引导和实际动作计数的区别讲得很清楚，技术建议已采纳。草图连线有些交叉，建议把主流程横向排齐，讲解和退出分支放在两侧，让画面更清楚、美观。
 
 [查看提交记录](https://github.com/zjh123zs/my-project/pull/3) · [查看原始草图](docs/research/technology/figures/training-flow-sketch.jpg) · [查看组长反馈](https://github.com/zjh123zs/my-project/pull/3#issuecomment-7799378676)
+
+### 蒋会芃 · 整体项目技术可行性分析
+
+[组长评价](https://github.com/zjh123zs/my-project/pull/7#issuecomment-7807115658)肯定了内容的完整性，建议补充个人分析。报告判断首版有条件可行，主要风险是素材制作、真机适配和 8 天开发期，尚未进行真机实测。详见[技术材料索引与审阅建议](docs/research/technology/README.md)。
 
 ## 八、首版技术方案
 
