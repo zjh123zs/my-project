@@ -11,7 +11,12 @@
 
 ## 第一阶段交付
 
-12 月 17 日晚上前只收四项材料，分别为[项目名称与项目立项说明](project-proposal.md)、[Miko 竞品分析报告](../research/competitor/)、初步功能清单和技术可行性分析。后两项见[谭华斌提交的报告](../research/technology/submission.md)。周景昊随后汇总进度与分工表。
+按[第一阶段任务单](team-roles.md)于 12 月 17 日晚上前收件，周景昊随后汇总进度与分工表。
+
+1. 周景昊 · [项目名称与项目立项说明](project-proposal.md)
+2. 郝诗佳 · [Miko 竞品分析报告归档目录](../research/competitor/)
+3. 谭华斌 · [初步功能清单原稿](../research/technology/submission.md)
+4. 蒋会芃 · 技术可行性分析（[归档说明](../research/technology/README.md)，收件待核实）
 
 组长确定以 Android APK 交付，已采纳谭华斌提出的 WebView 方案。具体功能范围和后续岗位仍待确认。
 
