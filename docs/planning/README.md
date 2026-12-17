@@ -11,13 +11,17 @@
 
 ## 第一阶段交付
 
-按[第一阶段任务单](team-roles.md)于 12 月 17 日晚上前收件，周景昊随后汇总进度与分工表。
+12 月 17 日，四项材料已收齐，三名组员的交付均已通过组长验收，第一阶段已完成。详见[第一阶段进度与分工表](team-roles.md)及[后续安排](schedule.md)。
 
 1. 周景昊 · [项目名称与项目立项说明](project-proposal.md)
-2. 郝诗佳 · [Miko 竞品分析报告归档目录](../research/competitor/)
-3. 谭华斌 · [初步功能清单](../research/technology/submission.md)
-4. 蒋会芃 · 技术可行性分析（收件待核实）
+2. 郝诗佳 · [Miko 竞品分析报告](../research/competitor/Miko轻运动App竞品分析报告.docx)（验收通过）
+3. 谭华斌 · [初步功能清单](../research/technology/submission.md)（评价通过）
+4. 蒋会芃 · [整体项目技术可行性分析](../research/technology/feasibility.md)（验收通过）
 
-组长确定以 Android APK 交付，已采纳谭华斌提出的 WebView 方案。具体功能范围和后续岗位仍待确认。
+组长确定以 Android APK 交付，已采纳谭华斌提出的 WebView 方案。
+
+## 第二阶段任务
+
+12 月 17 日，组长已下达[用户研究与需求分析任务](../research/users/README.md)。12 月 18–19 日集中交付，组长逐项审阅。具体功能范围由组长结合研究材料和实现成本确认，后续长期岗位待定。
 
 [返回项目首页](../../README.md)
