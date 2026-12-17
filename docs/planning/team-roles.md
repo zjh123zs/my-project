@@ -1,21 +1,21 @@
 # 动小伴（MoveMate）｜小组成员分工与职责 · 第 3 组
 
-**V0.2 · 2026-12-17 · 人机交互技术（06029202）**
+**V0.3 · 2026-12-17 · 人机交互技术（06029202）**
 
 第一阶段职责按周景昊提供的最新分工记录。交付形式、复核人及协作流程为执行建议。第二阶段起的岗位与任务待组长结合个人能力、可用时间和团队讨论确认。分配任务不等同于实际贡献。
 
 ## 1. 首阶段任务单（12 月 16–17 日）
 
-组长要求 12 月 17 日晚上前交齐以下四项。一份材料可覆盖多项内容，个人贡献按实际提交记录。
+组长要求 12 月 17 日晚上前交齐以下四项。每项按实际负责人和收件情况分别登记。
 
-| 序号 | 交付内容 | 材料提供人 | 进度与位置 |
+| 序号 | 交付内容 | 负责人 | 进度与位置 |
 | --- | --- | --- | --- |
 | 1 | 项目名称与项目立项说明 | 周景昊 | 已整理为[动小伴立项书](project-proposal.md) |
 | 2 | Miko 竞品分析报告 | 郝诗佳 | [竞品分析目录](../research/competitor/)，待收件核实 |
-| 3 | 初步功能清单 | 谭华斌 | 已交，见[原报告](../research/technology/submission.md)第 2–5 节及[流程草图](../research/technology/figures/training-flow-sketch.jpg) |
-| 4 | 技术可行性分析 | 谭华斌 | 与第 3 项共用[同一份报告](../research/technology/submission.md)，[组长认可并采纳建议](https://github.com/zjh123zs/my-project/pull/3#issuecomment-7799378676) |
+| 3 | 初步功能清单 | 谭华斌 | [原稿](../research/technology/submission.md)和[流程草图](../research/technology/figures/training-flow-sketch.jpg)已交，[组长评价通过](https://github.com/zjh123zs/my-project/pull/3#issuecomment-7799378676) |
+| 4 | 技术可行性分析 | 蒋会芃 | 待核实收件。收到后在[技术调研目录](../research/technology/README.md)单独登记原稿 |
 
-[项目功能规划稿](requirements.md)用于后续需求讨论和编号管理，不另计个人交稿。
+谭华斌的原稿题为《核心交互技术可行性评估》，按组长确认归入第 3 项。第 4 项单独登记蒋会芃的材料。[项目功能规划稿](requirements.md)用于需求讨论和编号管理，不另计个人交稿。
 
 **组长汇总**　周景昊收齐四项后整理[项目进度](schedule.md)与分工表。截图、流程图和 PDF 可随相应材料附上，均无需单独交付。谭华斌的草图排版建议不影响本阶段验收。
 

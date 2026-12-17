@@ -75,12 +75,12 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 
 12 月 17 日晚上前，组内只交以下四项。周景昊收齐后汇总[项目进度](docs/planning/schedule.md)与[分工表](docs/planning/team-roles.md)。
 
-| 序号 | 交付物 | 材料提供人 | 当前状态 |
+| 序号 | 交付物 | 负责人 | 当前状态 |
 | --- | --- | --- | --- |
 | 1 | [项目名称与项目立项说明](docs/planning/project-proposal.md) | 周景昊 | 已整理，项目定名动小伴（MoveMate） |
 | 2 | [Miko 竞品分析报告](docs/research/competitor/) | 郝诗佳 | 待收件核实 |
-| 3 | [初步功能清单](docs/research/technology/submission.md) | 谭华斌 | 已交，见原报告第 2–5 节及运动引导草图 |
-| 4 | [技术可行性分析](docs/research/technology/submission.md) | 谭华斌 | 同一份报告，组长已认可并采纳技术建议 |
+| 3 | [初步功能清单](docs/research/technology/submission.md) | 谭华斌 | 已交，组长认可。附[运动引导草图](docs/research/technology/figures/training-flow-sketch.jpg) |
+| 4 | 技术可行性分析 | 蒋会芃 | 待核实收件，见[归档说明](docs/research/technology/README.md) |
 
 ## 六、项目阶段计划
 
@@ -96,16 +96,9 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 
 ## 七、第一阶段任务反馈
 
-组长已建立仓库和基础目录，发布任务，整理立项与规划草稿。成员写入权限和共享空间状态仍待核实。下列勾选项是谭华斌同一份报告涵盖的调研内容。
+### 第 3 项 · 谭华斌 · 初步功能清单
 
-### 谭华斌 · 初步功能清单与技术可行性分析
-
-- [x] 调研运动交互技术
-- [x] 调研虚拟宠物动画实现方式
-- [x] 调研运动计时与计数技术
-- [x] 调研人体姿态识别技术
-- [x] 比较开发技术栈
-- [x] 提出技术选型建议
+[原稿](docs/research/technology/submission.md)涵盖动作列表、动作讲解、准备倒计时、跟练、暂停、退出和运动总结。组长已采纳其中的 WebView 等实现建议。原稿按第 3 项归档，第 4 项由蒋会芃独立负责。
 
 > **组长评价 · 通过**　调研扎实，节拍引导和实际动作计数的区别讲得很清楚，技术建议已采纳。草图连线有些交叉，建议把主流程横向排齐，讲解和退出分支放在两侧，让画面更清楚、美观。
 
@@ -138,6 +131,7 @@ my-project/
 │   └── meetings/
 ├── src/
 ├── assets/
+├── output/pdf/
 ├── prototype/
 ├── tests/
 └── reports/
@@ -146,6 +140,7 @@ my-project/
 - docs：项目过程文档
 - src：项目源代码
 - assets：图片、动画等资源
+- output/pdf：已归档的 PDF 材料
 - prototype：原型设计文件
 - tests：系统测试相关文件
 - reports：项目报告
