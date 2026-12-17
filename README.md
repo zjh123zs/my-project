@@ -80,7 +80,7 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 | 1 | [项目名称与项目立项说明](docs/planning/project-proposal.md) | 周景昊 | 已整理，项目定名动小伴（MoveMate） |
 | 2 | [Miko 竞品分析报告](docs/research/competitor/) | 郝诗佳 | 待收件核实 |
 | 3 | [初步功能清单](docs/research/technology/submission.md) | 谭华斌 | 已交，组长认可。附[运动引导草图](docs/research/technology/figures/training-flow-sketch.jpg) |
-| 4 | 技术可行性分析 | 蒋会芃 | 待核实收件，见[归档说明](docs/research/technology/README.md) |
+| 4 | 技术可行性分析 | 蒋会芃 | 待核实收件 |
 
 ## 六、项目阶段计划
 
@@ -96,13 +96,13 @@ Miko，拟设计并实现一款融合情感化设计、虚拟宠物
 
 ## 七、第一阶段任务反馈
 
-### 第 3 项 · 谭华斌 · 初步功能清单
+### 谭华斌 · 初步功能清单
 
-[原稿](docs/research/technology/submission.md)涵盖动作列表、动作讲解、准备倒计时、跟练、暂停、退出和运动总结。组长已采纳其中的 WebView 等实现建议。原稿按第 3 项归档，第 4 项由蒋会芃独立负责。
+谭华斌在[《核心交互技术可行性评估》](docs/research/technology/submission.md)中梳理了动作列表、动作讲解、准备倒计时、跟练、暂停、退出和运动总结。
 
 > **组长评价 · 通过**　调研扎实，节拍引导和实际动作计数的区别讲得很清楚，技术建议已采纳。草图连线有些交叉，建议把主流程横向排齐，讲解和退出分支放在两侧，让画面更清楚、美观。
 
-[查看原始草图](docs/research/technology/figures/training-flow-sketch.jpg) · [查看组长反馈](https://github.com/zjh123zs/my-project/pull/3#issuecomment-7799378676)
+[查看提交记录](https://github.com/zjh123zs/my-project/pull/3) · [查看原始草图](docs/research/technology/figures/training-flow-sketch.jpg) · [查看组长反馈](https://github.com/zjh123zs/my-project/pull/3#issuecomment-7799378676)
 
 ## 八、首版技术方案
 
