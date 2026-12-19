@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>后拉划船 · 动小伴</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="frames.js"></script><script defer src="session.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2 8.5 3.5L21 11q1.5 1 0 2L8.5 20.5Q6 22 6 19Z"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path stroke-width="4.7" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6M12 7v5l3 2"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M5 8a10 5 0 1 0 5-1M6 4l4 3-4 3M17 12v7m-3-3.5h6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10V8q0-3 3-3h14l-3-3m3 3-3 3m4 6v2q0 3-3 3H4l3-3m-3 3 3 3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>动小伴</div>
+  <button id="records"><svg><use href="#history"/></svg>训练记录</button>
+</header>
+<main>
+<section class="stage" aria-label="动作示范">
+  <svg class="land" preserveAspectRatio="none" viewBox="0 0 600 560" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cdeef0"/><stop offset=".7" stop-color="#f6fce5"/></linearGradient>
+      <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#d3ed9d"/><stop offset="1" stop-color="#a8d990"/></linearGradient>
+      <g id="tree"><path fill="#76b995" d="M0 0C-56 0-18-102 0-102S54 0 0 0"/><path d="M0 14v-83M0-28l13-12M0-42l-9-11" fill="none" stroke="#52997f" stroke-width="3" stroke-linecap="round"/></g>
+      <g id="tuft" stroke="#78b77b" stroke-width="4" stroke-linecap="round"><path d="M0 0l-4-6m11 6 4-9"/></g>
+      <path id="cloud" fill="white" d="M0 0Q0-17 21-16C25-43 65-48 75-22Q100-25 103-8Q119-9 121 0Z"/>
+    </defs>
+    <path fill="url(#sky)" d="M0 0h600v560H0z"/>
+    <circle cx="458" cy="130" r="58" fill="#fff3b0"/><use href="#cloud" x="433" y="163" opacity=".88"/>
+    <use href="#cloud" x="42" y="195" opacity=".8"/><use href="#cloud" transform="translate(177 110) scale(.54)" opacity=".65"/>
+    <path fill="#bee5c5" d="M0 340Q120 246 269 342Q470 213 600 302V540H0Z"/>
+    <path fill="#98d1af" d="M0 298Q125 291 289 382Q431 345 600 314V530H0Z"/>
+    <use href="#tree" transform="translate(48 380) scale(1.2)"/><use href="#tree" transform="translate(98 389) scale(.76)"/>
+    <use href="#tree" transform="translate(545 364) scale(1.38)"/><use href="#tree" transform="translate(490 382) scale(.87)"/>
+    <path fill="#b7df91" d="M0 358Q156 359 307 403Q488 343 600 354V560H0Z"/>
+    <path fill="url(#grass)" d="M0 420Q345 355 600 399V560H0Z"/>
+    <use href="#tuft" x="62" y="448"/><use href="#tuft" x="145" y="404"/><use href="#tuft" x="478" y="429"/><use href="#tuft" x="515" y="488"/><use href="#tuft" x="103" y="516"/>
+    <g fill="#fffde6"><circle cx="78" cy="475" r="4"/><circle cx="91" cy="470" r="3"/><circle cx="555" cy="408" r="4"/><circle cx="21" cy="407" r="3"/></g>
+  </svg>
+  <div class="shadow"></div>
+  <button id="choose" aria-label="选择后拉划船并开始训练" title="点击开始后拉划船" disabled></button>
+  <svg id="actor" viewBox="49 66 240 268" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="后拉划船，站姿双臂前伸与屈肘后拉交替">
+    <g id="figure"></g>
+    <g id="guide" fill="none" aria-hidden="true"></g>
+  </svg>
+  <div class="tools">
+    <button id="preview" aria-label="暂停动作预览"><svg><use href="#bars"/></svg><span>动作预览</span></button>
+    <span id="status" hidden></span>
+    <button id="slow" aria-pressed="false" aria-label="半速预览" title="只调整预览速度，跟练节拍不变">0.5× 慢看</button>
+    <div id="angle" role="group" aria-label="切换示范视角">
+      <button data-view="0" aria-pressed="true">斜侧</button>
+      <button data-view="1" aria-pressed="false">侧面</button>
+      <button data-view="2" aria-pressed="false">正面</button>
+    </div>
+  </div>
+  <div class="cue" id="cue"></div>
+</section>
+<section class="panel">
+  <div class="heading"><div class="tag">肩背训练 <i></i> 站姿徒手</div><h1 id="title">后拉划船</h1></div>
+  <div id="setup">
+    <p class="how">站稳，双臂在肩高处前伸。双肘向外、向后拉，肩胛轻轻靠拢，胸口自然抬起。缓慢前伸还原，别耸肩或后仰。</p>
+    <div class="label"><svg><use href="#clock"/></svg>训练时长</div>
+    <div class="choices" role="group" aria-label="训练时长">
+      <button aria-pressed="true" data-seconds="20">20 秒</button><button aria-pressed="false" data-seconds="40">40 秒</button><button aria-pressed="false" data-seconds="60">60 秒</button>
+    </div>
+    <div class="hint" id="plan"></div>
+  </div>
+  <div id="stats" hidden>
+    <div class="numbers"><div><small id="timeLabel">剩余时间</small><strong id="time"></strong></div><div><small id="countLabel">已引导</small><strong id="count"></strong></div></div>
+    <progress max="1" value="0" aria-label="训练进度"></progress>
+    <div class="hint" id="note"></div>
+  </div>
+  <div class="buddy" data-mood="idle">
+    <div class="cat" role="img" aria-label="小橘猫">
+      <span class="tail"></span><span class="kitten"></span>
+      <span class="sparkles" aria-hidden="true"></span>
+    </div>
+    <div id="message" aria-live="polite">准备好了吗？我来帮你数拍！</div>
+  </div>
+  <div id="warning" hidden role="alert">记录未保存。<button id="retry">重试保存</button></div>
+  <div class="actions"><button id="secondary" hidden></button><button id="primary" disabled><svg><use href="#play"/></svg><span>开始训练</span></button></div>
+</section>
+</main>
+<footer><span>如有不适，请立即停止。</span><a href="ATTRIBUTION.txt" target="_blank" rel="noopener">动作绘制 · FebruarySea</a></footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+  <div id="details"></div>
+  <div id="confirm" class="actions"><button id="end">确认结束</button><button id="cancel">返回训练</button></div>
+</dialog>
+<noscript>请启用 JavaScript 后重新打开。</noscript>
+</body></html>
