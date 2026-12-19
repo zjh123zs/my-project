@@ -1,0 +1,41 @@
+const assert = require('node:assert/strict');
+const Session = require('./session.js');
+
+for (const duration of [20,40,60]) {
+  const s = new Session(duration, 100);
+  s.pause(1600);
+  s.tick(8600);
+  assert.equal(s.elapsed,1500);
+  s.resume(8600);
+  s.tick(10100);
+  assert.equal(s.preparing,false);
+  assert.equal(s.active,0);
+  s.tick(12099);
+  assert.equal(s.reps,0);
+  s.pause(12099);
+  s.tick(18000);
+  assert.equal(s.active,1999);
+  s.resume(18000);
+  s.tick(18001);
+  assert.equal(s.reps,1);
+  s.tick(24001);
+  assert.equal(s.reps,4);
+  s.tick(16000+duration*1000);
+  assert.equal(s.result,null);
+  s.tick(16001+duration*1000);
+  assert.equal(s.result,'完成');
+  s.stop(999999);
+  assert.equal(s.result,'完成');
+  assert.equal(s.reps,duration/2);
+  assert.equal(s.active,duration*1000);
+}
+const early = new Session(20,0);
+early.stop(2999);
+assert.equal(early.result,'取消');
+const partial = new Session(20,0);
+partial.pause(8500);
+partial.stop(65000);
+assert.equal(partial.result,'中断');
+assert.equal(partial.reps,2);
+assert.equal(partial.active,5500);
+console.log('PASS · preparation, pause, resume, full beats, skipped frames, early exit and completion');

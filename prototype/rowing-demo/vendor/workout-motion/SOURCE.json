@@ -1,0 +1,92 @@
+{
+  "repository": "https://github.com/februarysea/FebruarySea-Design-Assets",
+  "branch": "workout-motion",
+  "revision": "d9df00ea1eb6f87633001673272222ee6a5e0736",
+  "purpose": "Minimal transitive source dependencies for the original H2 line renderer. No upstream source files modified.",
+  "files": [
+    {
+      "path": "src/studies/draw.ts",
+      "upstreamGitBlobSha": "eefd7488c42037bf7a9f07ba16c95c20a499fd22"
+    },
+    {
+      "path": "src/studies/expansion-common.ts",
+      "upstreamGitBlobSha": "ff6782425eeedc2a4002c30989f36d4d917992f3"
+    },
+    {
+      "path": "LICENSE",
+      "upstreamGitBlobSha": "1a71cb64397535482ff19542d1093c0d4a6442d0"
+    },
+    {
+      "path": "NOTICE",
+      "upstreamGitBlobSha": "78533d99e96b4c9ee7d4e19dca69ab08525552d5"
+    },
+    {
+      "path": "COMMERCIAL-LICENSE.md",
+      "upstreamGitBlobSha": "5c56ead9381761cc1034d2f8ad7f9bdb61718509"
+    },
+    {
+      "path": "src/studies/ball-geometry.ts",
+      "upstreamGitBlobSha": "fb1cd734af79707ca18df413822bb5928204688b"
+    },
+    {
+      "path": "src/studies/rig.ts",
+      "upstreamGitBlobSha": "87f1d6d7b370ee38e62818299dde9f24b6b60541"
+    },
+    {
+      "path": "src/studies/character.ts",
+      "upstreamGitBlobSha": "f9161f79515433794659b78924e9d81bdfecda97"
+    },
+    {
+      "path": "src/studies/grip-tube.ts",
+      "upstreamGitBlobSha": "6269be51b1eb608b2d44e208573844343f94d797"
+    },
+    {
+      "path": "src/studies/palm-occlusion.ts",
+      "upstreamGitBlobSha": "7c2996c9d25bd349c3e7ef900ea23be940fe3e25"
+    },
+    {
+      "path": "src/studies/wrap-hand.ts",
+      "upstreamGitBlobSha": "2122f2e2a62610b34eca70f9fb1953b125639217"
+    },
+    {
+      "path": "src/studies/grip.ts",
+      "upstreamGitBlobSha": "f4c24f467876546f86feadd42e98ba5f75e84aff"
+    },
+    {
+      "path": "src/studies/anatomy.ts",
+      "upstreamGitBlobSha": "1e5c0a19383405a01bcf35be3721eff561ec584e"
+    },
+    {
+      "path": "src/studies/shorts.ts",
+      "upstreamGitBlobSha": "57f048ff9e57b8fc57dd73271695f7520b8b2b65"
+    },
+    {
+      "path": "src/studies/contours.ts",
+      "upstreamGitBlobSha": "2f9093423850a13082d6cd77d0dd733616993806"
+    },
+    {
+      "path": "src/studies/feet.ts",
+      "upstreamGitBlobSha": "164c506854ca5aa0c53806e2a5852ff3fa167344"
+    },
+    {
+      "path": "src/studies/surface-depth.ts",
+      "upstreamGitBlobSha": "c1901200fef6926caf75802d6a69f6f6e301a887"
+    },
+    {
+      "path": "src/studies/contact-occlusion.ts",
+      "upstreamGitBlobSha": "ebd9c41e2fa966e25dfa5f914385cd83649ee0f0"
+    },
+    {
+      "path": "src/studies/local-overlap.ts",
+      "upstreamGitBlobSha": "db1479d1ce2bf3f0c670fd29de5a0cda2a02419a"
+    },
+    {
+      "path": "src/studies/kettlebell-geometry.ts",
+      "upstreamGitBlobSha": "1a93efdc0b5b685e2281e239c0e9b1b7f2622b46"
+    },
+    {
+      "path": "src/studies/torso-curve.ts",
+      "upstreamGitBlobSha": "28e93663ca9316fddc61e5484925c04f542f55e4"
+    }
+  ]
+}
