@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="412" viewBox="0 0 1120 412" role="img" aria-labelledby="title desc">
+  <title id="title">后拉划船单动作跟练流程</title>
+  <desc id="desc">从预览与选时进入准备、跟练及完成总结。暂停后可继续。退出时确认结束会标记中断，取消则返回。准备期间取消不写入记录。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#257454"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#173e32;text-anchor:middle;font-size:19px}
+      .main text{fill:white}.name{font-weight:bold;font-size:23px}.note{font-size:18px;fill:#436354}
+      .edges{fill:none;stroke:#257454;stroke-width:2.6;marker-end:url(#arr)}
+      .branch rect{fill:#eaf5ee;stroke:#95bea6;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect width="1120" height="412" rx="22" fill="#f6f9f5"/>
+  <g class="edges">
+    <path d="M219 202H313"/><path d="M511 202H605"/><path d="M803 202H903"/>
+    <path d="M662 159V93"/><path d="M749 93V159"/>
+    <path d="M662 246V315"/><path d="M749 315V246"/>
+    <path d="M803 355H903"/>
+  </g>
+  <g class="main" fill="#165f47">
+    <rect x="20" y="160" width="198" height="85" rx="14"/>
+    <rect x="314" y="160" width="196" height="85" rx="14"/>
+    <rect x="606" y="160" width="196" height="85" rx="14"/>
+    <rect x="904" y="160" width="196" height="85" rx="14"/>
+    <text class="name" x="119" y="194">预览与选时</text><text x="119" y="224">讲解 · 视角 · 慢放</text>
+    <text class="name" x="412" y="194">准备倒计时</text><text x="412" y="224">3 秒</text>
+    <text class="name" x="704" y="194">动作跟练</text><text x="704" y="224">每 2 秒引导一次</text>
+    <text class="name" x="1002" y="194">完成总结</text><text x="1002" y="224">保存记录 · 庆祝</text>
+  </g>
+  <text x="266" y="189">开始</text><text x="558" y="189">归零</text><text x="853" y="189">到时</text>
+  <g class="branch">
+    <rect x="606" y="14" width="196" height="78" rx="14"/>
+    <text class="name" x="704" y="46">已暂停</text><text x="704" y="74">动画和进度冻结</text>
+    <rect x="606" y="316" width="196" height="78" rx="14"/>
+    <text class="name" x="704" y="348">退出确认</text><text x="704" y="376">等待选择时暂停</text>
+    <rect x="904" y="316" width="196" height="78" rx="14" style="fill:#fff1db;stroke:#dfbe83"/>
+    <text class="name" x="1002" y="348">中断总结</text><text x="1002" y="376">保留有效跟练时间</text>
+  </g>
+  <text x="625" y="132">暂停</text><text x="790" y="132">继续</text>
+  <text x="624" y="288">结束</text><text x="790" y="288">取消</text><text x="853" y="342">确认</text>
+  <text x="30" y="53" class="name" style="text-anchor:start;fill:#1b7451">默认训练 · 20 秒</text>
+  <text x="30" y="90" class="note" style="text-anchor:start">半速预览仅用于查看动作，正式跟练仍为 10 次引导。</text>
+  <text x="30" y="346" class="note" style="text-anchor:start">准备期间取消，返回预览，不生成记录。</text>
+  <text x="30" y="379" class="note" style="text-anchor:start">进入总结后，可查看记录、返回或再练一组。</text>
+</svg>
