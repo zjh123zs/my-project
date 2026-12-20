@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1660" viewBox="0 0 1600 1660">
+<rect x="0" y="0" width="1600" height="1660" rx="0" fill="#fafaf4"/>
+<text x="64" y="67" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#116851">MoveMate    /    动小伴      +      S3     •     IA</text>
+<text x="1240" y="67" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#116851">V1.0    /    组内核对稿</text>
+<text x="60" y="150" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="58" font-weight="700" fill="#153d35">信息架构图</text>
+<rect x="60" y="194" width="1480" height="90" rx="16" fill="#116851"/>
+<text x="94" y="252" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="white">动小伴    /    功能模块与页面内容</text>
+<path d="M90 284 L90 1150" stroke="#79ad99" stroke-width="3"/>
+<path d="M90 383 L130 383" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="320" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="394" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">01  首次使用引导</text>
+<text x="490" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">集体欢迎与跳过｜五位伙伴展示、切换查看台词、确认初始伙伴</text>
+<text x="490" y="417" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">昵称设置｜使用默认昵称或修改昵称；跳过首次选择时默认橘子</text>
+<path d="M90 533 L130 533" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="470" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="544" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">02  伙伴首页</text>
+<text x="490" y="522" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">陪伴与管理｜待机形象、简短问候、更换伙伴、修改昵称</text>
+<text x="490" y="567" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">运动区｜全部 / 肩背 / 髋腿 / 小腿筛选、动作卡片、时长、预览与快速开始</text>
+<path d="M90 683 L130 683" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="620" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="694" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">03  预览与示范</text>
+<text x="490" y="672" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">动作说明｜动作要领、方向箭头、时长调整</text>
+<text x="490" y="717" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">播放控制｜静音、暂停、慢放、重看；划船支持正面、斜侧、侧面</text>
+<path d="M90 833 L130 833" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="770" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="844" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">04  运动跟练</text>
+<text x="490" y="822" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">准备｜倒计时、取消准备　　跟练｜动作示范、剩余时间、引导次数、伙伴提示</text>
+<text x="490" y="867" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">暂停与退出｜继续跟练、结束本组、退出确认与取消</text>
+<path d="M90 983 L130 983" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="920" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="994" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">05  运动结算</text>
+<text x="490" y="972" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">共同信息｜有效运动时长、引导次数、完成或中断状态</text>
+<text x="490" y="1017" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">伙伴反馈｜自然完成庆祝一次、中断不庆祝　　操作｜返回首页、再练一组</text>
+<path d="M90 1133 L130 1133" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="1070" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="1144" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">06  历史运动记录</text>
+<text x="490" y="1122" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">首页右上角进入独立页｜按时间倒序展示日期、动作、时长、引导次数与状态</text>
+<text x="490" y="1167" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">记录管理｜区分完成与中断、空状态、清空确认与取消</text>
+<rect x="60" y="1248" width="1480" height="310" rx="16" fill="#fff0d9"/>
+<text x="94" y="1304" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#994609">交互约定与范围</text>
+<text x="94" y="1362" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">首页卡片　后拉划船、站姿提踵、站姿侧抬腿均提供 30、60、120 秒。全程竖屏。</text>
+<text x="94" y="1413" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">默认全部　冷启动随机排序，本次使用顺序不变。点卡片看预览，点「开始」直接准备。</text>
+<text x="94" y="1464" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">视角切换　保留按钮并探索左右滑动。记录保存在本机，直至确认清空。</text>
+<text x="94" y="1515" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">待组长确认　首次五选一，其余伙伴按累计运动 3、7、14、21 天解锁。</text>
+<text x="62" y="1620" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#116851">郝诗佳     /     交互设计与高保真原型                                         2026.12.20</text>
+<text x="1410" y="1620" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#116851">01   /   02</text></svg>
