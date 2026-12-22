@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1660" viewBox="0 0 1600 1660">
+<rect x="0" y="0" width="1600" height="1660" rx="0" fill="#fafaf4"/>
+<text x="64" y="67" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="27" font-weight="700" fill="#116851">MoveMate    /    动小伴      +      S3     •     HTA</text>
+<text x="1240" y="67" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#116851">V1.1    /    组内核对稿</text>
+<text x="60" y="150" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="58" font-weight="700" fill="#153d35">层次任务分析图</text>
+<rect x="60" y="194" width="1480" height="90" rx="16" fill="#116851"/>
+<text x="94" y="252" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="white">0    利用课间时间完成一次轻运动</text>
+<path d="M90 284 L90 1150" stroke="#79ad99" stroke-width="3"/>
+<path d="M90 383 L130 383" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="320" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="394" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">1  选择运动任务</text>
+<text x="490" y="372" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">1.1  看推荐或自选（可筛选）　 1.2  核对条件　 1.3  选动作　 1.4  定时长</text>
+<text x="490" y="417" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">Plan 1    核对姿势、强度、空间与声音，按可用时间选 30、60 或 120 秒。</text>
+<path d="M90 533 L130 533" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="470" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="544" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">2  了解运动动作</text>
+<text x="490" y="522" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">2.1  看无声示范　 2.2  读要领　 2.3  切换划船视角　 2.4  控制播放</text>
+<text x="490" y="567" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">Plan 2    可暂停、慢放或重看。预览不计时，可调时长、返回重选或开始跟练。</text>
+<path d="M90 683 L130 683" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="620" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="694" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">3  进行运动</text>
+<text x="490" y="672" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">3.1  做好准备　　3.2  跟随节拍运动　　3.3  暂停与恢复　　3.4  提前结束</text>
+<text x="490" y="717" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">Plan 3    准备后重复跟练至结束。准备时取消则返回来源页，不留记录。</text>
+<path d="M163 748 L163 983" stroke="#79ad99" stroke-width="3"/>
+<path d="M163 833 L198 833" stroke="#79ad99" stroke-width="3"/>
+<rect x="198" y="770" width="1342" height="128" rx="16" fill="#ffefd9"/>
+<text x="222" y="844" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#994609">3.3  暂停与恢复</text>
+<text x="490" y="822" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">3.3.1  暂停运动　　3.3.2  确认暂停状态　　3.3.3  手动继续</text>
+<text x="490" y="867" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">Plan 3.3    主动暂停或切后台、锁屏后冻结进度。手动继续回到 3.2，或转 3.4。</text>
+<path d="M163 983 L198 983" stroke="#79ad99" stroke-width="3"/>
+<rect x="198" y="920" width="1342" height="128" rx="16" fill="#ffefd9"/>
+<text x="222" y="994" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#994609">3.4  提前结束</text>
+<text x="490" y="972" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">3.4.1  请求结束　　3.4.2  阅读提示　　3.4.3  确认退出　　3.4.4  取消退出</text>
+<text x="490" y="1017" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">Plan 3.4    确认期间暂停。确认则转 4 并标为中断，取消则恢复之前的跟练或暂停状态。</text>
+<path d="M90 1133 L130 1133" stroke="#79ad99" stroke-width="3"/>
+<rect x="130" y="1070" width="1410" height="128" rx="16" fill="#e5f4eb"/>
+<text x="154" y="1144" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#116851">4  查看运动结果</text>
+<text x="490" y="1122" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#153d35">4.1  核对有效时长与引导次数　　4.2  查看状态与反馈　　4.3  选择后续操作</text>
+<text x="490" y="1167" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#153d35">Plan 4    自然完成仅庆祝一次，中断保留数据且不庆祝。可再练或回首页查历史。</text>
+<rect x="60" y="1248" width="1480" height="310" rx="16" fill="#fff0d9"/>
+<text x="94" y="1304" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#994609">Plan 0    /    三条核心路径与历史核对</text>
+<text x="94" y="1362" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">正常完成　1 → 2 → 3.1 → 3.2 → 4。今日推荐可点「开始运动」从 1 直达 3.1，列表选动作先预览。</text>
+<text x="94" y="1413" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">暂停恢复　3.2 → 3.3 → 3.2 → 4。可多次暂停，暂停时间不计入有效时长。</text>
+<text x="94" y="1464" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">中途退出　3.2 或 3.3 → 3.4 → 确认后进入 4。仅完整播放的节拍计入引导次数。</text>
+<text x="94" y="1515" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#153d35">核对历史　4 → 返回首页 → 打开历史记录 → 核对动作、时长、引导次数和完成或中断状态。</text>
+<text x="62" y="1620" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#116851">郝诗佳     /     交互设计与高保真原型                                         2026.12.21</text>
+<text x="1410" y="1620" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#116851">02   /   02</text></svg>
