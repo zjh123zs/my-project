@@ -34,7 +34,7 @@ const buddy = $('.buddy');
 let guideKey = '', completedSets = 0, restTimer;
 
 function coach(mood, line) {
-  if (buddy.dataset.mood !== mood) buddy.dataset.mood = mood;
+  if (buddy.dataset.mood !== mood) { buddy.dataset.mood = mood; showMood(mood); }
   set('#message',line);
 }
 function encourage({preparing,paused,active,target,goal,reps}) {
@@ -138,9 +138,16 @@ function save() {
 }
 function settle() {
   if (record) return;
-  if (session.result==='取消') return home();
+  if (session.result==='取消') {
+    playing=false;
+    home();
+    syncScreen();
+    return;
+  }
   record = {id:crypto.randomUUID?.() || Date.now()+'-'+Math.random(),at:Date.now(),ms:session.active,
     result:session.result,motion,beat:session.beat,reps:session.reps};
+  window.scrollTo(0,0);
+  page('result');
   const done = record.result==='完成';
   $('.stage').classList.add('settled');
   set('#title',done?'训练完成':'提前结束');
@@ -184,6 +191,7 @@ function update(now) {
   if (result) settle();
 }
 function start() {
+  page('training');
   clearTimeout(restTimer);
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = true;
@@ -200,6 +208,7 @@ function start() {
   update(performance.now());
 }
 function home() {
+  page('preview');
   clearTimeout(restTimer);
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = false;
@@ -211,7 +220,7 @@ function home() {
   $('#status').hidden = $('#stats').hidden = secondary.hidden = $('#warning').hidden = true;
   coach('idle','准备好了吗？我来帮你数拍！');
   set('#title',exercise.name);
-  set('#primary span','开始训练');
+  set('#primary span','开始跟练');
   $('#primary use').setAttribute('href','#play');
   showPreview();
 }
@@ -294,7 +303,7 @@ $('#preview').onclick = ()=>{ playing=!playing; showPreview(); };
 $('#slow').onclick = ()=>{
   previewRate = previewRate === 1 ? 0.5 : 1;
   $('#slow').setAttribute('aria-pressed',previewRate===.5);
-  set('#slow',previewRate===.5?'1× 原速':'0.5× 慢看');
+  set('#slow',previewRate===.5?'0.5 ×':'1.0 ×');
   showPreview();
 };
 const angles = document.querySelectorAll('[data-view]');
@@ -334,14 +343,54 @@ document.querySelectorAll('[data-seconds]').forEach(btn=>btn.onclick=()=>{
   document.querySelectorAll('[data-seconds]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
   showPreview();
 });
+// Android exposes this control bridge only to the bundled top-level page.
+const screenBridge = window === window.top && window.bridge
+  && typeof window.bridge.postMessage === 'function' ? window.bridge : null;
+let lastScreenState;
+function syncScreen() {
+  if (!screenBridge) return;
+  const visible = !document.hidden && !modal.open && !$('main').hidden && !primary.disabled;
+  const active = visible && (session ? !record && !session.paused && !session.result : playing);
+  const state = active ? 'ACTIVE' : 'IDLE';
+  if (lastScreenState !== state) {
+    screenBridge.postMessage(state);
+    lastScreenState = state;
+  }
+}
+if (screenBridge) {
+  screenBridge.addEventListener('message', event => {
+    const data = event && event.data;
+    if (data === 'PAUSE') interrupt();
+    else if (data === 'FOREGROUND') {
+      lastScreenState = null;
+      syncScreen();
+    } else if (data === 'BACK') {
+      const handled = typeof handleBack === 'function' && handleBack();
+      screenBridge.postMessage(handled ? 'BACK_HANDLED' : 'BACK_UNHANDLED');
+    }
+  });
+  const startScreenBridge = () => {
+    lastScreenState = null;
+    screenBridge.postMessage('READY');
+    syncScreen();
+  };
+  if (document.readyState === 'complete') startScreenBridge();
+  else document.addEventListener('DOMContentLoaded', startScreenBridge, {once:true});
+}
 function interrupt() {
+  if (!session && playing && !$('main').hidden && !primary.disabled) {
+    playing=false;
+    showPreview();
+  }
   wasRunning=false;
   if (promptType==='exit') set('#cancel','返回暂停页');
   pause();
+  syncScreen();
 }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) interrupt(); last=performance.now(); });
 window.addEventListener('pagehide',interrupt);
 function animate(now) {
+  if (!document.hidden && !modal.open && document.body.dataset.screen==='home') animateToday(now);
   if (!document.hidden && !modal.open && !$('main').hidden) {
     if (session) update(now);
     else if (playing) {
@@ -350,6 +399,7 @@ function animate(now) {
     }
   }
   last=now;
+  syncScreen();
   requestAnimationFrame(animate);
 }
 try {

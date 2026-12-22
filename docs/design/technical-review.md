@@ -1,8 +1,8 @@
-# 动小伴第三阶段技术评估 · 0.2
+# 动小伴第三阶段技术评估 · 0.5.1
 
 2026 年 12 月 22 日 · 谭华斌 · 供 D5 复核
 
-[下载 Android 调试包](../../output/MoveMate-debug.apk) · [安装与构建](../../android/README.md) · [真机记录](device-validation.md) · [动作实现与参考来源](../../prototype/rowing-demo/README.md)
+[下载 Android 调试包](../../output/MoveMate-0.5.1-debug.apk) · [安装与构建](../../android/README.md) · [测试记录](device-validation.md) · [动作实现与参考来源](../../prototype/rowing-demo/README.md)
 
 建议保留三个动作和三档时长。首页及结算页统一写“引导次数”，程序没有检测用户实际运动。原型可用于组内走查，首轮用户测试仍按团队安排使用高保真原型。
 
@@ -14,7 +14,7 @@
 | 站姿提踵 | 侧面及脚部放大图，避免按钮挡住脚跟 | 3 秒 | 10 / 20 / 40 |
 | 站姿侧抬腿 | 正面镜像交替，单侧抬起再还原计一次 | 3 秒 | 10 / 20 / 40，左右各半 |
 
-新增动作参考 NHS 文字说明，用程序计算关节轨迹，没有打包参考站点的图片或视频。三项示范均沿用 FebruarySea Workout Motion，版本 d9df00e，生成的 SVG 也受 PolyForm Noncommercial 1.0.0 约束。课程非商业演示保留[署名和许可全文](../../prototype/rowing-demo/ATTRIBUTION.txt)，APK 已包含该文件。其他用途应先核对授权，必要时改用独立绘制的示意图。APK 中的五个伙伴为 SVG 和 CSS 技术样例，用于验证切换、设置保存及训练状态响应。最终角色形象、配色和动效以 UI 设计稿为准。
+新增动作参考 NHS 文字说明，用程序计算关节轨迹，没有打包参考站点的图片或视频。三项示范均沿用 FebruarySea Workout Motion，版本 d9df00e，生成的 SVG 也受 PolyForm Noncommercial 1.0.0 约束。课程非商业演示保留[署名和许可全文](../../prototype/rowing-demo/ATTRIBUTION.txt)，APK 已包含该文件。其他用途应先核对授权，必要时改用独立绘制的示意图。APK 使用团队提供的 11 张伙伴 PNG，包括五张基础形象、五张待机图和橘子划船图。其他动作组合复用待机图，配合节拍和文字反馈。
 
 ## 新增工作量
 
@@ -38,10 +38,10 @@
 | 结算 | 分别中断与自然完成，核对有效时长、完整节拍与庆祝次数 | 计时脚本通过。谭华斌已人工复核，只有自然完成时庆祝一次，中断不庆祝 |
 | 历史 | 保存 11 条，查看首条，取消清空后再确认清空，重开 | 一台手机反馈通过，未提供逐项截图 |
 
-在仓库根目录执行 node prototype/rowing-demo/check.cjs 可复查计时逻辑。当前仅汇总 Redmi Note 14 Pro 一台真机，安装包版本未追溯，不能据此判定其他机型通过。尚未取得可核对的 Figma 版本链接，上表不计作 Figma 走查。收到链接后按表记录页面版本、差异和复测结果，重点检查脚部遮挡、暂停返回与清空确认。
+在仓库根目录运行 `node prototype/rowing-demo/check.cjs` 和 `node prototype/rowing-demo/check-integration.cjs`，分别检查计时和页面交互。当前仅汇总 Redmi Note 14 Pro 一台真机，安装包版本未追溯，不能据此判定其他机型通过。上表为初稿验证。已取得 Figma V0.1 链接，实际走查范围和后续改动见[各版本交互与架构核对记录](s3-integration.md)。
 
 ## 安装包核对
 
-MoveMate-debug.apk 为 0.2 调试版，最低 Android 8.0。APK v2 签名验证通过，包内九个网页资源与本次本地源码逐字节一致。签名密钥不随工程提交。
+MoveMate-0.5.1-debug.apk 最低支持 Android 8.0。APK v2 签名验证通过，包内九项网页及许可文件和十一张 PNG 均与构建时的本地源码逐字节一致。谭华斌试用 0.5.1 后反馈未发现问题，设备环境和逐项结果未记录。签名密钥不随工程提交。
 
-SHA-256：036aaa9c5467fe3d41bc810fc3d7a9559cc520e5f2a917dcdac735eb6abf1894
+SHA-256：6e1a3aef3190fdcdac0c2f1174a7cb26e0b930994caefe9d354caf17ff0a07eb

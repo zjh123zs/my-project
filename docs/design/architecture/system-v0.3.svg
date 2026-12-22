@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1416" viewBox="0 0 1440 1416" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>动小伴首版系统架构草图 V0.3</title><desc>网页报告活动状态，Android 按需控制屏幕常亮，手动锁屏后暂停计时。WebView 请求由本地资源加载器映射到安装包。网页应用处理训练操作与反馈，设置和结果留在本机。</desc><rect x="0" y="0" width="1440" height="1416" rx="0" fill="#fbfcfa" stroke="none" stroke-width="1.6"/>
+<g aria-label="标题">
+<rect x="42" y="35" width="66" height="66" rx="20" fill="#086d57" stroke="none" stroke-width="1.6"/>
+<g fill="#eaffb8" transform="translate(75 68) rotate(-14)"><ellipse cx="-18" cy="-5" rx="4.6" ry="7.2" transform="rotate(-18 -18 -5)"/><ellipse cx="-6" cy="-13" rx="5" ry="7.4"/><ellipse cx="7" cy="-13" rx="5" ry="7.4"/><ellipse cx="18" cy="-4" rx="4.6" ry="7" transform="rotate(18 18 -4)"/><path d="M-13 8 Q0 -10 13 8 C22 23 8 18 0 18 C-10 18 -20 21 -13 8Z"/></g>
+<text x="128" y="66" fill="#133e37" font-size="36" font-weight="700" text-anchor="start">动小伴系统架构</text>
+<text x="129" y="100" fill="#43665f" font-size="20" font-weight="500" text-anchor="start">MoveMate    /    Android 单机离线方案</text>
+<rect x="1152" y="44" width="244" height="48" rx="24" fill="#e0f1e9" stroke="none" stroke-width="1.6"/>
+<text x="1274" y="76" fill="#086d57" font-size="22" font-weight="700" text-anchor="middle">设计草图   V0.3</text>
+</g>
+<g aria-label="WebView 内的网页应用">
+<rect x="42" y="140" width="504" height="528" rx="22" fill="#eef7f2" stroke="#bbd9ce" stroke-width="1.6"/>
+<g transform="translate(67 168) scale(1)">
+<path d="M4 3H26Q28 3 28 5V24Q28 26 26 26H4Q2 26 2 24V5Q2 3 4 3Z M2 10H28 M7 6.5H8 M12 6.5H13 M8 16H22 M8 21H17" fill="none" stroke="#086d57" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="111" y="191" fill="#133e37" font-size="26" font-weight="700" text-anchor="start">WebView 网页端</text>
+<text x="523" y="189" fill="#43665f" font-size="17" font-weight="500" text-anchor="end">HTML / CSS / JS</text>
+<rect x="65" y="217" width="458" height="96" rx="14" fill="white" stroke="#cbdfd6" stroke-width="1.6"/>
+<text x="86" y="253" fill="#153c37" font-size="22" font-weight="700" text-anchor="start">界面与输入</text>
+<text x="86" y="289" fill="#43665f" font-size="20" font-weight="400" text-anchor="start">触控交互、动作绘制、伙伴反馈与历史</text>
+<path d="M148 315 L148 366" fill="none" stroke="#317766" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 368 l5.999999999999999 -12 l-12 7.347880794884119e-16 Z" fill="#317766"/>
+<text x="165" y="348" fill="#086d57" font-size="18" font-weight="600" text-anchor="start">用户操作</text>
+<path d="M459 369 L459 317" fill="none" stroke="#317766" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459 315 l-6.000000000000001 12 l12 7.347880794884119e-16 Z" fill="#317766"/>
+<text x="441" y="348" fill="#086d57" font-size="18" font-weight="600" text-anchor="end">更新界面</text>
+<rect x="65" y="370" width="458" height="165" rx="14" fill="white" stroke="#cbdfd6" stroke-width="1.6"/>
+<g transform="translate(85 387) scale(0.9)">
+<path d="M14 6a11 11 0 1 0 .001 0 M14 12V17L19 20 M10 2H18 M14 2V5 M23 8L26 5" fill="none" stroke="#086d57" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="122" y="410" fill="#153c37" font-size="22" font-weight="700" text-anchor="start">训练状态机</text>
+<text x="86" y="446" fill="#43665f" font-size="20" font-weight="400" text-anchor="start">用 performance.now() 累计有效时长</text>
+<text x="86" y="479" fill="#43665f" font-size="19" font-weight="400" text-anchor="start">用完整节拍计数，完成或中断只结算一次</text>
+<text x="86" y="512" fill="#086d57" font-size="18" font-weight="500" text-anchor="start">页面隐藏时也暂停（visibilitychange）</text>
+<rect x="65" y="553" width="458" height="94" rx="14" fill="#e0eef7" stroke="none" stroke-width="1.6"/>
+<g transform="translate(85 569) scale(0.86)">
+<path d="M2 7C2 0 26 0 26 7C26 14 2 14 2 7V23C2 30 26 30 26 23V7 M2 15C2 22 26 22 26 15" fill="none" stroke="#255677" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="123" y="592" fill="#255677" font-size="21" font-weight="700" text-anchor="start">网页侧本机存储</text>
+<text x="86" y="625" fill="#255677" font-size="18" font-weight="400" text-anchor="start">设置与训练记录在本机读写，不经过消息桥</text>
+</g>
+<g aria-label="Android Activity">
+<rect x="1024" y="140" width="374" height="528" rx="22" fill="#f0f4f5" stroke="#c4d7d6" stroke-width="1.6"/>
+<g transform="translate(1045 167) scale(1)">
+<path d="M7 2H21Q24 2 24 5V25Q24 28 21 28H7Q4 28 4 25V5Q4 2 7 2Z M11 24H17 M12 6H16" fill="none" stroke="#086d57" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1087" y="191" fill="#133e37" font-size="26" font-weight="700" text-anchor="start">Android 原生端</text>
+<rect x="1047" y="217" width="328" height="122" rx="14" fill="#fff" stroke="#cbdfd6" stroke-width="1.6"/>
+<text x="1066" y="252" fill="#153c37" font-size="21" font-weight="700" text-anchor="start">Activity 与 WebView 配置</text>
+<text x="1066" y="288" fill="#43665f" font-size="18" font-weight="400" text-anchor="start">加载页面前注册消息监听，仅接受</text>
+<text x="1066" y="316" fill="#43665f" font-size="18" font-weight="400" text-anchor="start">应用本地域的主框架消息。</text>
+<rect x="1047" y="356" width="328" height="148" rx="14" fill="#fff" stroke="#cbdfd6" stroke-width="1.6"/>
+<text x="1066" y="391" fill="#153c37" font-size="21" font-weight="700" text-anchor="start">生命周期与系统返回键</text>
+<text x="1066" y="425" fill="#43665f" font-size="18" font-weight="400" text-anchor="start">onPause 释放常亮并通知暂停</text>
+<text x="1066" y="454" fill="#43665f" font-size="18" font-weight="400" text-anchor="start">onResume 不自动恢复跟练</text>
+<text x="1066" y="482" fill="#43665f" font-size="18" font-weight="400" text-anchor="start">跟练中按返回键，先确认退出</text>
+<rect x="1047" y="521" width="328" height="126" rx="14" fill="#133e37" stroke="none" stroke-width="1.6"/>
+<text x="1066" y="559" fill="#d0fac0" font-size="22" font-weight="700" text-anchor="start">窗口常亮控制</text>
+<text x="1066" y="596" fill="#fff" font-size="20" font-weight="600" text-anchor="start">FLAG_KEEP_SCREEN_ON</text>
+<text x="1066" y="626" fill="#deeee6" font-size="18" font-weight="400" text-anchor="start">依据前台状态与网页活动设置</text>
+</g>
+<g aria-label="事件桥接建议">
+<rect x="578" y="165" width="46" height="32" rx="8" fill="#98531a" stroke="none" stroke-width="1.6"/>
+<text x="601" y="188" fill="white" font-size="18" font-weight="700" text-anchor="middle">01</text>
+<text x="637" y="190" fill="#98531a" font-size="25" font-weight="700" text-anchor="start">事件桥接</text>
+<rect x="875" y="164" width="115" height="32" rx="16" fill="#ffefd8" stroke="none" stroke-width="1.6"/>
+<text x="932" y="187" fill="#98531a" font-size="17" font-weight="700" text-anchor="middle">建议方案</text>
+<text x="785" y="242" fill="#153c37" font-size="20" font-weight="600" text-anchor="middle">网页先发 READY，再报告活动状态</text>
+<text x="785" y="274" fill="#98531a" font-size="19" font-weight="600" text-anchor="middle">bridge.postMessage(…)</text>
+<path d="M548 295 L1020 295" fill="none" stroke="#98531a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1022 295 l-12 -6 l0 12 Z" fill="#98531a"/>
+<text x="785" y="327" fill="#98531a" font-size="18" font-weight="600" text-anchor="middle">WebViewCompat.addWebMessageListener</text>
+<text x="785" y="356" fill="#43665f" font-size="18" font-weight="400" text-anchor="middle">接收并校验状态，保留回复对象</text>
+<text x="785" y="416" fill="#153c37" font-size="20" font-weight="600" text-anchor="middle">通知网页暂停、回前台或处理返回键</text>
+<path d="M1022 437 L550 437" fill="none" stroke="#98531a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M548 437 l12 5.999999999999998 l-1.4695761589768238e-15 -12 Z" fill="#98531a"/>
+<text x="785" y="471" fill="#98531a" font-size="19" font-weight="600" text-anchor="middle">JavaScriptReplyProxy.postMessage</text>
+<text x="785" y="504" fill="#43665f" font-size="18" font-weight="400" text-anchor="middle">网页同步计时、动画和引导次数</text>
+<path d="M585 539H981" fill="none" stroke="#e4ddce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="785" y="579" fill="#98531a" font-size="20" font-weight="700" text-anchor="middle">网页发状态，原生端决定是否常亮</text>
+<text x="785" y="614" fill="#43665f" font-size="18" font-weight="400" text-anchor="middle">页面重载时先清除旧状态，再重新握手</text>
+</g>
+<path d="M1211 669 L1211 699" fill="none" stroke="#317766" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1211 701 l5.999999999999999 -12 l-12 7.347880794884119e-16 Z" fill="#317766"/>
+<g aria-label="常亮开关与中断保护">
+<rect x="42" y="703" width="1356" height="227" rx="21" fill="#133e37" stroke="none" stroke-width="1.6"/>
+<rect x="69" y="728" width="46" height="32" rx="8" fill="#2a6c59" stroke="none" stroke-width="1.6"/>
+<text x="92" y="751" fill="white" font-size="18" font-weight="700" text-anchor="middle">02</text>
+<text x="130" y="753" fill="white" font-size="26" font-weight="700" text-anchor="start">防自动息屏</text>
+<text x="1368" y="752" fill="#c4e4d7" font-size="20" font-weight="500" text-anchor="end">Activity 窗口策略</text>
+<path d="M70 774H1366" fill="none" stroke="#427068" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="820" fill="#cef7b9" font-size="22" font-weight="700" text-anchor="start">开启常亮</text>
+<text x="70" y="857" fill="#fff" font-size="19" font-weight="400" text-anchor="start">前台播放示范、准备倒计时或正式跟练</text>
+<text x="70" y="893" fill="#e2f2e9" font-size="17" font-weight="500" text-anchor="start">window.addFlags(FLAG_KEEP_SCREEN_ON)</text>
+<path d="M518 797v107" fill="none" stroke="#477369" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="542" y="820" fill="#cef7b9" font-size="22" font-weight="700" text-anchor="start">解除常亮</text>
+<text x="542" y="857" fill="#fff" font-size="19" font-weight="400" text-anchor="start">暂停、取消、结束、离页或退到后台</text>
+<text x="542" y="893" fill="#e2f2e9" font-size="17" font-weight="500" text-anchor="start">window.clearFlags(FLAG_KEEP_SCREEN_ON)</text>
+<path d="M990 797v107" fill="none" stroke="#477369" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1014" y="820" fill="#cef7b9" font-size="22" font-weight="700" text-anchor="start">手动锁屏或切换应用</text>
+<text x="1014" y="857" fill="#fff" font-size="19" font-weight="400" text-anchor="start">冻结计时、动画与引导次数</text>
+<text x="1014" y="893" fill="#e2f2e9" font-size="18" font-weight="500" text-anchor="start">返回后点“继续”才恢复训练与常亮</text>
+</g>
+<g transform="translate(0,30)">
+<g aria-label="AndroidX WebKit 本地资源请求与响应">
+<rect x="42" y="927" width="1356" height="374" rx="22" fill="#f0f6fb" stroke="#c0d6e6" stroke-width="1.6"/>
+<rect x="70" y="953" width="46" height="32" rx="8" fill="#255677" stroke="none" stroke-width="1.6"/>
+<text x="93" y="976" fill="white" font-size="18" font-weight="700" text-anchor="middle">03</text>
+<text x="130" y="978" fill="#255677" font-size="26" font-weight="700" text-anchor="start">本地资源加载</text>
+<text x="1368" y="976" fill="#255677" font-size="19" font-weight="500" text-anchor="end">AndroidX WebKit     /     以首页请求为例</text>
+<text x="72" y="1024" fill="#255677" font-size="19" font-weight="700" text-anchor="start">入口</text>
+<text x="137" y="1024" fill="#255677" font-size="21" font-weight="500" text-anchor="start">https://appassets.androidplatform.net/assets/index.html</text>
+<rect x="70" y="1054" width="325" height="171" rx="15" fill="#fff" stroke="#c9dae5" stroke-width="1.6"/>
+<g transform="translate(94 1080) scale(0.9)">
+<path d="M4 3H26Q28 3 28 5V24Q28 26 26 26H4Q2 26 2 24V5Q2 3 4 3Z M2 10H28 M7 6.5H8 M12 6.5H13 M8 16H22 M8 21H17" fill="none" stroke="#255677" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="132" y="1104" fill="#153c37" font-size="25" font-weight="700" text-anchor="start">WebView</text>
+<text x="95" y="1150" fill="#43665f" font-size="20" font-weight="400" text-anchor="start">发起本地 HTTPS 请求</text>
+<text x="95" y="1187" fill="#43665f" font-size="20" font-weight="400" text-anchor="start">接收响应并渲染页面</text>
+<text x="637" y="1081" fill="#255677" font-size="19" font-weight="600" text-anchor="middle">WebViewClient.shouldInterceptRequest</text>
+<path d="M397 1102 L875 1102" fill="none" stroke="#255677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M877 1102 l-12 -6 l0 12 Z" fill="#255677"/>
+<path d="M877 1170 L399 1170" fill="none" stroke="#255677" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M397 1170 l12 5.999999999999998 l-1.4695761589768238e-15 -12 Z" fill="#255677"/>
+<text x="637" y="1206" fill="#255677" font-size="20" font-weight="600" text-anchor="middle">返回 WebResourceResponse</text>
+<rect x="879" y="1054" width="490" height="171" rx="15" fill="#fff" stroke="#c9dae5" stroke-width="1.6"/>
+<g transform="translate(903 1078) scale(1)">
+<path d="M2 8L14 2L26 8V22L14 28L2 22Z M2 8L14 14L26 8 M14 14V28 M8 5L20 11" fill="none" stroke="#255677" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="941" y="1103" fill="#153c37" font-size="24" font-weight="700" text-anchor="start">WebViewAssetLoader</text>
+<text x="904" y="1145" fill="#43665f" font-size="19" font-weight="400" text-anchor="start">AssetsPathHandler 将 /assets/ 映射到 APK 内</text>
+<text x="904" y="1186" fill="#43665f" font-size="19" font-weight="400" text-anchor="start">读取网页、3 个动作示范与 5 个伙伴素材</text>
+<text x="73" y="1271" fill="#255677" font-size="20" font-weight="700" text-anchor="start">离线策略</text>
+<text x="187" y="1271" fill="#153c37" font-size="20" font-weight="400" text-anchor="start">未命中时由应用显式拦截并返回本地错误，页面提示重试，避免回退到网络。</text>
+</g>
+<text x="45" y="1348" fill="#43665f" font-size="19" font-weight="700" text-anchor="start">真机待验</text>
+<text x="155" y="1348" fill="#43665f" font-size="19" font-weight="400" text-anchor="start">短息屏超时下跟练 120 秒、暂停释放常亮、手动锁屏再继续、断网冷启动</text>
+<text x="1395" y="1348" fill="#43665f" font-size="18" font-weight="500" text-anchor="end">人机交互技术第 3 组</text>
+</g></svg>

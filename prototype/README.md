@@ -1,8 +1,10 @@
 # 动小伴站姿跟练 Demo
 
-## 三动作验证版
+## 三动作验证版 · 0.5.1
 
-用 Chrome 或 Edge 打开 [rowing-demo/index.html](rowing-demo/index.html)，在顶部选择后拉划船、站姿提踵或站姿侧抬腿。划船保留三个视角，提踵提供脚部放大图，侧抬腿按正面镜像左右交替。运行及验证步骤见[三动作说明](rowing-demo/README.md)。
+[Android 安装包](../output/MoveMate-0.5.1-debug.apk) · [安装与构建说明](../android/README.md)
+
+用 Chrome 或 Edge 打开 [rowing-demo/index.html](rowing-demo/index.html)，选择伙伴或跳过后，在首页选择后拉划船、站姿提踵或站姿侧抬腿。划船保留三个视角，提踵提供脚部放大图，侧抬腿按正面镜像左右交替。运行及验证步骤见[三动作说明](rowing-demo/README.md)。
 
 ## 双视角原版（PR #9）
 
@@ -10,4 +12,4 @@
 
 在 `rowing-demo` 目录用 Node.js 24 运行 `node check.cjs` 检查计时和计数，运行 `node motion.mjs` 重新生成两个视角的动作帧。包内 README 说明各模块的复用方式。复用 FebruarySea 绘制引擎和人物素材时请保留随包署名和非商业许可。
 
-当前验证范围为桌面浏览器。APK 封装与 Android 真机适配的预计工时见[评估报告第六节](../docs/research/technology/function-cost.md)。
+双视角原版仅在桌面浏览器验证。APK 封装与 Android 真机适配的预计工时见[评估报告第六节](../docs/research/technology/function-cost.md)。

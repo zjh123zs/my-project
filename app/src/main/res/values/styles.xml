@@ -2,8 +2,8 @@
     <style name="MoveMateTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:statusBarColor">#F5F8F3</item>
-        <item name="android:navigationBarColor">#F5F8F3</item>
-        <item name="android:windowBackground">#F5F8F3</item>
+        <item name="android:statusBarColor">#E4F5ED</item>
+        <item name="android:navigationBarColor">#E4F5ED</item>
+        <item name="android:windowBackground">#E4F5ED</item>
     </style>
 </resources>

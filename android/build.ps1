@@ -9,8 +9,15 @@ try {
     & ./gradlew.bat :app:assembleDebug
     if ($LASTEXITCODE -ne 0) { throw "Gradle failed ($LASTEXITCODE)" }
     New-Item -ItemType Directory -Path output -Force | Out-Null
-    Copy-Item -LiteralPath app/build/outputs/apk/debug/app-debug.apk -Destination output/MoveMate-debug.apk
-    Get-FileHash output/MoveMate-debug.apk
+    $dir = 'app/build/outputs/apk/debug'
+    $metadata = Get-Content -Raw -LiteralPath "$dir/output-metadata.json" | ConvertFrom-Json
+    $apk = $metadata.elements[0]
+    if ($metadata.elements.Count -ne 1 -or $apk.versionName -notmatch '^\d+(\.\d+)+$') {
+        throw 'Expected a single debug APK with a numeric version name.'
+    }
+    $target = "output/MoveMate-$($apk.versionName)-debug.apk"
+    Copy-Item -LiteralPath (Join-Path $dir $apk.outputFile) -Destination $target
+    Get-FileHash -LiteralPath $target
 } finally {
     Pop-Location
 }

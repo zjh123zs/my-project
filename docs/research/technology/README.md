@@ -1,5 +1,11 @@
 # 动小伴｜技术调研与功能评估
 
+## 第三阶段 · Android 0.5.1
+
+[交互与架构核对](../../design/s3-integration.md) · [三个动作与五位伙伴](../../../prototype/rowing-demo/README.md) · [安装与构建](../../../android/README.md)
+
+以下为原阶段的成本估算和样例归档。
+
 ## 第二阶段 · 功能实现与成本评估 · 谭华斌
 
 [评估正文](function-cost.md) · [报告 PDF](../../../output/pdf/功能实现与成本评估-谭华斌.pdf) · [第二版手绘草图](figures/training-flow-sketch-v2.jpg) · [跟练流程图](figures/rowing-flow.svg)

@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>站姿跟练 · 动小伴</title>
+<title>MoveMate · 动小伴</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="companion.css">
 <script defer src="frames.js"></script><script defer src="lower-frames.js"></script>
 <script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script>
 </head>
-<body>
+<body data-screen="welcome">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2 8.5 3.5L21 11q1.5 1 0 2L8.5 20.5Q6 22 6 19Z"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path stroke-width="4.7" d="M7 5v14M17 5v14"/></symbol>
@@ -18,18 +18,43 @@
 <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10V8q0-3 3-3h14l-3-3m3 3-3 3m4 6v2q0 3-3 3H4l3-3m-3 3 3 3"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M6 18C0 3 14 5 21 2C20 13 20 22 6 18ZM3 22L15 10"/></symbol>
+<symbol id="room" viewBox="0 0 24 24"><path d="M2 12H22M7 7L2 12L7 17M17 7L22 12L17 17"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H6L12 4V20L6 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
 </defs></svg>
+<svg id="park" viewBox="0 0 390 470" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#abe985"/><stop offset="1" stop-color="#e3f9af"/></linearGradient>
+ <g id="tree"><path fill="#74ce85" d="M0 0C-34 5-35-29-20-36C-19-65 14-68 17-42C39-35 34-1 0 0"/><path d="M0 15V-35M0-8L-13-22M0-18L10-29" stroke="#4fa681" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+ <g id="flower"><path d="M0 5V-5M5 0H-5" stroke="white" stroke-width="7" stroke-linecap="round"/><circle r="4" fill="#ffe272"/></g>
+ <path id="cloud" d="M0 0Q0-12 14-10Q21-34 43-16Q60-18 61-6Q76-7 77 0Z" fill="#fff" opacity=".84"/>
+ </defs>
+ <circle cx="198" cy="103" r="17" fill="#ffdf54"/><circle cx="198" cy="103" r="25" fill="none" stroke="#ffdb42" stroke-width="8" stroke-dasharray="3 10.1"/>
+ <use href="#cloud" x="15" y="109"/><use href="#cloud" x="284" y="133"/>
+ <path fill="#98e2bd" d="M0 185Q70 138 200 206Q298 137 390 173V300H0Z"/>
+ <path fill="#c4f49b" d="M0 175Q175 225 390 180V300H0Z"/>
+ <use href="#tree" transform="translate(23 198) scale(.96)"/><use href="#tree" transform="translate(59 207) scale(.58)"/>
+ <use href="#tree" transform="translate(360 207) scale(1.12)"/><use href="#tree" transform="translate(320 211) scale(.6)"/>
+ <path fill="url(#lawn)" d="M0 211Q60 184 201 219Q320 176 390 211V470H0Z"/>
+ <g fill="none" stroke="#88d66b" stroke-linecap="round" stroke-width="3"><path d="M19 265l-3-5m8 4 4-7M72 350l-4-7m9 6 4-7M300 260l-3-6m9 6 4-5M263 369l-3-6m9 6 4-5M142 407l-3-6m9 6 4-5"/></g>
+ <use href="#flower" x="47" y="234"/><use href="#flower" x="365" y="276"/><use href="#flower" x="26" y="365"/><use href="#flower" x="210" y="402"/><use href="#flower" x="337" y="380"/>
+</svg>
 <header>
-  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>动小伴</div>
-  <button id="backHome" hidden>‹ 返回首页</button>
-  <button id="records"><svg><use href="#history"/></svg>训练记录</button>
+  <button id="backHome" hidden aria-label="返回首页">‹</button>
+  <h1 id="title" hidden>后拉划船</h1>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>MoveMate</div>
+  <button id="skipWelcome">跳过 ›</button>
+  <button id="records" hidden><svg><use href="#history"/></svg>历史记录</button>
 </header>
-<div id="landing">
+<section id="welcome">
+  <div id="groupArt" aria-label="芽芽、云朵、布丁、橘子和糯米"></div>
+  <div><h1>今天也一起动一动吧</h1><p>我们一起积攒活力</p></div>
+  <button id="meet">认识我的运动伙伴</button>
+</section>
+<div id="landing" hidden>
   <section id="garden">
-    <div id="portrait"></div>
-    <div id="hello"><small id="subtitle"></small><h1 id="greeting"></h1>
-      <button id="editPartner">更换伙伴 · 改昵称</button>
-    </div>
+    <button id="editPartner" aria-label="更换伙伴或修改昵称"><span id="greeting"></span><span id="portrait"></span></button>
+    <div id="hello"><span id="subtitle"></span></div>
   </section>
   <p id="notice" role="status" hidden></p>
   <section id="profile" hidden>
@@ -41,33 +66,25 @@
     <button id="saveProfile">一起出发</button><button id="skip">跳过，直接开始</button>
   </section>
   <section id="catalog" hidden>
-    <h2>想练哪个动作？</h2>
-    <p>站姿徒手 · 轻强度 · 静音示范</p>
+    <section id="today" aria-label="今日推荐">
+      <div class="featured">
+        <div><div class="badge"><svg><use href="#leaf"/></svg>今日推荐</div>
+        <h2 id="todayName"></h2><p id="todayHint"></p><div id="todayTags"></div></div>
+        <div id="todayDemo" aria-hidden="true"></div>
+      </div>
+      <div class="todayTime" role="group" aria-label="推荐跟练时长">
+        <button data-today="30" aria-pressed="true">30 秒</button>
+        <button data-today="60" aria-pressed="false">60 秒</button>
+        <button data-today="120" aria-pressed="false">120 秒</button>
+      </div>
+      <div class="todayActions"><button id="watchToday"><svg><use href="#play"/></svg>查看示范</button><button id="startToday">开始运动</button></div>
+    </section>
+    <div class="listHead"><h2>全部动作</h2><label><select id="filter" aria-label="按活动部位筛选"><option value="">全部</option><option value="row">肩背</option><option value="calf">小腿</option><option value="side">髋腿</option></select></label></div>
     <div id="cards"></div>
   </section>
 </div>
 <main hidden>
 <section class="stage" aria-label="动作示范">
-  <svg class="land" preserveAspectRatio="none" viewBox="0 0 600 560" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cdeef0"/><stop offset=".7" stop-color="#f6fce5"/></linearGradient>
-      <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#d3ed9d"/><stop offset="1" stop-color="#a8d990"/></linearGradient>
-      <g id="tree"><path fill="#76b995" d="M0 0C-56 0-18-102 0-102S54 0 0 0"/><path d="M0 14v-83M0-28l13-12M0-42l-9-11" fill="none" stroke="#52997f" stroke-width="3" stroke-linecap="round"/></g>
-      <g id="tuft" stroke="#78b77b" stroke-width="4" stroke-linecap="round"><path d="M0 0l-4-6m11 6 4-9"/></g>
-      <path id="cloud" fill="white" d="M0 0Q0-17 21-16C25-43 65-48 75-22Q100-25 103-8Q119-9 121 0Z"/>
-    </defs>
-    <path fill="url(#sky)" d="M0 0h600v560H0z"/>
-    <circle cx="458" cy="130" r="58" fill="#fff3b0"/><use href="#cloud" x="433" y="163" opacity=".88"/>
-    <use href="#cloud" x="42" y="195" opacity=".8"/><use href="#cloud" transform="translate(177 110) scale(.54)" opacity=".65"/>
-    <path fill="#bee5c5" d="M0 340Q120 246 269 342Q470 213 600 302V540H0Z"/>
-    <path fill="#98d1af" d="M0 298Q125 291 289 382Q431 345 600 314V530H0Z"/>
-    <use href="#tree" transform="translate(48 380) scale(1.2)"/><use href="#tree" transform="translate(98 389) scale(.76)"/>
-    <use href="#tree" transform="translate(545 364) scale(1.38)"/><use href="#tree" transform="translate(490 382) scale(.87)"/>
-    <path fill="#b7df91" d="M0 358Q156 359 307 403Q488 343 600 354V560H0Z"/>
-    <path fill="url(#grass)" d="M0 420Q345 355 600 399V560H0Z"/>
-    <use href="#tuft" x="62" y="448"/><use href="#tuft" x="145" y="404"/><use href="#tuft" x="478" y="429"/><use href="#tuft" x="515" y="488"/><use href="#tuft" x="103" y="516"/>
-    <g fill="#fffde6"><circle cx="78" cy="475" r="4"/><circle cx="91" cy="470" r="3"/><circle cx="555" cy="408" r="4"/><circle cx="21" cy="407" r="3"/></g>
-  </svg>
   <div class="shadow"></div>
   <svg id="actor" viewBox="49 66 240 268" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="后拉划船，站姿双臂前伸与屈肘后拉交替">
     <g id="figure"></g>
@@ -77,23 +94,26 @@
     <use href="#figure"/>
   </svg>
   <div class="tools">
-    <button id="preview" aria-label="暂停动作预览"><svg><use href="#bars"/></svg><span>动作预览</span></button>
-    <span id="status" hidden></span>
+    <span id="status" hidden></span><div class="cue" id="cue"></div>
     <span id="orientation" hidden></span>
-    <button id="slow" aria-pressed="false" aria-label="半速预览" title="只调整预览速度，跟练节拍不变">0.5× 慢看</button>
     <div id="angle" role="group" aria-label="切换示范视角">
-      <button data-view="0" aria-pressed="true">斜侧</button>
+      <button data-view="0" aria-pressed="true">斜侧面</button>
       <button data-view="1" aria-pressed="false">侧面</button>
       <button data-view="2" aria-pressed="false">正面</button>
     </div>
+    <div class="playback">
+      <button id="replay"><svg><use href="#repeat"/></svg>重看</button>
+      <button id="preview" aria-label="暂停动作预览"><svg><use href="#bars"/></svg><span hidden></span></button>
+      <button id="slow" aria-pressed="false" aria-label="半速预览">1.0 ×</button>
+    </div>
   </div>
-  <div class="cue" id="cue"></div>
 </section>
 <section class="panel">
-  <div class="heading"><div class="tag"><span id="area">肩背训练</span> <i></i> 站姿徒手</div><h1 id="title">后拉划船</h1></div>
   <div id="setup">
-    <p class="how">站稳，双臂在肩高处前伸。双肘向外、向后拉，肩胛轻轻靠拢，胸口自然抬起。缓慢前伸还原，别耸肩或后仰。</p>
-    <div class="label"><svg><use href="#clock"/></svg>训练时长<button id="replay"><svg><use href="#repeat"/></svg>重新示范</button></div>
+    <h2><svg><use href="#leaf"/></svg>动作要领</h2>
+    <p class="how">双臂向前伸展，双肘向后拉，肩胛骨轻轻靠拢，再缓慢还原。</p>
+    <div class="tipLine"><span aria-hidden="true">✧</span><span id="safety">保持身体稳定，避免耸肩。</span></div>
+    <div class="label">跟练时长<span hidden id="area"></span></div>
     <div class="choices" role="group" aria-label="训练时长">
       <button aria-pressed="true" data-seconds="30">30 秒</button><button aria-pressed="false" data-seconds="60">60 秒</button><button aria-pressed="false" data-seconds="120">120 秒</button>
     </div>
@@ -109,7 +129,7 @@
     <div id="message" aria-live="polite">准备好了吗？我来帮你数拍！</div>
   </div>
   <div id="warning" hidden role="alert">记录未保存。<button id="retry">重试保存</button></div>
-  <div class="actions"><button id="secondary" hidden></button><button id="primary" disabled><svg><use href="#play"/></svg><span>开始训练</span></button></div>
+  <div class="actions"><button id="secondary" hidden></button><button id="primary" disabled><svg><use href="#play"/></svg><span>开始跟练</span></button></div>
 </section>
 </main>
 <footer><span>如有不适，请立即停止。</span><button id="license">动作绘制 · FebruarySea</button></footer>

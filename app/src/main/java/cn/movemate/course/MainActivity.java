@@ -1,22 +1,119 @@
 package cn.movemate.course;
 
 import android.app.Activity;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.*;
+import android.util.Log;
 import android.webkit.*;
 import android.widget.FrameLayout;
-import java.io.*;
+import android.widget.Button;
+import androidx.webkit.JavaScriptReplyProxy;
+import androidx.webkit.WebMessageCompat;
+import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+import java.io.ByteArrayInputStream;
 import java.util.Collections;
 
 public final class MainActivity extends Activity {
-    private static final String HOME = "https://appassets.androidplatform.net/";
+    private static final String TAG = "MoveMate";
+    private static final String HOME_HOST = "appassets.androidplatform.net";
+    private static final String HOME = "https://" + HOME_HOST + "/";
+    private static final String PAGE = "assets/index.html";
+    private static final String ORIGIN = "https://" + HOME_HOST;
+    private static final String BRIDGE = "bridge";
     private WebView web;
+    private Button retry;
+    private volatile int pageGeneration;
+
+    private void showLoadError(int generation) {
+        if (generation != pageGeneration || isDestroyed() || retry.getVisibility() == View.VISIBLE) return;
+        postBridge("PAUSE");
+        resetBridge();
+        web.setVisibility(View.INVISIBLE);
+        retry.setVisibility(View.VISIBLE);
+        retry.requestFocus();
+    }
+
+    private WebViewAssetLoader assets;
+    private JavaScriptReplyProxy replyProxy;
+    private boolean bridgeReady;
+    private boolean foreground;
+    private boolean backPending;
+    private final Runnable expireBack = () -> backPending = false;
+
+    private void keepScreen(boolean active) {
+        if (foreground && active) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    private void resetBridge() {
+        keepScreen(false);
+        replyProxy = null;
+        bridgeReady = false;
+        backPending = false;
+    }
+
+    private void postBridge(String message) {
+        if (bridgeReady && replyProxy != null) replyProxy.postMessage(message);
+    }
+
+    private boolean isLocalOrigin(Uri origin) {
+        return origin != null && "https".equals(origin.getScheme())
+            && HOME_HOST.equals(origin.getHost())
+            && (origin.getPort() == -1 || origin.getPort() == 443);
+    }
+
+    // Only the bundled top-level page may use the control bridge.
+    private void registerBridge() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            Log.w(TAG, "WebMessageListener unavailable; screen-on bridge disabled");
+            return;
+        }
+        WebViewCompat.addWebMessageListener(web, BRIDGE, Collections.singleton(ORIGIN),
+            new WebViewCompat.WebMessageListener() {
+                @Override public void onPostMessage(WebView view, WebMessageCompat message,
+                        Uri sourceOrigin, boolean isMainFrame, JavaScriptReplyProxy proxy) {
+                    if (view != web || retry.getVisibility() == View.VISIBLE || !isMainFrame || !isLocalOrigin(sourceOrigin)
+                            || message.getType() != WebMessageCompat.TYPE_STRING) return;
+                    String data = message.getData();
+                    if (data == null) return;
+                    if ("READY".equals(data)) {
+                        replyProxy = proxy;
+                        bridgeReady = true;
+                        backPending = false;
+                        keepScreen(false);
+                    } else if ("ACTIVE".equals(data) || "IDLE".equals(data)) {
+                        if (!bridgeReady) return;
+                        keepScreen("ACTIVE".equals(data));
+                    } else if ("BACK_HANDLED".equals(data)) {
+                        if (bridgeReady && backPending) backPending = false;
+                    } else if ("BACK_UNHANDLED".equals(data)) {
+                        if (!bridgeReady || !backPending) return;
+                        backPending = false;
+                        moveTaskToBack(true);
+                    }
+                }
+            });
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
         FrameLayout root = new FrameLayout(this);
         root.addView(web);
+        retry = new Button(this);
+        retry.setText("本地资源加载失败，点此重试");
+        retry.setVisibility(View.GONE);
+        retry.setOnClickListener(v -> {
+            pageGeneration++;
+            retry.setVisibility(View.GONE);
+            web.setVisibility(View.VISIBLE);
+            web.loadUrl(HOME + PAGE);
+        });
+        root.addView(retry, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         setContentView(root);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
@@ -29,45 +126,64 @@ public final class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        assets = new WebViewAssetLoader.Builder()
+            .setDomain(HOME_HOST)
+            .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+            .build();
+        registerBridge();
         web.setWebViewClient(new WebViewClient() {
+            @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+                resetBridge();
+            }
+            @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError error) {
+                if (req.isForMainFrame()) showLoadError(pageGeneration);
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
-                String url = req.getUrl().toString();
-                if (url.startsWith(HOME)) {
-                    String name = url.substring(HOME.length());
-                    if (name.matches("[A-Za-z0-9_-]+[.](html|js|css|png|txt)")) {
-                        String type = name.endsWith(".js") ? "application/javascript" :
-                            name.endsWith(".png") ? "image/png" : name.endsWith(".css") ? "text/css" :
-                            name.endsWith(".html") ? "text/html" : "text/plain";
-                        try {
-                            return new WebResourceResponse(type, type.startsWith("image") ? null : "UTF-8",
-                                getAssets().open(name));
-                        } catch (IOException ignored) {}
-                    }
+                Uri url = req.getUrl();
+                if (isLocalOrigin(url) && "GET".equals(req.getMethod())
+                        && url.getEncodedPath().matches("/assets/[A-Za-z0-9_-]+[.](html|css|js|png|txt)")) {
+                    int generation = pageGeneration;
+                    WebResourceResponse response = assets.shouldInterceptRequest(url);
+                    if (response != null && response.getData() != null) return response;
+                    view.post(() -> showLoadError(generation));
                 }
                 return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",
                     Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));
             }
         });
-        web.loadUrl(HOME+"index.html");
+        web.loadUrl(HOME+PAGE);
     }
     @Override public void onBackPressed() {
-        web.evaluateJavascript("typeof handleBack==='function' && handleBack()", value -> {
-            if (!"true".equals(value)) moveTaskToBack(true);
-        });
+        if (!bridgeReady || replyProxy == null) {
+            moveTaskToBack(true);
+            return;
+        }
+        if (backPending) return;
+        backPending = true;
+        postBridge("BACK");
+        web.removeCallbacks(expireBack);
+        web.postDelayed(expireBack, 1500);
     }
     @Override protected void onPause() {
-        web.evaluateJavascript("if(typeof interrupt==='function') interrupt()",null);
+        foreground = false;
+        backPending = false;
+        postBridge("PAUSE");
+        keepScreen(false);
         web.onPause();
         super.onPause();
     }
     @Override protected void onResume() {
         super.onResume();
+        foreground = true;
         web.onResume();
+        postBridge("FOREGROUND");
     }
     @Override protected void onDestroy() {
+        resetBridge();
+        web.removeCallbacks(expireBack);
         web.destroy();
         super.onDestroy();
     }
