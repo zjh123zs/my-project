@@ -2,9 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>后拉划船 · 动小伴</title>
+<title>站姿跟练 · 动小伴</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="frames.js"></script><script defer src="session.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="companion.css">
+<script defer src="frames.js"></script><script defer src="lower-frames.js"></script>
+<script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -19,9 +21,32 @@
 </defs></svg>
 <header>
   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>动小伴</div>
+  <button id="backHome" hidden>‹ 返回首页</button>
   <button id="records"><svg><use href="#history"/></svg>训练记录</button>
 </header>
-<main>
+<div id="landing">
+  <section id="garden">
+    <div id="portrait"></div>
+    <div id="hello"><small id="subtitle"></small><h1 id="greeting"></h1>
+      <button id="editPartner">更换伙伴 · 改昵称</button>
+    </div>
+  </section>
+  <p id="notice" role="status" hidden></p>
+  <section id="profile" hidden>
+    <h2>选个小伙伴</h2>
+    <div id="avatars" role="group" aria-label="伙伴形象"></div>
+    <label for="nickname">给伙伴起个昵称</label>
+    <input id="nickname" autocomplete="off" placeholder="留空使用默认名字" maxlength="48">
+    <small id="limit">最多 12 个字符，仅保存在本机</small>
+    <button id="saveProfile">一起出发</button><button id="skip">跳过，直接开始</button>
+  </section>
+  <section id="catalog" hidden>
+    <h2>想练哪个动作？</h2>
+    <p>站姿徒手 · 轻强度 · 静音示范</p>
+    <div id="cards"></div>
+  </section>
+</div>
+<main hidden>
 <section class="stage" aria-label="动作示范">
   <svg class="land" preserveAspectRatio="none" viewBox="0 0 600 560" aria-hidden="true">
     <defs>
@@ -44,14 +69,17 @@
     <g fill="#fffde6"><circle cx="78" cy="475" r="4"/><circle cx="91" cy="470" r="3"/><circle cx="555" cy="408" r="4"/><circle cx="21" cy="407" r="3"/></g>
   </svg>
   <div class="shadow"></div>
-  <button id="choose" aria-label="选择后拉划船并开始训练" title="点击开始后拉划船" disabled></button>
   <svg id="actor" viewBox="49 66 240 268" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="后拉划船，站姿双臂前伸与屈肘后拉交替">
     <g id="figure"></g>
     <g id="guide" fill="none" aria-hidden="true"></g>
   </svg>
+  <svg id="detail" viewBox="137 267 65 65" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#figure"/>
+  </svg>
   <div class="tools">
     <button id="preview" aria-label="暂停动作预览"><svg><use href="#bars"/></svg><span>动作预览</span></button>
     <span id="status" hidden></span>
+    <span id="orientation" hidden></span>
     <button id="slow" aria-pressed="false" aria-label="半速预览" title="只调整预览速度，跟练节拍不变">0.5× 慢看</button>
     <div id="angle" role="group" aria-label="切换示范视角">
       <button data-view="0" aria-pressed="true">斜侧</button>
@@ -62,12 +90,12 @@
   <div class="cue" id="cue"></div>
 </section>
 <section class="panel">
-  <div class="heading"><div class="tag">肩背训练 <i></i> 站姿徒手</div><h1 id="title">后拉划船</h1></div>
+  <div class="heading"><div class="tag"><span id="area">肩背训练</span> <i></i> 站姿徒手</div><h1 id="title">后拉划船</h1></div>
   <div id="setup">
     <p class="how">站稳，双臂在肩高处前伸。双肘向外、向后拉，肩胛轻轻靠拢，胸口自然抬起。缓慢前伸还原，别耸肩或后仰。</p>
-    <div class="label"><svg><use href="#clock"/></svg>训练时长</div>
+    <div class="label"><svg><use href="#clock"/></svg>训练时长<button id="replay"><svg><use href="#repeat"/></svg>重新示范</button></div>
     <div class="choices" role="group" aria-label="训练时长">
-      <button aria-pressed="true" data-seconds="20">20 秒</button><button aria-pressed="false" data-seconds="40">40 秒</button><button aria-pressed="false" data-seconds="60">60 秒</button>
+      <button aria-pressed="true" data-seconds="30">30 秒</button><button aria-pressed="false" data-seconds="60">60 秒</button><button aria-pressed="false" data-seconds="120">120 秒</button>
     </div>
     <div class="hint" id="plan"></div>
   </div>
@@ -77,20 +105,18 @@
     <div class="hint" id="note"></div>
   </div>
   <div class="buddy" data-mood="idle">
-    <div class="cat" role="img" aria-label="小橘猫">
-      <span class="tail"></span><span class="kitten"></span>
-      <span class="sparkles" aria-hidden="true"></span>
-    </div>
+    <div id="smallPartner"></div>
     <div id="message" aria-live="polite">准备好了吗？我来帮你数拍！</div>
   </div>
   <div id="warning" hidden role="alert">记录未保存。<button id="retry">重试保存</button></div>
   <div class="actions"><button id="secondary" hidden></button><button id="primary" disabled><svg><use href="#play"/></svg><span>开始训练</span></button></div>
 </section>
 </main>
-<footer><span>如有不适，请立即停止。</span><a href="ATTRIBUTION.txt" target="_blank" rel="noopener">动作绘制 · FebruarySea</a></footer>
+<footer><span>如有不适，请立即停止。</span><button id="license">动作绘制 · FebruarySea</button></footer>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
   <div id="details"></div>
+  <button id="clear" hidden>清空训练记录</button>
   <div id="confirm" class="actions"><button id="end">确认结束</button><button id="cancel">返回训练</button></div>
 </dialog>
 <noscript>请启用 JavaScript 后重新打开。</noscript>

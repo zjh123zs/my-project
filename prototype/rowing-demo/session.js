@@ -1,7 +1,8 @@
 'use strict';
-const PREP = 3000, BEAT = 2000;
+const PREP = 3000;
 class Session {
-  constructor(seconds, now) {
+  constructor(seconds, now, beat = 2000) {
+    this.beat = beat;
     this.target = seconds*1000;
     this.origin = now;
     this.elapsed = 0;
@@ -10,8 +11,8 @@ class Session {
   }
   get active() { return Math.max(0,this.elapsed-PREP); }
   get preparing() { return this.elapsed < PREP; }
-  get reps() { return Math.floor(this.active/BEAT); }
-  get goal() { return this.target/BEAT; }
+  get reps() { return Math.floor(this.active/this.beat); }
+  get goal() { return this.target/this.beat; }
   tick(now) {
     if (this.result || this.paused) return;
     this.elapsed = Math.min(PREP+this.target,Math.max(this.elapsed,now-this.origin));

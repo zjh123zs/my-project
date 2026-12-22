@@ -1,8 +1,10 @@
 const assert = require('node:assert/strict');
 const Session = require('./session.js');
 
-for (const duration of [20,40,60]) {
-  const s = new Session(duration, 100);
+for (const duration of [30,60,120]) for (const beat of [2000,3000]) {
+  const s = new Session(duration, 100, beat);
+  assert.equal(s.goal,duration*1000/beat);
+  if (beat===3000) assert.equal(s.goal%2,0);
   s.pause(1600);
   s.tick(8600);
   assert.equal(s.elapsed,1500);
@@ -10,15 +12,16 @@ for (const duration of [20,40,60]) {
   s.tick(10100);
   assert.equal(s.preparing,false);
   assert.equal(s.active,0);
-  s.tick(12099);
+  const beforeBeat = 10100+beat-1;
+  s.tick(beforeBeat);
   assert.equal(s.reps,0);
-  s.pause(12099);
-  s.tick(18000);
-  assert.equal(s.active,1999);
-  s.resume(18000);
-  s.tick(18001);
+  s.pause(beforeBeat);
+  s.tick(beforeBeat+5901);
+  assert.equal(s.active,beat-1);
+  s.resume(beforeBeat+5901);
+  s.tick(beforeBeat+5902);
   assert.equal(s.reps,1);
-  s.tick(24001);
+  s.tick(16001+4*beat);
   assert.equal(s.reps,4);
   s.tick(16000+duration*1000);
   assert.equal(s.result,null);
@@ -26,16 +29,16 @@ for (const duration of [20,40,60]) {
   assert.equal(s.result,'完成');
   s.stop(999999);
   assert.equal(s.result,'完成');
-  assert.equal(s.reps,duration/2);
+  assert.equal(s.reps,s.goal);
   assert.equal(s.active,duration*1000);
 }
-const early = new Session(20,0);
+const early = new Session(30,0);
 early.stop(2999);
 assert.equal(early.result,'取消');
-const partial = new Session(20,0);
+const partial = new Session(30,0,3000);
 partial.pause(8500);
 partial.stop(65000);
 assert.equal(partial.result,'中断');
-assert.equal(partial.reps,2);
+assert.equal(partial.reps,1);
 assert.equal(partial.active,5500);
 console.log('PASS · preparation, pause, resume, full beats, skipped frames, early exit and completion');

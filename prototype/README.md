@@ -1,8 +1,8 @@
-# 后拉划船 Demo
+# 动小伴站姿跟练 Demo
 
-## 三视角交互改进版
+## 三动作验证版
 
-下载或克隆本分支后，用 Chrome 或 Edge 打开 [rowing-demo/index.html](rowing-demo/index.html)。可在斜侧、侧面和正面之间切换，查看动作虚线箭头、小猫动画和分阶段提示。运行及验证步骤见[改进版说明](rowing-demo/README.md)。
+用 Chrome 或 Edge 打开 [rowing-demo/index.html](rowing-demo/index.html)，在顶部选择后拉划船、站姿提踵或站姿侧抬腿。划船保留三个视角，提踵提供脚部放大图，侧抬腿按正面镜像左右交替。运行及验证步骤见[三动作说明](rowing-demo/README.md)。
 
 ## 双视角原版（PR #9）
 

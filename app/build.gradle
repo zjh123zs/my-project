@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Keep the browser demo and the APK on the same web sources.
+def webAssets = tasks.register('syncWebAssets', Sync) {
+    from rootProject.file('prototype/rowing-demo')
+    include 'index.html', 'app.js', 'session.js', 'frames.js', 'lower-frames.js',
+            'companion.js', 'companion.css', 'style.css', 'ATTRIBUTION.txt'
+    into layout.buildDirectory.dir('generated/movemate/assets')
+}
+
+android {
+    namespace = 'cn.movemate.course'
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = 'cn.movemate.course'
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 2
+        versionName = '0.2'
+    }
+
+    // Reuse the original local test certificate when present for in-place upgrades.
+    def testKey = rootProject.file('tmp/movemate-test.jks')
+    if (testKey.exists()) {
+        signingConfigs.debug.storeFile = testKey
+    }
+
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/movemate/assets').get().asFile)
+}
+tasks.named('preBuild').configure { dependsOn webAssets }

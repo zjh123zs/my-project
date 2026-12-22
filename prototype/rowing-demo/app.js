@@ -3,7 +3,27 @@ const $ = s => document.querySelector(s);
 const modal = $('#modal'), primary = $('#primary'), secondary = $('#secondary');
 const storageKey = 'movemate.row.v1';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seconds = 20, view = 0, rendered = -1, session = null, record = null;
+const exercises = {
+  row: {
+    name:'后拉划船', area:'肩背训练', beat:2000, how:$('.how').textContent,
+    ready:'站稳，双臂抬到肩高。', first:'肩膀放松，跟我一起数拍。',
+    tips:['双肘向后拉，别耸肩。','身子保持直立，别后仰。','双臂慢慢向前还原。']
+  },
+  calf: {
+    name:'站姿提踵', area:'小腿训练', beat:3000, orientation:'侧面示范',
+    how:'双脚平行站稳，前脚掌贴地。同时抬起两侧脚跟，稍停后缓缓落下。需要支撑时可扶稳固的椅背。',
+    ready:'双脚平行，站稳再开始。', first:'两边脚跟一起抬起。',
+    tips:['前脚掌保持贴地。','慢慢落下，不要弹跳。','按舒服的幅度抬起脚跟。']
+  },
+  side: {
+    name:'站姿侧抬腿', area:'臀腿训练', beat:3000, orientation:'正面镜像',
+    how:'两侧留空，可扶稳固椅背。上身直立，脚尖朝前。向侧面抬腿，慢慢放回再换边。单侧抬放算一次。',
+    ready:'两侧留空，先从左腿开始。', first:'跟着画面，左右交替。',
+    tips:['上身保持直立，不侧倾。','脚尖朝前，慢慢收回。','站稳后再换另一侧。']
+  }
+};
+let motion = 'row', exercise = exercises.row;
+let seconds = 30, view = 0, rendered = -1, session = null, record = null;
 let playing = !reduced, previewRate = 1, previewTime = 0, last = performance.now(), promptType = '', wasRunning = false;
 const set = (selector, value) => {
   const node = $(selector);
@@ -17,15 +37,15 @@ function coach(mood, line) {
   if (buddy.dataset.mood !== mood) buddy.dataset.mood = mood;
   set('#message',line);
 }
-const tips = ['双肘向后拉，别耸肩。','身子保持直立，别后仰。','双臂慢慢向前还原。'];
 function encourage({preparing,paused,active,target,goal,reps}) {
+  const {tips,ready,first} = exercise;
   if (paused) return coach('pause','已暂停，准备好再继续。');
-  if (preparing) return coach('ready','站稳，双臂抬到肩高。');
+  if (preparing) return coach('ready',ready);
   const left = goal-reps;
   if (left <= 2) return coach('finish',left===2?'最后两拍，我陪你！':'最后一拍，慢慢还原。');
-  if (active < 5000) return coach('row','肩膀放松，跟我一起数拍。');
-  if (active >= target/2 && (goal===10 || active < target/2+5000)) return coach('row','过半啦！保持自己的节奏。');
-  if (target-active <= 10000) return coach('row','快到啦，前伸时慢一点。');
+  if (active < 5000) return coach('row',first);
+  if (active >= target/2 && active < target/2+5000) return coach('row','过半啦！保持自己的节奏。');
+  if (target-active <= 10000) return coach('row','快到啦，慢慢还原。');
   coach('row',tips[(Math.floor(active/5000)-1)%tips.length]);
 }
 
@@ -44,9 +64,40 @@ function drawGuide(pulling) {
   }).join('');
 }
 
+function paintLegs(ms,p) {
+  const calf = motion==='calf';
+  const left = !calf && Math.floor(ms/exercise.beat)%2===0;
+  const raising = p<.5;
+  const frames = lowerPoses[motion];
+  const i = Math.round((frames.length-1)*Math.min(1,p/.45,(1-p)/.45));
+  const key = motion+'-'+left+'-'+i;
+  if (rendered!==key) {
+    const {translate,ids}=frames[i];
+    const flip = left?'translate(360 0) scale(-1 1)':'';
+    $('#figure').setAttribute('transform',flip+' translate('+translate+')');
+    $('#figure').innerHTML=ids.map(id=>lowerPaths[id]).join('');
+    rendered=key;
+  }
+  const guide = motion+'-'+left+'-'+raising;
+  if (guideKey!==guide) {
+    guideKey=guide;
+    // Keep arrows clear of the heel and the entire arc of the moving shoe.
+    const [start,control,end] = calf ? [[211,315],[211,301],[211,287]] :
+      [[211,321],[238,319],[258,300]];
+    const [a,b] = raising?[start,end]:[end,start];
+    const angle=Math.atan2(b[1]-control[1],b[0]-control[0])*180/Math.PI;
+    $('#guide').setAttribute('transform',left?'translate(360 0) scale(-1 1)':'');
+    $('#guide').innerHTML='<path class="route" d="M'+a+' Q'+control+' '+b+'"/>'+
+      '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="2.25"/>'+
+      '<path class="tip" transform="translate('+b+') rotate('+angle+')" d="M-5 -4L0 0L-5 4"/>';
+  }
+  if (calf) return raising?'抬起脚跟':'缓缓落下';
+  return (left?'左腿':'右腿')+(raising?'向侧抬起':'慢慢收回');
+}
 function paint(ms) {
+  const p = ms%exercise.beat/exercise.beat;
+  if (motion!=='row') return paintLegs(ms,p);
   // One continuous pull, a short squeeze and a slightly longer return.
-  const p = ms%BEAT/BEAT;
   const x = Math.min(1,p/.43,(1-p)/.47);
   const ease = x*x*(3-2*x);
   const frame = Math.round((views[view].length-1)*ease);
@@ -63,7 +114,9 @@ function showPreview() {
   $('#preview use').setAttribute('href',playing?'#bars':'#play');
   $('#preview').setAttribute('aria-label',playing?'暂停动作预览':'播放动作预览');
   set('#preview span',playing?(previewRate===1?'动作预览':'半速预览'):'继续预览');
-  set('#plan','每轮 2 秒 · 共引导 '+seconds/2+' 次 · 准备 3 秒');
+  const count = seconds*1000/exercise.beat;
+  const total = motion==='side'?'左右各 '+count/2+' 次':'共引导 '+count+' 次';
+  set('#plan','每次 '+exercise.beat/1000+' 秒 · '+total+' · 准备 3 秒');
   set('#cue',paint(previewTime));
 }
 function historyList() {
@@ -75,7 +128,7 @@ function historyList() {
 function save() {
   try {
     const rows = historyList().filter(r=>r.id!==record.id);
-    localStorage.setItem(storageKey,JSON.stringify([record,...rows].slice(0,10)));
+    localStorage.setItem(storageKey,JSON.stringify([record,...rows]));
     $('#warning').hidden = true;
     set('#note','已保存至本机 · 次数按引导节拍计算');
   } catch {
@@ -86,22 +139,24 @@ function save() {
 function settle() {
   if (record) return;
   if (session.result==='取消') return home();
-  record = {id:crypto.randomUUID?.() || Date.now()+'-'+Math.random(),at:Date.now(),ms:session.active,result:session.result};
+  record = {id:crypto.randomUUID?.() || Date.now()+'-'+Math.random(),at:Date.now(),ms:session.active,
+    result:session.result,motion,beat:session.beat,reps:session.reps};
   const done = record.result==='完成';
+  $('.stage').classList.add('settled');
   set('#title',done?'训练完成':'提前结束');
-  set('#status','后拉划船');
+  set('#status',exercise.name);
   set('#cue',done?'完成本组':'本组已停止');
   if (done) {
     completedSets++;
     coach('happy',completedSets===1?'这一组完成啦，真棒！':'第 '+completedSets+' 组完成啦，击掌！');
-    restTimer=setTimeout(()=>coach('happy',completedSets%2?'放松肩膀，歇一会儿吧。':'喝口水，按自己的节奏来。'),4500);
+    restTimer=setTimeout(()=>coach('happy',completedSets%2?'放松一下，歇一会儿吧。':'喝口水，按自己的节奏来。'),4500);
   } else {
-    coach('stop','先休息，想练时我还在。');
+    coach('stop','本组已中断，歇一会儿吧。');
   }
   set('#timeLabel','跟练时长');
   set('#countLabel','引导次数');
   set('#primary span','再练一组');
-  set('#secondary','返回');
+  set('#secondary','返回首页');
   $('#primary use').setAttribute('href','#play');
   $('#records').hidden = false;
   save();
@@ -111,6 +166,7 @@ function update(now) {
   session.tick(now);
   const {preparing,elapsed,active,target,paused,reps,goal,result} = session;
   const pose = paint(active);
+  if (!reduced && !paused) buddy.style.setProperty('--beat',String((1-Math.cos(2*Math.PI*active/session.beat))/2));
   set('#status',paused?'已暂停':preparing?'准备中':'跟练中');
   if (!result) set('#cue',paused?'已暂停':preparing?'准备 · '+Math.ceil((PREP-elapsed)/1000):pose);
   set('#timeLabel',preparing?'准备倒计时':'剩余时间');
@@ -120,7 +176,7 @@ function update(now) {
     $('#count').innerHTML = reps+'<span> / '+goal+' 次</span>';
   }
   $('progress').value = active/target;
-  set('#note','剩余 '+(goal-reps)+' 次引导 · 每轮 2 秒');
+  set('#note','剩余 '+(goal-reps)+' 次引导 · 每次 '+session.beat/1000+' 秒');
   if (!result) encourage(session);
   set('#primary span',paused?'继续训练':'暂停训练');
   const icon = paused?'#play':'#bars';
@@ -129,12 +185,14 @@ function update(now) {
 }
 function start() {
   clearTimeout(restTimer);
-  $('#choose').hidden = $('#slow').hidden = true;
+  $('.stage').classList.remove('settled');
+  $('#backHome').hidden = $('#slow').hidden = true;
+  window.scrollTo(0,0);
   primary.focus({preventScroll:true});
-  session = new Session(seconds,performance.now());
+  session = new Session(seconds,performance.now(),exercise.beat);
   record = null;
   $('#count').dataset.reps = '';
-  set('#title','后拉划船');
+  set('#title',exercise.name);
   set('#countLabel','已引导');
   set('#secondary','结束');
   $('#setup').hidden = $('#records').hidden = $('#preview').hidden = $('#warning').hidden = true;
@@ -143,14 +201,16 @@ function start() {
 }
 function home() {
   clearTimeout(restTimer);
-  $('#choose').hidden = $('#slow').hidden = false;
+  $('.stage').classList.remove('settled');
+  $('#backHome').hidden = $('#slow').hidden = false;
+  buddy.style.setProperty('--beat','0');
   session = record = null;
   last = performance.now();
   previewTime = 0;
   $('#setup').hidden = $('#records').hidden = $('#preview').hidden = false;
   $('#status').hidden = $('#stats').hidden = secondary.hidden = $('#warning').hidden = true;
   coach('idle','准备好了吗？我来帮你数拍！');
-  set('#title','后拉划船');
+  set('#title',exercise.name);
   set('#primary span','开始训练');
   $('#primary use').setAttribute('href','#play');
   showPreview();
@@ -162,6 +222,7 @@ function pause() {
 }
 function promptFor(type) {
   promptType = type;
+  $('#clear').hidden=true;
   $('#confirm').hidden = type==='history';
   if (type==='history') {
     set('#modalTitle','训练记录');
@@ -169,20 +230,28 @@ function promptFor(type) {
     details.replaceChildren();
     try {
       const rows = historyList();
-      details.textContent = rows.length?'仅保留本机最近 10 条，次数按引导节拍计算。':'暂无记录，完成一组后就能在这里看到。';
+      details.textContent = rows.length?'保存在本机，次数按完整引导节拍计算。':'暂无记录，完成一组后就能在这里看到。';
+      $('#clear').hidden=!rows.length;
       for (const r of rows) {
         const row = document.createElement('div'), label = document.createElement('div'), info = document.createElement('b');
         row.className='entry';
-        label.textContent = '后拉划船 · '+r.result;
+        label.textContent = (exercises[r.motion]?.name || exercises.row.name)+' · '+r.result;
         const date = document.createElement('small');
         date.textContent = new Date(r.at).toLocaleString('zh-CN',{hour12:false});
         label.append(date);
-        info.textContent = asClock(Math.floor(r.ms/1000))+' · '+Math.floor(r.ms/BEAT)+' 次';
+        const reps = r.reps ?? Math.floor(r.ms/(r.beat || exercises.row.beat));
+        info.textContent = asClock(Math.floor(r.ms/1000))+' · '+reps+' 次';
         row.append(label,info);
         details.append(row);
       }
     } catch { details.textContent = '无法读取本机记录，请检查浏览器存储设置。'; }
+  } else if (type==='clear') {
+    set('#modalTitle','清空训练记录？');
+    set('#details','本机所有完成和中断记录都会被删除，无法撤销。伙伴和昵称会保留。');
+    set('#cancel','取消');
+    set('#end','确认清空');
   } else {
+    set('#end','确认结束');
     wasRunning = !session.paused;
     pause();
     if (record) return;
@@ -190,9 +259,17 @@ function promptFor(type) {
     set('#details',session.preparing?'还在准备中，退出不会生成训练记录。':'当前进度已暂停。现在结束将记为中断，只保留有效跟练时间与完整引导次数。');
     set('#cancel',wasRunning?'继续训练':'返回暂停页');
   }
-  modal.showModal();
+  if (!modal.open) modal.showModal();
+  modal.scrollTop=0;
 }
 function closeDialog(quit=false) {
+  if (promptType==='clear') {
+    if (quit) {
+      try { localStorage.removeItem(storageKey); }
+      catch { set('#details','清空失败，请重试。'); return; }
+    }
+    return promptFor('history');
+  }
   modal.close();
   if (promptType==='exit') {
     if (quit) session.stop(performance.now());
@@ -206,13 +283,13 @@ $('#close').onclick = $('#cancel').onclick = ()=>closeDialog();
 $('#end').onclick = ()=>closeDialog(true);
 modal.oncancel = e=>{ e.preventDefault(); closeDialog(); };
 $('#retry').onclick = save;
-$('#choose').onclick = start;
+$('#clear').onclick = ()=>promptFor('clear');
 primary.onclick = ()=>{
   if (!session || record) return start();
   if (session.paused) { session.resume(performance.now()); update(performance.now()); }
   else pause();
 };
-secondary.onclick = ()=>record?home():promptFor('exit');
+secondary.onclick = ()=>record?openLanding():promptFor('exit');
 $('#preview').onclick = ()=>{ playing=!playing; showPreview(); };
 $('#slow').onclick = ()=>{
   previewRate = previewRate === 1 ? 0.5 : 1;
@@ -221,6 +298,29 @@ $('#slow').onclick = ()=>{
   showPreview();
 };
 const angles = document.querySelectorAll('[data-view]');
+function selectExercise(id) {
+  if (session) return;
+  motion=id;
+  exercise=exercises[id];
+  $('.stage').dataset.motion=id;
+  $('#orientation').hidden=id==='row';
+  $('#angle').hidden=id!=='row';
+  set('#orientation',exercise.orientation || '');
+  set('#title',exercise.name);
+  set('#area',exercise.area);
+  set('.how',exercise.how);
+  document.title=exercise.name+' · 动小伴';
+  $('#actor').setAttribute('aria-label',exercise.name+'，'+exercise.how);
+  $('#actor').setAttribute('viewBox',id==='row'?(view===2?'60 66 240 268':'49 66 240 268'):'60 53 240 284');
+  $('.shadow').classList.toggle('front',id==='row' && view===2);
+  $('#figure').removeAttribute('transform');
+  $('#guide').removeAttribute('transform');
+  guideKey='';
+  rendered=-1;
+  previewTime=0;
+  last=performance.now();
+  showPreview();
+}
 angles.forEach(btn=>btn.onclick=()=>{
   view=Number(btn.dataset.view);
   angles.forEach(b=>b.setAttribute('aria-pressed',b===btn));
@@ -242,7 +342,7 @@ function interrupt() {
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) interrupt(); last=performance.now(); });
 window.addEventListener('pagehide',interrupt);
 function animate(now) {
-  if (!document.hidden && !modal.open) {
+  if (!document.hidden && !modal.open && !$('main').hidden) {
     if (session) update(now);
     else if (playing) {
       previewTime += Math.max(0,now-last)*previewRate;
@@ -253,11 +353,14 @@ function animate(now) {
   requestAnimationFrame(animate);
 }
 try {
-  showPreview();
-  $('#choose').disabled=primary.disabled=false;
+  if (typeof lowerPoses==='undefined' || typeof lowerPaths==='undefined') throw Error('Missing lower frames');
+  selectExercise('row');
+  primary.disabled=false;
   requestAnimationFrame(animate);
 } catch {
   set('#cue','示范加载失败');
-  set('#message','请确认 frames.js 在同一目录，重新打开页面。');
+  set('#message','请确认 frames.js 和 lower-frames.js 在同一目录，重新打开页面。');
+  $('#replay').onclick=()=>location.reload();
+  set('#replay','重新加载');
   $('#preview').hidden=$('#angle').hidden=$('#slow').hidden=true;
 }
