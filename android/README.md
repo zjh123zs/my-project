@@ -1,0 +1,31 @@
+# 动小伴 Android Studio 工程 · 0.5.1
+
+[下载调试包](../output/MoveMate-0.5.1-debug.apk) · [架构与验证记录](../docs/design/s3-integration.md)
+
+当前 versionCode 为 6。AndroidX WebKit 1.12.1 从 APK 内加载网页。若本地入口或页面依赖缺失，点“本地资源加载失败，点此重试”重新打开首页。反复失败时请核对安装包。重载会丢失未结算的进度，已保存的记录仍在本机。
+
+在 Android Studio 选择 **File → Open**，打开包含 `settings.gradle` 和 `gradlew.bat` 的 **my-project** 根目录。等待 Gradle 同步完成，顶部选择 **app** 和手机或模拟器，点击绿色 ▶。电脑上已有的模拟器名为 Medium Phone API 37.0。
+
+- 网页与动画在 [prototype/rowing-demo](../prototype/rowing-demo/README.md)。在左侧切换到 Project 视图可直接编辑这些文件。每次运行前，`syncWebAssets` 从这里同步 9 个网页及许可文件和 11 张伙伴 PNG，不要修改 build 目录的副本。
+- 原生入口在 [MainActivity.java](../app/src/main/java/cn/movemate/course/MainActivity.java)，清单在 [AndroidManifest.xml](../app/src/main/AndroidManifest.xml)，构建参数在 [app/build.gradle](../app/build.gradle)。
+- 包名 `cn.movemate.course`，最低 Android 8.0，目标 API 35。程序只加载 APK 内的页面和动作素材，未声明网络、相机或麦克风权限。请使用已更新的系统 WebView。
+
+## 安装与走查
+
+将 APK 传到手机，在文件管理器中打开并按系统提示安装。若手机限制安装来源，仅为打开该文件的应用临时允许，装完关闭。若同名包签名冲突，先保留旧数据并核对旧包来源，卸载会删除本机记录。
+
+1. 首次选择伙伴和昵称，或点跳过。首页可更换伙伴。关闭后重新启动，确认选择仍在。
+2. 首页选择动作，试三档时长、半速预览和重新示范。划船可切换三视角。三秒准备期间点结束并确认，应回到暂停的预览页、解除常亮且不生成记录。点继续预览后才重新播放。
+3. 选择 30 秒侧抬腿，跟练中切后台再返回，应保持暂停。手动继续后自然完成，应显示 30 秒、10 次引导，庆祝一次。引导次数来自播放节拍。
+4. 再开一组，中途结束，确认记录显示中断。历史按时间倒序，不自动淘汰。取消清空应保留记录，确认后重开仍为空，伙伴与昵称保持。
+5. 如遇问题，记录机型、Android 与 WebView 版本、动作、时长、操作过程和实际结果。桌面模拟不能覆盖手机锁屏与系统返回行为。
+
+## 构建与签名
+
+使用 Android Studio 自带的 JDK、SDK Platform 37.0 和 Build Tools 36.0.0。工程使用 Android Gradle Plugin 9.2.1 和 Gradle 9.7.1。首次构建需要获取插件依赖。SDK 路径由 Android Studio 写入本机 local.properties，Gradle 发行包地址使用腾讯镜像。
+
+在项目根目录用 PowerShell 执行 `.\gradlew.bat :app:assembleDebug`，得到 `app/build/outputs/apk/debug/app-debug.apk`。也可执行 `.\android\build.ps1`，脚本从 Gradle 的 `output-metadata.json` 读取版本和文件名，本版输出到 `output/MoveMate-0.5.1-debug.apk`，保留其他版本。
+
+本机如有 `tmp/movemate-test.jks`，调试版沿用原测试签名。没有该文件时使用本机 Android 默认调试签名。不同签名不能直接覆盖安装，注意保留原有记录。调试密钥不随源码分发，不用于发布。
+
+[动作渲染引擎声明与许可](../prototype/rowing-demo/ATTRIBUTION.txt)

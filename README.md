@@ -2,6 +2,8 @@
 
 **2026 年 12 月 22 日　第二阶段已完成，第三阶段设计进行中**
 
+[Android 0.5.1 调试包](output/MoveMate-0.5.1-debug.apk) · [安装与构建](android/README.md) · [交互与架构验证](docs/design/s3-integration.md) · [IA 与 HTA V1.1](docs/design/s3-review/README.md)
+
 [产品设计初稿 V0.1](docs/design/product-design.md)　[系统架构草图 V0.3](docs/design/architecture/README.md)　[第三阶段分工与交接](docs/design/README.md)
 
 12 月 21—23 日计划完成 Figma 高保真原型、技术核查和首轮测试准备。个人任务单已整理，点击姓名查看各自的交付内容。
@@ -80,7 +82,7 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 - [ ] AI 健康陪伴
 - [ ] 好友运动互动
 
-组长已确认 6 项 P0，勾选框用于跟踪实现。P1 和 P2 均未列入首版交付。详见[功能需求清单](docs/planning/requirements.md)。[后拉划船网页样例](prototype/rowing-demo/README.md)目前只有 1 个动作和小橘猫，最多保留 10 条记录。
+组长已确认 6 项 P0，勾选框用于跟踪实现。P1 和 P2 均未列入首版交付。详见[功能需求清单](docs/planning/requirements.md)。[当前验证版](prototype/rowing-demo/README.md)已实现三个站姿动作、五位可选伙伴和三档时长。训练记录保存在本机，已取消最近 10 条的限制。本版供组内走查，验收状态另行记录。
 
 ## 五、第一阶段分工与交付
 
@@ -132,7 +134,7 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 - **训练控制**　准备和跟练使用倒计时，按预设节拍提示剩余引导次数。退到后台或锁屏自动暂停，返回后手动继续。首版不调用摄像头，不判断实际动作次数或质量。
 - **离线使用**　训练记录和设置保存在本机，核心流程离线运行，首版不设账号和云同步。
 
-第三阶段计划使用 Figma。Android 容器语言（Kotlin 或 Java）和具体版本仍待确定。
+第三阶段使用 Figma 设计原型。Android 容器使用 Java 和 AndroidX WebKit 1.12.1，按[架构草图 V0.3](docs/design/architecture/README.md)接入本地资源和消息桥。
 
 ## 九、项目目录规划
 
@@ -157,10 +159,11 @@ my-project/
 ```
 
 - docs：项目过程文档
-- src：项目源代码
+- app：Android 应用源码与构建配置
+- android：构建脚本与安装说明
 - assets：图片、动画等资源
 - output/pdf：已归档的 PDF 材料
-- prototype：原型设计文件
+- prototype/rowing-demo：网页源码、动作帧、伙伴素材和测试
 - tests：系统测试相关文件
 - reports：项目报告
 
@@ -168,7 +171,7 @@ my-project/
 
 ## 十、开发与运行说明
 
-目前可在桌面浏览器运行[后拉划船示例](prototype/README.md)，尚无可安装的 APK。开发阶段将补充 Android Studio、SDK、JDK 和 Gradle 版本，说明依赖安装、构建、真机安装和启动步骤。验收时由另一名成员独立复现，检查离线跟练、暂停恢复和记录保存。
+在 Android Studio 中打开仓库根目录，选择 app 运行，或安装[调试包](output/MoveMate-0.5.1-debug.apk)。详见[构建环境与真机走查](android/README.md)。桌面浏览器可直接运行[网页原型](prototype/README.md)。验收时由另一名成员独立复现，检查离线跟练、暂停恢复和记录保存。
 
 ## 十一、团队协作规范
 
