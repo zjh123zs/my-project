@@ -1,5 +1,10 @@
 # 动小伴站姿跟练 Demo
 
+## 原型入口
+
+- [郝诗佳的 Figma V0.2](../docs/design/figma-prototype/README.md) 用于查看高保真交互设计和原定的首轮原型测试。
+- [APK 0.5.1 浏览器原型与同屏测试版](apk-0.5.1/README.md) 提供两份独立 HTML，用于核对 APK 流程或由主持人计时并导出 CSV。来源、使用方法与测试边界见目录说明。
+
 ## 三动作验证版 · 0.5.1
 
 [Android 安装包](../output/MoveMate-0.5.1-debug.apk) · [安装与构建说明](../android/README.md)
