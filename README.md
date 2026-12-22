@@ -1,15 +1,15 @@
 # 动小伴（MoveMate）｜人机交互技术课程大作业
 
-**2026 年 12 月 19 日　第二阶段已完成，第三阶段准备中**
+**2026 年 12 月 22 日　第二阶段已完成，第三阶段设计进行中**
 
-[产品设计初稿 V0.1](docs/design/product-design.md)　[第三阶段分工与交接](docs/design/README.md)
+[产品设计初稿 V0.1](docs/design/product-design.md)　[系统架构草图 V0.3](docs/design/architecture/README.md)　[第三阶段分工与交接](docs/design/README.md)
 
 12 月 21—23 日计划完成 Figma 高保真原型、技术核查和首轮测试准备。个人任务单已整理，点击姓名查看各自的交付内容。
 
 - [郝诗佳](docs/design/tasks/prototype.md)负责页面结构、HTA 和可点击原型。
 - [谭华斌](docs/design/tasks/technical-review.md)核对动作素材授权、工时、设备及实现风险。
 - [蒋会芃](docs/design/tasks/usability-test.md)准备首轮用户测试脚本、匿名记录表和预约。
-- 周景昊负责产品设计、系统架构草图、范围复核及验收。
+- 周景昊已整理产品设计初稿和系统架构草图，后续负责范围复核及验收。
 
 [第二阶段成果与验收记录](docs/research/users/README.md) · [用户需求分析与产品定位](docs/research/users/s2-needs.md) · [首版范围确认表](docs/planning/s2-scope.md) · [D4 决策记录](docs/meetings/2026-12-19-d4.md)
 
