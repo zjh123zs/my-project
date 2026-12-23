@@ -10,7 +10,7 @@ dependencies {
 def webAssets = tasks.register('syncWebAssets', Sync) {
     from rootProject.file('prototype/rowing-demo')
     include 'index.html', 'app.js', 'session.js', 'frames.js', 'lower-frames.js',
-            'companion.js', 'companion.css', 'style.css', 'ATTRIBUTION.txt', 'partner_*.png'
+            'companion.js', 'usability-test.js', 'companion.css', 'style.css', 'ATTRIBUTION.txt', 'partner_*.png'
     into layout.buildDirectory.dir('generated/movemate/assets')
 }
 
@@ -19,11 +19,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = 'cn.movemate.course'
+        applicationId = 'cn.movemate.course.test'
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = '0.5.1'
+        versionCode = 7
+        versionName = '0.5.2'
     }
 
     // Reuse the original local test certificate when present for in-place upgrades.

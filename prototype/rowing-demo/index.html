@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="companion.css">
 <script defer src="frames.js"></script><script defer src="lower-frames.js"></script>
-<script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script>
+<script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script><script defer src="usability-test.js"></script>
 </head>
 <body data-screen="welcome">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -42,7 +42,7 @@
 <header>
   <button id="backHome" hidden aria-label="返回首页">‹</button>
   <h1 id="title" hidden>后拉划船</h1>
-  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>MoveMate</div>
+  <div class="brand" role="button" tabindex="0" aria-label="MoveMate Logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>MoveMate</div>
   <button id="skipWelcome">跳过 ›</button>
   <button id="records" hidden><svg><use href="#history"/></svg>历史记录</button>
 </header>
@@ -138,6 +138,11 @@
   <div id="details"></div>
   <button id="clear" hidden>清空训练记录</button>
   <div id="confirm" class="actions"><button id="end">确认结束</button><button id="cancel">返回训练</button></div>
+</dialog>
+<dialog id="testPanel" aria-labelledby="testHeading">
+  <div class="dialogHead"><h2 id="testHeading">测试模式</h2><button id="testClose" aria-label="关闭测试面板">×</button></div>
+  <p id="testStatus" role="status">开始前请取得体验者同意。仅记录匿名操作事件，不采集昵称、录屏或个人信息。</p>
+  <div class="actions"><button id="testStart">开始测试</button><button id="testEnd" hidden>结束测试并导出 CSV</button><button id="testExport" hidden>重新导出 CSV</button></div>
 </dialog>
 <noscript>请启用 JavaScript 后重新打开。</noscript>
 </body></html>

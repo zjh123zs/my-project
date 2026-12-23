@@ -138,6 +138,7 @@ function save() {
 }
 function settle() {
   if (record) return;
+  window.testRecorder?.event('training_result',session.result,{active_ms:session.active,reps:session.reps});
   if (session.result==='取消') {
     playing=false;
     home();
@@ -172,6 +173,7 @@ function update(now) {
   if (!session || record) return;
   session.tick(now);
   const {preparing,elapsed,active,target,paused,reps,goal,result} = session;
+  window.testRecorder?.training(preparing,paused,active,reps);
   const pose = paint(active);
   if (!reduced && !paused) buddy.style.setProperty('--beat',String((1-Math.cos(2*Math.PI*active/session.beat))/2));
   set('#status',paused?'已暂停':preparing?'准备中':'跟练中');
@@ -198,6 +200,7 @@ function start() {
   window.scrollTo(0,0);
   primary.focus({preventScroll:true});
   session = new Session(seconds,performance.now(),exercise.beat);
+  window.testRecorder?.event('training_start',motion,{duration_s:seconds});
   record = null;
   $('#count').dataset.reps = '';
   set('#title',exercise.name);
@@ -230,6 +233,7 @@ function pause() {
   update(performance.now());
 }
 function promptFor(type) {
+  window.testRecorder?.event('dialog_open',type);
   promptType = type;
   $('#clear').hidden=true;
   $('#confirm').hidden = type==='history';
@@ -272,6 +276,7 @@ function promptFor(type) {
   modal.scrollTop=0;
 }
 function closeDialog(quit=false) {
+  window.testRecorder?.event('dialog_close',promptType+':'+(quit?'confirm':'cancel'));
   if (promptType==='clear') {
     if (quit) {
       try { localStorage.removeItem(storageKey); }
@@ -360,10 +365,13 @@ function syncScreen() {
 if (screenBridge) {
   screenBridge.addEventListener('message', event => {
     const data = event && event.data;
-    if (data === 'PAUSE') interrupt();
+    if (data === 'PAUSE') { window.testRecorder?.event('app_background'); interrupt(); }
     else if (data === 'FOREGROUND') {
+      window.testRecorder?.event('app_foreground');
       lastScreenState = null;
       syncScreen();
+    } else if (typeof data === 'string' && data.startsWith('TEST_EXPORT_')) {
+      window.testRecorder?.exportResult(data);
     } else if (data === 'BACK') {
       const handled = typeof handleBack === 'function' && handleBack();
       screenBridge.postMessage(handled ? 'BACK_HANDLED' : 'BACK_UNHANDLED');

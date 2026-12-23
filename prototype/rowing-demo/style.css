@@ -19,7 +19,9 @@ header{min-height:62px;padding:10px 17px;gap:8px}
 #records svg{width:22px;height:22px}
 #backHome{font:30px/1 Arial;width:44px}
 #title{font-size:21px;line-height:1.25;flex:1;text-align:center}
-:is([data-screen=preview],[data-screen=training],[data-screen=result]) .brand{display:none}
+/* Keep the test entry accessible on every screen. */
+:is([data-screen=preview],[data-screen=training],[data-screen=result]) .brand{display:flex;font-size:0;flex:none;gap:0}
+#testPanel .actions{flex-wrap:wrap} #testPanel [hidden]{display:none!important}
 [data-screen=preview] header:after{content:"";width:44px}
 [data-screen=preview] #title:after{content:"  动作预览";font-size:.83em}
 [data-screen=training] header{min-height:46px}
