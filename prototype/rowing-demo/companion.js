@@ -5,6 +5,7 @@ const partners = {
 };
 function page(name) {
   document.body.dataset.screen=name;
+  window.testRecorder?.event('page',name);
   $('#welcome').hidden=name!=='welcome';
   $('#skipWelcome').hidden=name!=='welcome';
   $('#landing').hidden=!['home','profile'].includes(name);
@@ -108,6 +109,8 @@ function openExercise(id) {
   window.scrollTo(0,0);
 }
 function handleBack() {
+  if(window.testRecorder?.closePanel()) return true;
+  window.testRecorder?.event('system_back');
   if (modal.open) closeDialog();
   else if (document.body.dataset.screen==='profile') { if(saved) openLanding(); else page('welcome'); }
   else if (session && !record) promptFor('exit');
