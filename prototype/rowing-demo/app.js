@@ -25,6 +25,12 @@ const exercises = {
 let motion = 'row', exercise = exercises.row;
 let seconds = 30, view = 0, rendered = -1, session = null, record = null;
 let playing = !reduced, previewRate = 1, previewTime = 0, last = performance.now(), promptType = '', wasRunning = false;
+// Only suppress the trailing click of a start gesture; ordinary pause/resume
+// and the separate End control remain available.
+const START_CLICK_GUARD_MS = 350;
+let startedAt = -Infinity;
+let recordSaved = false;
+let pendingDeparture = null;
 const set = (selector, value) => {
   const node = $(selector);
   if (node.textContent !== value) node.textContent = value;
@@ -126,27 +132,42 @@ function historyList() {
   return data;
 }
 function save() {
+  if (!record || recordSaved) return recordSaved;
   try {
     const rows = historyList().filter(r=>r.id!==record.id);
     localStorage.setItem(storageKey,JSON.stringify([record,...rows]));
+    recordSaved = true;
     $('#warning').hidden = true;
     set('#note','已保存至本机 · 次数按引导节拍计算');
   } catch {
     $('#warning').hidden = false;
     set('#note','次数按引导节拍计算');
   }
+  return recordSaved;
+}
+
+// Every result-page navigation must pass this gate. Retain the exact same
+// result until it is saved successfully or the user explicitly discards it.
+function leaveResult(destination) {
+  if (!record || recordSaved) {
+    destination();
+    return;
+  }
+  if (modal.open) return;
+  pendingDeparture = destination;
+  promptFor('discard');
 }
 function settle() {
   if (record) return;
   window.testRecorder?.event('training_result',session.result,{active_ms:session.active,reps:session.reps});
   if (session.result==='取消') {
     playing=false;
-    home();
+    returnToPreview();
     syncScreen();
     return;
   }
-  record = {id:crypto.randomUUID?.() || Date.now()+'-'+Math.random(),at:Date.now(),ms:session.active,
-    result:session.result,motion,beat:session.beat,reps:session.reps};
+  record = session.toRecord(motion, crypto.randomUUID?.() || Date.now()+'-'+Math.random(), Date.now());
+  recordSaved = false;
   window.scrollTo(0,0);
   page('result');
   const done = record.result==='完成';
@@ -193,15 +214,18 @@ function update(now) {
   if (result) settle();
 }
 function start() {
+  if (modal.open || primary.disabled || (session && !record)) return;
+  startedAt = performance.now();
   page('training');
   clearTimeout(restTimer);
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = true;
   window.scrollTo(0,0);
   primary.focus({preventScroll:true});
-  session = new Session(seconds,performance.now(),exercise.beat);
+  session = new Session(seconds,startedAt,exercise.beat);
   window.testRecorder?.event('training_start',motion,{duration_s:seconds});
   record = null;
+  recordSaved = false;
   $('#count').dataset.reps = '';
   set('#title',exercise.name);
   set('#countLabel','已引导');
@@ -210,13 +234,15 @@ function start() {
   $('#status').hidden = $('#stats').hidden = secondary.hidden = false;
   update(performance.now());
 }
-function home() {
-  page('preview');
+function resetTrainingView() {
   clearTimeout(restTimer);
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = false;
   buddy.style.setProperty('--beat','0');
   session = record = null;
+  recordSaved = false;
+  pendingDeparture = null;
+  startedAt = -Infinity;
   last = performance.now();
   previewTime = 0;
   $('#setup').hidden = $('#records').hidden = $('#preview').hidden = false;
@@ -227,12 +253,24 @@ function home() {
   $('#primary use').setAttribute('href','#play');
   showPreview();
 }
+function returnToPreview() {
+  page('preview');
+  resetTrainingView();
+}
 function pause() {
   if (!session || record) return;
   session.pause(performance.now());
   update(performance.now());
 }
 function promptFor(type) {
+  // Pausing can settle a session at the exact completion boundary. Do not
+  // open an exit dialog over a finished result or log a nonexistent dialog.
+  if (type === 'exit') {
+    if (!session || record || modal.open) return;
+    wasRunning = !session.paused;
+    pause();
+    if (record) return;
+  }
   window.testRecorder?.event('dialog_open',type);
   promptType = type;
   $('#clear').hidden=true;
@@ -263,19 +301,23 @@ function promptFor(type) {
     set('#details','本机所有完成和中断记录都会被删除，无法撤销。伙伴和昵称会保留。');
     set('#cancel','取消');
     set('#end','确认清空');
+  } else if (type === 'discard') {
+    set('#modalTitle','训练记录尚未保存');
+    set('#details','离开结算页后将无法恢复本组记录。你可以取消离开，重试保存，或确认放弃。');
+    set('#cancel','返回结果，重试保存');
+    set('#end','放弃记录并离开');
   } else {
     set('#end','确认结束');
-    wasRunning = !session.paused;
-    pause();
-    if (record) return;
     set('#modalTitle','结束本次训练？');
     set('#details',session.preparing?'还在准备中，退出不会生成训练记录。':'当前进度已暂停。现在结束将记为中断，只保留有效跟练时间与完整引导次数。');
     set('#cancel',wasRunning?'继续训练':'返回暂停页');
   }
   if (!modal.open) modal.showModal();
   modal.scrollTop=0;
+  syncScreen();
 }
 function closeDialog(quit=false) {
+  if (!modal.open) return;
   window.testRecorder?.event('dialog_close',promptType+':'+(quit?'confirm':'cancel'));
   if (promptType==='clear') {
     if (quit) {
@@ -285,12 +327,18 @@ function closeDialog(quit=false) {
     return promptFor('history');
   }
   modal.close();
-  if (promptType==='exit') {
+  const type = promptType;
+  promptType = '';
+  if (type === 'discard') {
+    const destination = pendingDeparture;
+    pendingDeparture = null;
+    if (quit) destination?.();
+  } else if (type==='exit') {
     if (quit) session.stop(performance.now());
     else if (wasRunning && !document.hidden) session.resume(performance.now());
     update(performance.now());
   }
-  promptType = '';
+  syncScreen();
 }
 $('#records').onclick = ()=>promptFor('history');
 $('#close').onclick = $('#cancel').onclick = ()=>closeDialog();
@@ -299,7 +347,10 @@ modal.oncancel = e=>{ e.preventDefault(); closeDialog(); };
 $('#retry').onclick = save;
 $('#clear').onclick = ()=>promptFor('clear');
 primary.onclick = ()=>{
-  if (!session || record) return start();
+  if (modal.open || primary.disabled) return;
+  if (record) return leaveResult(start);
+  if (!session) return start();
+  if (performance.now() - startedAt < START_CLICK_GUARD_MS) return;
   if (session.paused) { session.resume(performance.now()); update(performance.now()); }
   else pause();
 };

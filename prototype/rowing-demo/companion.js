@@ -72,8 +72,12 @@ function commitPartner(skip) {
   openLanding();
 }
 function openLanding() {
+  leaveResult(showLanding);
+}
+function showLanding() {
   const result=record?.result;
-  if(session) home();
+  // Reset the training view without emitting a transitional preview page.
+  if(session) resetTrainingView();
   page('home');
   $('#editPartner').disabled=false;
   renderToday();
