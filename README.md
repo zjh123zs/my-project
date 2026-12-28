@@ -1,12 +1,16 @@
 # 动小伴（MoveMate）｜人机交互技术课程大作业
 
-**2026 年 12 月 22 日　第二阶段已完成，第三阶段设计进行中**
+**2026 年 12 月 28 日 · 第三阶段已通过，第四阶段补证据，第五阶段开发与集成中**
+
+[第五阶段任务 #50](https://github.com/zjh123zs/my-project/issues/50) · [开发与验收](docs/planning/development-plan.md) · [首次偏好与推荐](docs/planning/preference-recommendation.md) · [第二轮执行单](docs/evaluation/round-two-checklist.md) · [总体技术报告框架](reports/technical-report-outline.md)
+
+12 月 29 日晚锁定候选范围，31 日交普通候选 APK。1 月 1–2 日由未参与打包的成员独立构建并验收，通过后再做第二轮定量测试。下方 0.5.1 是历史普通调试包。
 
 [Android 0.5.1 调试包](output/MoveMate-0.5.1-debug.apk) · [安装与构建](android/README.md) · [交互与架构验证](docs/design/s3-integration.md) · [IA 与 HTA V1.1](docs/design/s3-review/README.md)
 
 [产品设计初稿 V0.1](docs/design/product-design.md)　[系统架构草图 V0.3](docs/design/architecture/README.md)　[第三阶段分工与交接](docs/design/README.md)
 
-12 月 21—23 日计划完成 Figma 高保真原型、技术核查和首轮测试准备。个人任务单已整理，点击姓名查看各自的交付内容。
+以下为第三阶段任务归档。
 
 - [郝诗佳](docs/design/tasks/prototype.md)负责页面结构、HTA 和可点击原型。
 - [谭华斌](docs/design/tasks/technical-review.md)核对动作素材授权、工时、设备及实现风险。
@@ -82,7 +86,7 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 - [ ] AI 健康陪伴
 - [ ] 好友运动互动
 
-组长已确认 6 项 P0，勾选框用于跟踪实现。P1 和 P2 均未列入首版交付。详见[功能需求清单](docs/planning/requirements.md)。[当前验证版](prototype/rowing-demo/README.md)已实现三个站姿动作、五位可选伙伴和三档时长。训练记录保存在本机，已取消最近 10 条的限制。本版供组内走查，验收状态另行记录。
+组长已确认 6 项 P0，勾选框用于跟踪实现。FR-08 简版按工时和回归结果决定是否入包，其他扩展不列作本轮必交。详见[功能需求清单](docs/planning/requirements.md)。[当前验证版](prototype/rowing-demo/README.md)已实现三个站姿动作、五位可选伙伴和三档时长。训练记录保存在本机，已取消最近 10 条的限制。本版供组内走查，验收状态另行记录。
 
 ## 五、第一阶段分工与交付
 
@@ -101,9 +105,9 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 | --- | --- | --- | --- |
 | 阶段一 | 12.16—12.17 | 项目立项与竞品分析 | 已完成（12 月 17 日） |
 | 阶段二 | 12.18—12.19 | [用户研究与需求分析](docs/research/users/README.md) | 已完成，12.19 确认定位与首版范围 |
-| 阶段三 | 12.21—12.23 | 交互设计与高保真原型 | [设计初稿与任务单已整理](docs/design/README.md)，原型待交付 |
-| 阶段四 | 12.24—12.25 | 第一轮可用性评估 | 未开始 |
-| 阶段五 | 12.26—01.02 | 系统开发与功能实现 | 未开始 |
+| 阶段三 | 12.21—12.23 | 交互设计与高保真原型 | [原型与设计材料](docs/design/README.md)，已通过 |
+| 阶段四 | 12.24—12.25 | 第一轮可用性评估 | 汇总待核，补原型证据与前后图 |
+| 阶段五 | 12.26—01.02 | 系统开发与功能实现 | 进行中，12 月 31 日交候选包 |
 | 阶段六 | 01.03—01.06 | 第二轮可用性评估与迭代 | 未开始 |
 | 阶段七 | 01.07—01.10 | 成果整理与最终提交 | 未开始 |
 
@@ -171,7 +175,7 @@ my-project/
 
 ## 十、开发与运行说明
 
-在 Android Studio 中打开仓库根目录，选择 app 运行，或安装[调试包](output/MoveMate-0.5.1-debug.apk)。详见[构建环境与真机走查](android/README.md)。桌面浏览器可直接运行[网页原型](prototype/README.md)。验收时由另一名成员独立复现，检查离线跟练、暂停恢复和记录保存。
+验收时核对实际包名。普通包为 `cn.movemate.course`，`cn.movemate.course.test` 仅供受控测试。旧版[调试包](output/MoveMate-0.5.1-debug.apk)供对照。详见[构建环境与真机走查](android/README.md)。桌面浏览器可直接运行[网页原型](prototype/README.md)。验收时由另一名成员独立复现，检查离线跟练、暂停恢复和记录保存。
 
 ## 十一、团队协作规范
 

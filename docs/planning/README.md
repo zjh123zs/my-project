@@ -1,9 +1,13 @@
 # 动小伴（MoveMate）｜项目立项与规划
 
-**第 3 组 · 2026-12-19 更新 · 负责人周景昊**
+**第 3 组 · 2026-12-28 更新 · 负责人周景昊**
 
 | 文档 | 查阅内容 |
 | --- | --- |
+| [第五阶段开发与验收](development-plan.md) | 候选范围、工时、普通包与独立验收 |
+| [偏好与推荐](preference-recommendation.md) | 两题、六日加权轮换、R1–R7 |
+| [第二轮执行单](../evaluation/round-two-checklist.md) | 招募、任务判据、计时与退出 |
+| [总体技术报告框架](../../reports/technical-report-outline.md) | 七章分工和证据清单 |
 | [项目立项书](project-proposal.md) | 选题背景、目标用户假设、设计目标、交付要求与待确认事项 |
 | [功能需求清单](requirements.md) | 首版六项功能及验收标准，FR-07 至 FR-16 保留为候选 |
 | [项目进度计划](schedule.md) | 七阶段时间表、交付节点、两轮可用性评估和风险应对 |
