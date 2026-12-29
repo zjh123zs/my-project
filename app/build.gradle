@@ -6,11 +6,27 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
 }
 
+// The ordinary app is the default. Only an explicit study build includes the recorder.
+def edition = providers.gradleProperty('movemateEdition').getOrElse('ordinary')
+if (!(edition in ['ordinary', 'study'])) {
+    throw new GradleException('movemateEdition must be ordinary or study')
+}
+def study = edition == 'study'
+
 // Keep the browser demo and the APK on the same web sources.
 def webAssets = tasks.register('syncWebAssets', Sync) {
+    inputs.property('edition', edition)
     from rootProject.file('prototype/rowing-demo')
     include 'index.html', 'app.js', 'session.js', 'frames.js', 'lower-frames.js',
-            'companion.js', 'usability-test.js', 'companion.css', 'style.css', 'ATTRIBUTION.txt', 'partner_*.png'
+            'companion.js', 'companion.css', 'style.css', 'ATTRIBUTION.txt', 'partner_*.png'
+    if (study) {
+        include 'usability-test.js'
+    } else {
+        filteringCharset = 'UTF-8'
+        filesMatching('index.html') {
+            filter { String line -> line.contains('<!-- study-only -->') ? null : line }
+        }
+    }
     into layout.buildDirectory.dir('generated/movemate/assets')
 }
 
@@ -19,11 +35,13 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = 'cn.movemate.course.test'
+        applicationId = study ? 'cn.movemate.course.test' : 'cn.movemate.course'
+        manifestPlaceholders = [appLabel: study ? '动小伴·测试版' : '动小伴',
+                                launcher: study ? 'cn.movemate.course.StudyActivity' : 'cn.movemate.course.MainActivity']
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = '0.5.2'
+        versionCode = 8
+        versionName = '0.5.3'
     }
 
     // Reuse the original local test certificate when present for in-place upgrades.
@@ -32,6 +50,7 @@ android {
         signingConfigs.debug.storeFile = testKey
     }
 
+    if (study) sourceSets.main.java.srcDir("src/study/java")
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/movemate/assets').get().asFile)
 }
 tasks.named('preBuild').configure { dependsOn webAssets }

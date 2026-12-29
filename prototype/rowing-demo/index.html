@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="companion.css">
 <script defer src="frames.js"></script><script defer src="lower-frames.js"></script>
-<script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script><script defer src="usability-test.js"></script>
+<script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script>
+<!-- study-only --><script defer src="usability-test.js"></script>
 </head>
 <body data-screen="welcome">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -139,10 +140,10 @@
   <button id="clear" hidden>清空训练记录</button>
   <div id="confirm" class="actions"><button id="end">确认结束</button><button id="cancel">返回训练</button></div>
 </dialog>
-<dialog id="testPanel" aria-labelledby="testHeading">
-  <div class="dialogHead"><h2 id="testHeading">测试模式</h2><button id="testClose" aria-label="关闭测试面板">×</button></div>
-  <p id="testStatus" role="status">开始前请取得体验者同意。仅记录匿名操作事件，不采集昵称、录屏或个人信息。</p>
-  <div class="actions"><button id="testStart">开始测试</button><button id="testEnd" hidden>结束测试并导出 CSV</button><button id="testExport" hidden>重新导出 CSV</button></div>
-</dialog>
+<!-- study-only --><dialog id="testPanel" aria-labelledby="testHeading">
+<!-- study-only -->  <div class="dialogHead"><h2 id="testHeading">测试模式</h2><button id="testClose" aria-label="关闭测试面板">×</button></div>
+<!-- study-only -->  <p id="testStatus" role="status">开始前请取得体验者同意。仅记录匿名操作事件，不采集昵称、录屏或个人信息。</p>
+<!-- study-only -->  <div class="actions"><button id="testStart">开始测试</button><button id="testEnd" hidden>结束测试并导出 CSV</button><button id="testExport" hidden>重新导出 CSV</button></div>
+<!-- study-only --></dialog>
 <noscript>请启用 JavaScript 后重新打开。</noscript>
 </body></html>
