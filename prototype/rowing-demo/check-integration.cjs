@@ -67,12 +67,14 @@ run('start(); syncScreen()');
 native('BACK');
 assert.equal(messages.at(-1),'BACK_HANDLED');
 assert.equal(run('modal.open'),true);
+// Opening the exit confirmation now releases keep-awake immediately.
+assert.equal(messages.filter(m=>m==='ACTIVE' || m==='IDLE').at(-1),'IDLE');
 node('#end').onclick();
 assert.equal(document.body.dataset.screen,'preview');
 assert.equal(run('playing'),false);
 assert.equal(run('session'),null);
 assert.equal(run('record'),null);
-assert.equal(messages.at(-1),'IDLE');
+assert.equal(messages.filter(m=>m==='ACTIVE' || m==='IDLE').at(-1),'IDLE');
 native('FOREGROUND');
 assert.equal(messages.at(-1),'IDLE');
 node('#preview').onclick();
