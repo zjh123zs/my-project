@@ -1,7 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const modal = $('#modal'), primary = $('#primary'), secondary = $('#secondary');
-const storageKey = 'movemate.row.v1';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const exercises = {
   row: {
@@ -125,25 +124,70 @@ function showPreview() {
   set('#plan','每次 '+exercise.beat/1000+' 秒 · '+total+' · 准备 3 秒');
   set('#cue',paint(previewTime));
 }
-function historyList() {
-  const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
-  if (!Array.isArray(data) || data.some(r=>!r || typeof r.id!=='string' || !Number.isFinite(r.ms) ||
-    !Number.isFinite(r.at) || !['完成','中断'].includes(r.result))) throw Error('记录格式异常');
-  return data;
-}
 function save() {
   if (!record || recordSaved) return recordSaved;
-  try {
-    const rows = historyList().filter(r=>r.id!==record.id);
-    localStorage.setItem(storageKey,JSON.stringify([record,...rows]));
-    recordSaved = true;
-    $('#warning').hidden = true;
-    set('#note','已保存至本机 · 次数按引导节拍计算');
-  } catch {
-    $('#warning').hidden = false;
-    set('#note','次数按引导节拍计算');
+  const outcome = saveRecord(record);
+  recordSaved = outcome === 'saved';
+  $('#warning').hidden = recordSaved;
+  let summary = '';
+  if (recordSaved) {
+    if (record.result === '完成') {
+      const date = new Date(record.at);
+      const day = date.toDateString() === new Date().toDateString() ? '今日'
+        : (date.getMonth()+1)+'月'+date.getDate()+'日';
+      summary = day+'已打卡 · ';
+    } else {
+      summary = '中断已保存，不计打卡 · ';
+    }
+  }
+  set('#note', summary+'次数按引导节拍计算');
+  if (!recordSaved) {
+    const errors = {
+      corrupt:'历史格式异常，本组未保存。可在历史记录中确认清空后重试。',
+      unavailable:'暂时无法读取历史，本组未保存。',
+      conflict:'记录编号冲突，已保留旧记录，本组未保存。',
+      failed:'本组未保存，请检查设备存储空间后重试。'
+    };
+    set('#saveError',errors[outcome]);
   }
   return recordSaved;
+}
+
+function showHistory() {
+  const {state, rows, invalid} = readHistory();
+  const messages = {
+    empty:'暂无记录，完成一组后就能在这里看到。',
+    ok:'仅保存在本机。次数按完整引导节拍计算。',
+    partial:'有 ' + invalid + ' 条异常记录已保留，暂时无法显示。',
+    corrupt:'历史格式异常，原记录已保留。如需重新记录，可确认清空全部训练记录。',
+    unavailable:'无法读取本机记录，请检查存储权限后重新打开。'
+  };
+  set('#modalTitle','训练记录');
+  $('#clear').hidden = state === 'empty' || state === 'unavailable';
+  renderEntries(rows,messages[state]);
+}
+
+function renderEntries(rows,message) {
+  const details = $('#details');
+  details.replaceChildren();
+  details.textContent = message;
+  for (const item of rows) {
+    const row = document.createElement('div');
+    const label = document.createElement('div');
+    const info = document.createElement('b');
+    const date = document.createElement('small');
+    row.className = 'entry';
+    const name = Object.prototype.hasOwnProperty.call(exercises,item.motion)
+      ? exercises[item.motion].name : '未知动作';
+    label.textContent = name + ' · ' + item.result;
+    date.textContent = new Date(item.at).toLocaleString('zh-CN',{hour12:false});
+    label.append(date);
+    const count = recordedCount(item);
+    info.textContent = '有效时长 ' + asClock(Math.floor(item.ms/1000)) +
+      '\n本组引导 ' + (count === null ? '次数未知' : count + ' 次');
+    row.append(label,info);
+    details.append(row);
+  }
 }
 
 // Every result-page navigation must pass this gate. Retain the exact same
@@ -245,7 +289,7 @@ function resetTrainingView() {
   startedAt = -Infinity;
   last = performance.now();
   previewTime = 0;
-  $('#setup').hidden = $('#records').hidden = $('#preview').hidden = false;
+  $('#setup').hidden = $('#preview').hidden = false;
   $('#status').hidden = $('#stats').hidden = secondary.hidden = $('#warning').hidden = true;
   coach('idle','准备好了吗？我来帮你数拍！');
   set('#title',exercise.name);
@@ -276,31 +320,17 @@ function promptFor(type) {
   $('#clear').hidden=true;
   $('#confirm').hidden = type==='history';
   if (type==='history') {
-    set('#modalTitle','训练记录');
-    const details = $('#details');
-    details.replaceChildren();
-    try {
-      const rows = historyList();
-      details.textContent = rows.length?'保存在本机，次数按完整引导节拍计算。':'暂无记录，完成一组后就能在这里看到。';
-      $('#clear').hidden=!rows.length;
-      for (const r of rows) {
-        const row = document.createElement('div'), label = document.createElement('div'), info = document.createElement('b');
-        row.className='entry';
-        label.textContent = (exercises[r.motion]?.name || exercises.row.name)+' · '+r.result;
-        const date = document.createElement('small');
-        date.textContent = new Date(r.at).toLocaleString('zh-CN',{hour12:false});
-        label.append(date);
-        const reps = r.reps ?? Math.floor(r.ms/(r.beat || exercises.row.beat));
-        info.textContent = asClock(Math.floor(r.ms/1000))+' · '+reps+' 次';
-        row.append(label,info);
-        details.append(row);
-      }
-    } catch { details.textContent = '无法读取本机记录，请检查浏览器存储设置。'; }
+    showHistory();
   } else if (type==='clear') {
-    set('#modalTitle','清空训练记录？');
-    set('#details','本机所有完成和中断记录都会被删除，无法撤销。伙伴和昵称会保留。');
+    set('#modalTitle','确定清空全部训练记录？');
+    set('#details','本机已完成、已中断和无法显示的训练记录都会删除，无法撤销。运动天数会归零，个人资料、伙伴和偏好会保留。');
     set('#cancel','取消');
     set('#end','确认清空');
+  } else if (type==='resetPreferences') {
+    set('#modalTitle','恢复默认偏好？');
+    set('#details','时长将恢复为 30 秒，三个动作按原顺序轮换。伙伴、昵称和训练记录会保留。');
+    set('#cancel','取消');
+    set('#end','恢复默认');
   } else if (type === 'discard') {
     set('#modalTitle','训练记录尚未保存');
     set('#details','离开结算页后将无法恢复本组记录。你可以取消离开，重试保存，或确认放弃。');
@@ -321,15 +351,18 @@ function closeDialog(quit=false) {
   window.testRecorder?.event('dialog_close',promptType+':'+(quit?'confirm':'cancel'));
   if (promptType==='clear') {
     if (quit) {
-      try { localStorage.removeItem(storageKey); }
-      catch { set('#details','清空失败，请重试。'); return; }
+      if (!clearHistory()) { set('#details','清空失败，请检查存储权限后重试。'); return; }
+      renderCalendar();
+      if (recordSaved) set('#note','训练记录已清空');
     }
     return promptFor('history');
   }
   modal.close();
   const type = promptType;
   promptType = '';
-  if (type === 'discard') {
+  if (type === 'resetPreferences') {
+    if (quit) applyPreferences({},'reset');
+  } else if (type === 'discard') {
     const destination = pendingDeparture;
     pendingDeparture = null;
     if (quit) destination?.();
@@ -395,8 +428,7 @@ angles.forEach(btn=>btn.onclick=()=>{
   paint(session?session.active:previewTime);
 });
 document.querySelectorAll('[data-seconds]').forEach(btn=>btn.onclick=()=>{
-  seconds=Number(btn.dataset.seconds);
-  document.querySelectorAll('[data-seconds]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  updateTodayTime(Number(btn.dataset.seconds));
   showPreview();
 });
 // Android exposes this control bridge only to the bundled top-level page.

@@ -6,13 +6,17 @@ const partners = {
 function page(name) {
   document.body.dataset.screen=name;
   window.testRecorder?.event('page',name);
+  $('#preferences').hidden=name!=='preferences';
   $('#welcome').hidden=name!=='welcome';
   $('#skipWelcome').hidden=name!=='welcome';
   $('#landing').hidden=!['home','profile'].includes(name);
   $('main').hidden=!['preview','training','result'].includes(name);
   $('#title').hidden=$('main').hidden;
   $('#backHome').hidden=name!=='preview';
-  $('#records').hidden=!['home','result'].includes(name);
+  $('#accountEntry').hidden=name!=='home';
+  $('#account').hidden=name!=='account';
+  $('#accountEdit').hidden=name!=='accountEdit';
+  $('#records').hidden=name!=='result';
   $('#groupArt').innerHTML=name==='welcome'
     ? ['sprout','cloud','dog','cat','rabbit'].map(id=>friend(id,'')).join('') : '';
 }
@@ -60,41 +64,140 @@ function editPartner() {
   renderPartner();
   window.scrollTo(0,0);
 }
+let preferences = readPreferences();
+let prefDraft = {};
+let onboarding = false;
+let skipNickname = false;
+let manualMotion = null;
+let profilePending = false;
+let pendingPreferenceStatus = null;
+
+function defaultSeconds() {
+  return typeof preferences.duration === 'number' ? preferences.duration : 30;
+}
+
+function saveSettings() {
+  // A partial failure must not roll back a successful write to a different key.
+  if (profilePending) {
+    try {
+      localStorage.setItem(profileKey,JSON.stringify(saved));
+      profilePending = false;
+    } catch { /* Keep the selection in memory. */ }
+  }
+  if (pendingPreferenceStatus && persistPreferences(preferences,pendingPreferenceStatus)) {
+    pendingPreferenceStatus = null;
+  }
+  const pending = profilePending && pendingPreferenceStatus ? '伙伴和偏好' :
+    profilePending ? '伙伴' : pendingPreferenceStatus ? '偏好' : '';
+  $('#notice').hidden = !pending;
+  set('#noticeText', pending ? '本次选择已生效，' + pending + '未能保存到本机。' : '');
+}
+$('#retrySettings').onclick = saveSettings;
+$('#keepSettings').onclick = () => { $('#notice').hidden = true; };
+
 function commitPartner(skip) {
-  saved={partnerId:draft,nickname:skip?'':nick.value.trim(),setup:skip?'skipped':'selected'};
-  try {
-    localStorage.setItem(profileKey,JSON.stringify(saved));
-    $('#notice').hidden=true;
-  } catch {
-    $('#notice').hidden=false;
-    set('#notice','本次可用，设置未保存。可进入更换伙伴重试。');
+  saved = {partnerId:draft, nickname:skip ? '' : nick.value.trim(), setup:skip?'skipped':'selected'};
+  profilePending = true;
+}
+
+const preferenceButtons = {
+  duration:document.querySelectorAll('[data-duration]'),
+  environment:document.querySelectorAll('[data-environment]')
+};
+function renderPreferences() {
+  for (const [key,buttons] of Object.entries(preferenceButtons)) {
+    buttons.forEach(button => button.setAttribute('aria-pressed',
+      String(button.dataset[key] === String(prefDraft[key]))));
+  }
+  $('#savePreferences').disabled = !prefDraft.duration && !prefDraft.environment;
+}
+for (const [key,buttons] of Object.entries(preferenceButtons)) {
+  buttons.forEach(button => {
+    button.onclick = () => {
+      const value = button.dataset[key];
+      prefDraft[key] = key === 'duration' && value !== 'any' ? Number(value) : value;
+      renderPreferences();
+    };
+  });
+}
+
+function editPreferences(first) {
+  onboarding = first;
+  if (!first) prefDraft = {...preferences};
+  page('preferences');
+  set('#prefTitle', first ? '平时怎么练更方便？' : '调整偏好');
+  set('#skipPreferences',first ? '先跳过' : '取消');
+  set('#savePreferences',first ? '保存并进入首页' : '保存');
+  $('#resetPreferences').hidden = first;
+  renderPreferences();
+  window.scrollTo(0,0);
+}
+function applyPreferences(value,status) {
+  if (onboarding) commitPartner(skipNickname);
+  onboarding = false;
+  preferences = {...value};
+  pendingPreferenceStatus = status;
+  manualMotion = null;
+  seconds = defaultSeconds();
+  saveSettings();
+  openLanding();
+}
+function finishProfile(skip) {
+  if (!saved) {
+    skipNickname = skip;
+    editPreferences(true);
+    return;
+  }
+  if (!skip) {
+    commitPartner(false);
+    saveSettings();
   }
   openLanding();
 }
+function backFromPreferences() {
+  if (!onboarding) return openLanding();
+  // Only the screen changed. Avatar, name and both answers are still drafts.
+  page('profile');
+  renderPartner();
+  window.scrollTo(0,0);
+}
+$('#savePreferences').onclick = () => {
+  if (!$('#savePreferences').disabled) applyPreferences(prefDraft,'selected');
+};
+$('#skipPreferences').onclick = () => onboarding ? applyPreferences({},'skipped') : openLanding();
+$('#editPreferences').onclick = () => editPreferences(false);
+$('#resetPreferences').onclick = () => promptFor('resetPreferences');
+
 function openLanding() {
   leaveResult(showLanding);
 }
 function showLanding() {
   const result=record?.result;
+  if (result) {
+    manualMotion = null;
+    seconds = defaultSeconds();
+  }
   // Reset the training view without emitting a transitional preview page.
   if(session) resetTrainingView();
   page('home');
   $('#editPartner').disabled=false;
   renderToday();
   $('main').hidden=$('#profile').hidden=$('#backHome').hidden=true;
-  $('#landing').hidden=$('#catalog').hidden=$('#editPartner').hidden=$('#records').hidden=false;
+  $('#landing').hidden=$('#catalog').hidden=$('#editPartner').hidden=false;
   document.title='动小伴';
   const id=saved?.partnerId||'cat';
   $('#portrait').dataset.id='';
   $('#portrait').innerHTML=friend(id);
   showMood('idle');
-  if (result) set('#subtitle',result==='完成'?'刚完成一组，休息一下吧':'下次再练也可以');
+  if (result) set('#subtitle',addressUser(result==='完成'?'刚完成一组，休息一下吧。':'下次再练也可以。'));
   set('#greeting',saved?.nickname||partners[id][0]);
   window.scrollTo(0,0);
 }
 function openExercise(id) {
+  if (session || primary.disabled) return;
+  set('#conditions',conditionText(id));
   page('preview');
-  set('#safety', {row:'保持身体稳定，避免耸肩。', calf:'缓慢落跟，注意保持平衡。', side:'两侧留空，左右交替，单侧算一次。'}[id]);
+  set('#safety', {row:'保持身体稳定，避免耸肩。', calf:'缓慢落跟，注意保持平衡。', side:'保持躯干直立，单侧抬放算一次。'}[id]);
   playing=!reduced;
   previewRate=1;
   $('#slow').setAttribute('aria-pressed','false');
@@ -116,6 +219,9 @@ function handleBack() {
   if(window.testRecorder?.closePanel()) return true;
   window.testRecorder?.event('system_back');
   if (modal.open) closeDialog();
+  else if (document.body.dataset.screen==='accountEdit') openAccount();
+  else if (document.body.dataset.screen==='account') openLanding();
+  else if (document.body.dataset.screen==='preferences') backFromPreferences();
   else if (document.body.dataset.screen==='profile') { if(saved) openLanding(); else page('welcome'); }
   else if (session && !record) promptFor('exit');
   else if (!$('main').hidden) openLanding();
@@ -130,16 +236,17 @@ for (const [id,[name]] of Object.entries(partners)) {
   $('#avatars').append(b);
 }
 const cues={
-  row:['肩背','前后留空','安静'],
-  calf:['小腿','原地站立','轻落跟'],
-  side:['髋腿','两侧留空','轻落脚']
+  row:['肩背','安静，前后留出伸臂空间'],
+  calf:['小腿','原地站立，脚跟轻轻落地'],
+  side:['髋腿','两侧留空，交替轻落脚']
 };
-function tags(id) {
-  return ['room','sound'].map((icon,i)=>`<span><svg><use href="#${icon}"/></svg>${cues[id][i+1]}</span>`).join('');
+function conditionText(id) {
+  return '站姿 · ' + cues[id][1];
 }
 // Use the same joint frames as the full preview. Homepage playback is decorative.
-let recommended, lastDemo = -Infinity;
+let recommended, lastDemo = -Infinity, nextDayCheck = 0;
 function demoArt(id,ms=750) {
+  if (primary.disabled) return "";
   const beat=exercises[id].beat;
   const phase=ms%beat/beat;
   const row=id==='row';
@@ -152,13 +259,29 @@ function demoArt(id,ms=750) {
   return `<svg aria-hidden="true" viewBox="${row?'49 66 240 268':'60 53 240 284'}" stroke-linecap="round" stroke-linejoin="round"><g transform="${transform}">${pathsForFrame.join('')}</g></svg>`;
 }
 function animateToday(now) {
+  // animateToday runs only on the idle home screen, never over a session.
+  if (now >= nextDayCheck) {
+    nextDayCheck = now + 1000;
+    const date = new Date();
+    if (date.toDateString() !== calendarDay) renderToday();
+  }
   if (reduced || !recommended || now-lastDemo<65) return;
   lastDemo=now;
   $('#todayDemo').innerHTML=demoArt(recommended,now);
 }
-function dailyExercise(date) {
+// Local calendar day, not 24 elapsed hours since first launch.
+const rotations = {
+  quiet:['row','calf','row','side','row','calf'],
+  desk:['calf','row','calf','side','calf','row'],
+  any:['row','calf','side','row','calf','side']
+};
+function dailyExercise(date, environment = preferences.environment) {
   const day = Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
-  return ['row','calf','side'][day % 3];
+  const sequence = rotations[environment] || rotations.any;
+  return sequence[((day % 6) + 6) % 6];
+}
+function durationLabel(value) {
+  return value === 30 ? '30 秒' : value / 60 + ' 分钟';
 }
 function updateTodayTime(value) {
   seconds = value;
@@ -168,6 +291,10 @@ function updateTodayTime(value) {
   document.querySelectorAll('[data-today]').forEach(button=>{
     button.setAttribute('aria-pressed',Number(button.dataset.today)===seconds);
   });
+  const common = typeof preferences.duration === 'number';
+  const caption = seconds !== defaultSeconds() ? '本次 ' + durationLabel(seconds)
+    : common ? '常用 ' + durationLabel(seconds) : '跟练时长';
+  set('#timeHint',caption + ' · 可改');
   $('#startToday').setAttribute('aria-label','开始运动，'+seconds+' 秒');
 }
 document.querySelectorAll('[data-today]').forEach(button=>{
@@ -175,13 +302,19 @@ document.querySelectorAll('[data-today]').forEach(button=>{
 });
 function renderToday() {
   updateTodayTime(seconds);
-  const id = recommended = dailyExercise(new Date());
+  const date = new Date();
+  renderCalendar(date);
+  const id = recommended = manualMotion || dailyExercise(date);
+  set('#todayLabel',manualMotion ? '本次选择' : '今日推荐');
+  $('#restoreToday').hidden = !manualMotion;
+  $('#startToday').disabled = $('#watchToday').disabled = primary.disabled;
+  $('#assetError').hidden = !primary.disabled;
   set('#todayName',exercises[id].name);
   set('#todayHint',cues[id][0]+' · 站姿 · 低强度');
-  $('#todayTags').innerHTML=tags(id);
+  set('#todayTags',cues[id][1]);
   $('#todayDemo').className=id;
   $('#todayDemo').innerHTML=demoArt(id);
-  set('#subtitle','坐久了吧？\n'+({row:'一起舒展肩背吧～',calf:'一起动动小腿吧～',side:'一起活动髋腿吧～'})[id]);
+  set('#subtitle',addressUser('坐久了吧？\n'+({row:'一起舒展肩背吧。',calf:'一起动动小腿吧。',side:'一起活动髋腿吧。'})[id]));
   $('#watchToday').onclick = () => enterToday(id,false);
   $('#startToday').onclick = () => enterToday(id,true);
 }
@@ -192,26 +325,39 @@ function enterToday(id,quick) {
   if (quick) start();
 }
 document.addEventListener('visibilitychange',()=>{
-  if (!document.hidden && !$('#catalog').hidden) renderToday();
+  if (!document.hidden && document.body.dataset.screen==='home') renderToday();
+  if (!document.hidden && document.body.dataset.screen==='account') renderCalendar();
 });
 for (const [id,item] of Object.entries(exercises)) {
   const b=document.createElement('button');
   b.dataset.task=id;
+  b.disabled=primary.disabled;
   b.innerHTML=`${demoArt(id)}<span class="summary">${item.name}<small>${cues[id][0]} · 站姿 · 低强度</small>
-    <span class="tags">${tags(id)}</span><small>30 / 60 / 120 秒</small></span><b>›</b>`;
-  b.onclick=()=>openExercise(id);
+    <small class="conditions">${cues[id][1]}</small><small>30 / 60 / 120 秒</small></span><b>›</b>`;
+  b.onclick=()=>{
+    if (document.body.dataset.screen !== 'home' || primary.disabled) return;
+    manualMotion = id;
+    openExercise(id);
+  };
   $('#cards').append(b);
 }
 $('#meet').onclick=editPartner;
-$('#skipWelcome').onclick=()=>{draft='cat';commitPartner(true)};
+$('#reloadAssets').onclick=()=>location.reload();
+$('#restoreToday').onclick=()=>{manualMotion=null;renderToday()};
+$('#skipWelcome').onclick=()=>{
+  draft='cat';
+  onboarding=true;
+  skipNickname=true;
+  applyPreferences({},'skipped');
+};
 $('#filter').onchange=()=>{
   const filter=$('#filter').value;
   document.querySelectorAll('[data-task]').forEach(card=>card.hidden=!!filter && card.dataset.task!==filter);
 };
 nick.oninput=renderPartner;
 $('#editPartner').onclick=editPartner;
-$('#saveProfile').onclick=()=>commitPartner(false);
-$('#skip').onclick=()=>saved?openLanding():commitPartner(true);
+$('#saveProfile').onclick=()=>finishProfile(false);
+$('#skip').onclick=()=>finishProfile(true);
 $('#backHome').onclick=openLanding;
 $('#replay').onclick=()=>{playing=true;previewTime=0;last=performance.now();showPreview()};
 $('#license').onclick=async()=>{
@@ -225,4 +371,7 @@ $('#license').onclick=async()=>{
     if (promptType==='license' && body) set('#details',body);
   } catch {}
 };
+// An older installation may only have training history, without a partner key.
+if (!saved && readHistory().rows.length) saved = {partnerId:'cat',nickname:'',setup:'skipped'};
+seconds = defaultSeconds();
 if (saved) openLanding(); else page('welcome');

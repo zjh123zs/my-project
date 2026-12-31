@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const { webcrypto } = require('node:crypto');
 
 const sourceDir = path.resolve(__dirname, '../../prototype/rowing-demo');
-const scripts = ['session', 'frames', 'lower-frames', 'app', 'companion'];
+const scripts = ['storage','session', 'frames', 'lower-frames', 'app', 'week', 'personal', 'companion'];
 const HISTORY_KEY = 'movemate.row.v1';
 
 function element(dataset = {}) {
@@ -32,12 +32,12 @@ function element(dataset = {}) {
 
 // A fresh VM, fake monotonic clock and isolated storage for every scenario.
 // This is a JavaScript integration fixture, not a browser or Android device.
-function boot() {
+function boot({store = new Map(), skipWelcome = true, date = Date} = {}) {
   let now = 0;
   let failWrites = false;
   let writeCount = 0;
   const nodes = new Map();
-  const store = new Map();
+
   const messages = [];
   const events = [];
   const listeners = new Map();
@@ -49,6 +49,8 @@ function boot() {
   const times = [30, 60, 120];
   const today = times.map(value => element({ today: String(value) }));
   const preview = times.map(value => element({ seconds: String(value) }));
+  const durations = [...times, 'any'].map(v => element({duration:String(v)}));
+  const environments = ['quiet','desk','open','any'].map(environment => element({environment}));
   const document = {
     body: element(),
     hidden: false,
@@ -60,6 +62,8 @@ function boot() {
       listeners.get(type).push(callback);
     },
     querySelectorAll(selector) {
+      if (selector === '[data-duration]') return durations;
+      if (selector === '[data-environment]') return environments;
       if (selector === '[data-seconds]') return preview;
       if (selector === '[data-today]') return today;
       if (selector === '[data-task]') return node('#cards').children;
@@ -83,6 +87,7 @@ function boot() {
   const context = vm.createContext({
     document,
     window,
+    Date: date,
     performance: { now: () => now },
     crypto: webcrypto,
     matchMedia: () => ({ matches: false }),
@@ -106,7 +111,7 @@ function boot() {
     const filename = path.join(sourceDir, `${script}.js`);
     vm.runInContext(fs.readFileSync(filename, 'utf8'), context, { filename });
   }
-  node('#skipWelcome').onclick();
+  if (skipWelcome && document.body.dataset.screen === 'welcome') node('#skipWelcome').onclick();
 
   const advance = (ms, update = true) => {
     now += ms;
@@ -114,7 +119,7 @@ function boot() {
   };
   const click = id => node(`#${id}`).onclick();
   return {
-    node, document, run, events, messages, advance, click,
+    node, document, run, events, messages, advance, click, store,
     screen: () => document.body.dataset.screen,
     native: data => bridgeListeners.forEach(callback => callback({ data })),
     openExercise(id, seconds = 60) {
