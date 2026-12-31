@@ -4,7 +4,7 @@ const fs = require('node:fs'), vm = require('node:vm');
 const nodes = new Map(), events={}, messages=[], bridgeListeners=[], docEvents={};
 function element(dataset={}) {
   return {dataset,value:'',style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},
-    getAttribute(k){return this[k]},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},focus(){},append(){},
+    getAttribute(k){return this[k]},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},focus(){},replaceChildren(){},append(){},
     showModal(){this.open=true},close(){this.open=false},querySelector:node};
 }
 function node(s){ if(!nodes.has(s)) nodes.set(s,element()); return nodes.get(s); }
@@ -21,7 +21,7 @@ window.top=window;
 const ctx=vm.createContext({document,window,localStorage:{getItem(){},setItem(){}},
  crypto:require('node:crypto').webcrypto,performance,matchMedia:()=>({matches:false}),clearTimeout,setTimeout,requestAnimationFrame(){}});
 const run=code=>vm.runInContext(code,ctx);
-for(const name of ['session','frames','lower-frames','app','companion'])
+for(const name of ['storage','session','frames','lower-frames','app','week','personal','companion'])
   vm.runInContext(fs.readFileSync(__dirname+'/'+name+'.js','utf8'),ctx,{filename:name+'.js'});
 for(const fn of docEvents.DOMContentLoaded || []) fn();
 const native=data=>bridgeListeners.forEach(fn=>fn({data}));
@@ -34,6 +34,8 @@ node('#meet').onclick();
 assert.equal(document.body.dataset.screen,'profile');
 run("draft='rabbit'");
 node('#skip').onclick();
+assert.equal(document.body.dataset.screen,'preferences');
+node('#skipPreferences').onclick();
 assert.equal(run('saved.partnerId'),'rabbit');
 assert.equal(new Set([21,22,23].map(d=>run('dailyExercise(new Date(2026,11,'+d+'))'))).size,3);
 for (const [i,v] of times.entries()) {
@@ -131,7 +133,7 @@ for(const id of ['row','calf','side']) {
 }
 const upgrade=vm.createContext({...ctx,document,localStorage:{getItem:k=>k==='movemate.partner.v1'?
   JSON.stringify({partnerId:'star',nickname:'小伙伴'}):null}});
-for(const name of ['session','frames','lower-frames','app','companion'])
+for(const name of ['storage','session','frames','lower-frames','app','week','personal','companion'])
   vm.runInContext(fs.readFileSync(__dirname+'/'+name+'.js','utf8'),upgrade);
 assert.equal(vm.runInContext('saved.partnerId',upgrade),'cloud');
 assert.equal(node('#greeting').textContent,'小伙伴');

@@ -1,14 +1,15 @@
-# 动小伴 · 站姿跟练（三动作验证版）
+# 动小伴 · 站姿跟练（0.5.4 联调版）
 
-在三视角后拉划船 Demo 上新增站姿提踵、站姿侧抬腿。沿用 FebruarySea H2 骨架、离线 SVG 帧与同一套计时逻辑。目录名沿用 `rowing-demo`，上级目录的原版压缩包只包含划船。
+在三视角后拉划船 Demo 上新增站姿提踵、站姿侧抬腿。沿用 FebruarySea H2 骨架、离线 SVG 帧与同一套计时逻辑。目录名沿用 `rowing-demo`。
 
 在 Chrome 或 Edge 中直接打开 [index.html](index.html)。离线可用，保留同目录的 JS、CSS、PNG 和 [署名与许可](ATTRIBUTION.txt)。如使用压缩包请先完整解压。
 
 ## 体验
 
-1. 先选择伙伴、填写昵称或跳过，在首页选择动作。预览支持暂停和半速慢看。选择 30、60 或 120 秒，点击“开始跟练”。默认准备 3 秒、跟练 30 秒，预览速度不影响跟练。
+1. 进入时可选伙伴、给伙伴起名并填写常用时长和环境，也可以直接跳过。在首页选择动作。预览支持暂停和半速慢看。选择 30、60 或 120 秒，点击“开始跟练”。准备 3 秒，未指定时长偏好时默认跟练 30 秒，预览速度不影响跟练。
 2. 按完整播放的引导节拍计数。暂停与页面隐藏冻结进度，返回后手动继续。后拉划船可以随时切换斜侧、侧面或正面，切换视角保持当前进度。
 3. 结束确认时暂停。准备期间退出不保存，回到暂停的预览页并解除常亮，提前停止标为中断，完成后所选伙伴跳跃庆祝一次并在 4.5 秒后提示休息。训练记录按训练标识去重，记录保留到手动确认清空或应用数据被清除。存储被禁用时可在本次结果页重试，离开会丢失未保存结果。不同浏览器或文件位置的记录可能不互通。
+4. 首页周历点日期能看到当天的完成和中断记录。同一天完成并保存多组只计一天。右上角「个人中心」可编辑资料、查看累计天数和全部记录。参见[联调说明](../../docs/design/s5-personal-center.md)。
 
 ## 引导节拍和视角
 
@@ -61,15 +62,15 @@ node lower-motion.mjs
 
 | 目标 | 文件和修改位置 |
 | --- | --- |
-| 嵌入离线页面 | 同目录复制 `index.html`、`style.css`、`frames.js`、`lower-frames.js`、`session.js`、`app.js`、`companion.js`、`companion.css` 和 `ATTRIBUTION.txt`。保留脚本顺序。说明用的 `rowing.gif` 不参与播放。 |
+| 嵌入离线页面 | 同目录复制 `index.html`、引用的所有 JS 和 CSS、`partner_*.png` 和 `ATTRIBUTION.txt`。保留脚本顺序。说明用的 `rowing.gif` 不参与播放。 |
 | 复用倒计时和计数 | `session.js` 的 Session 接收目标秒数、起始毫秒时间和单次节拍毫秒数，之后用同一时钟调用 tick、pause、resume 和 stop。测试示例在 `check.cjs`。 |
 | 调整训练参数 | 时长选项在 `index.html` 的 data-seconds，默认秒数和各动作的 beat 在 `app.js`。时长应覆盖完整节拍，交替动作应确保左右次数对称。 |
 | 修改动作 | `motion.mjs` 定义肩肘轨迹和观察角度，`thorax.mjs` 控制胸廓。`app.js` 的 paint 按节拍从 views 取帧、用 paths 绘制。换动作时同步核对讲解、提示和动作专属断言。 |
-| 训练历史 | `app.js` 的 historyList 和 save 沿用本地键 movemate.row.v1。新记录保存动作、当次节拍和完整引导次数，旧记录按每次 2 秒的划船显示。 |
+| 训练历史 | `storage.js` 沿用键 movemate.row.v1。优先读保存的引导次数，缺失时用原节拍推算，两者都没有就显示次数未知。 |
 | 核查引擎来源 | `vendor/workout-motion/` 包含原始 TypeScript、可运行的 JavaScript、SOURCE.json 中的来源版本和文件哈希、署名与许可。 |
 
 ## 素材来源
 
 [FebruarySea Design Assets，workout-motion 分支](https://github.com/februarysea/FebruarySea-Design-Assets/tree/d9df00ea1eb6f87633001673272222ee6a5e0736)提供人物与绘制引擎。保留原作者声明和 PolyForm Noncommercial 1.0.0 许可，使用时请连同 ATTRIBUTION.txt 一起保留。划船轨迹参考用户提供的约 4.46 秒短片和上述动作讲解，调整循环起点、肩肘轨迹、视角与短裤着色，未使用原片画面或音轨。
 
-0.5.1 沿用团队上传的[基础形象](https://github.com/zjh123zs/my-project/commit/a3f134900b95cbd95b79d86ae3e9bcd923f7dcc6)和[状态素材](https://github.com/zjh123zs/my-project/commit/ddf14b10428a242d5681ac6b6404d301388665d2)，共 11 张透明 PNG。首页点击伙伴可以更换形象和改名。橘子有专属划船图，其他组合使用待机图随节拍轻动。自然完成时显示基础形象并庆祝一次。支持减少动态效果。原版 `buddy.png` 保留作参考，未打入 APK。详见 [Android 安装与构建](../../android/README.md)。AI 还辅助编写轨迹、界面、测试和说明。课程讨论样例待团队复核。
+本版沿用团队上传的[基础形象](https://github.com/zjh123zs/my-project/commit/a3f134900b95cbd95b79d86ae3e9bcd923f7dcc6)和[状态素材](https://github.com/zjh123zs/my-project/commit/ddf14b10428a242d5681ac6b6404d301388665d2)，共 11 张透明 PNG。首页点击伙伴可以更换形象和改名。橘子有专属划船图，其他组合使用待机图随节拍轻动。自然完成时显示基础形象并庆祝一次。支持减少动态效果。原版 `buddy.png` 保留作参考，未打入 APK。详见 [Android 安装与构建](../../android/README.md)。AI 还辅助编写轨迹、界面、测试和说明。课程讨论样例待团队复核。

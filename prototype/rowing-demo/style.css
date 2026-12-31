@@ -1,13 +1,13 @@
 *{box-sizing:border-box}
 [hidden],.defs{display:none!important}
-:root{--ink:#184439;--green:#16765e;--sub:#506b60;--cream:#fffbf2;--selected:#c1efda;--figure-ink:#243c37;--figure-paper:#fffefa;--figure-detail:#637d74;--figure-muted:#9aaba6;background:#e4f5ed;color:var(--ink);font:16px/1.45 "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--ink:#184439;--green:#16765e;--sub:#506b60;--cream:#fffbf2;--selected:#c1efda;--figure-ink:#243c37;--figure-paper:#fffefa;--figure-detail:#637d74;--figure-muted:#9aaba6;background:#e4f5ed;color:var(--ink);font:16px/1.45 "Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:auto;max-width:540px;min-height:100vh;min-height:100svh;position:relative;isolation:isolate}
 button,input,select{font:inherit;color:inherit}
 button,select{display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:var(--cream);border:none;font-weight:650;border-radius:30px;padding:0 15px;min-height:44px;touch-action:manipulation;transition:transform .15s,background .15s}
 button:active{transform:scale(.97)}
 button:disabled{cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc842d;outline-offset:2px}
-button svg,.badge svg,h2 svg,#todayTags svg,.tags svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button svg,.badge svg,h2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,p{margin:0}
 h2{font-size:21px}
 header,.brand,footer,.actions,.numbers,.buddy,.dialogHead,.entry,.choices,.playback,#angle,.label{display:flex;align-items:center}
@@ -88,7 +88,9 @@ dialog::backdrop{background:#163c3570;backdrop-filter:blur(3px)}
 #details{font-size:15px;line-height:1.6;color:var(--sub);overflow-wrap:anywhere;white-space:pre-line}
 .entry{padding:13px 0;border-bottom:1px solid #dce8db;color:var(--ink)}
 .entry small{display:block;font-size:12px}
-.entry b{white-space:nowrap;color:var(--green)}
+.entry b{white-space:pre-line;color:var(--green);text-align:right;font-size:14px}
+.entry{gap:8px;flex-wrap:wrap}
+.entry small{color:var(--sub)}
 #clear,#end,#warning,#notice{color:#9c452c}
 #clear{margin:15px auto 0;background:#ffeadd}
 #warning button{display:inline;text-decoration:underline}
@@ -104,3 +106,17 @@ dialog::backdrop{background:#163c3570;backdrop-filter:blur(3px)}
  [data-screen=training] .stage{padding:0 0 6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Keep the start action in view when a short screen needs scrolling. */
+[data-screen=preview] .panel .actions{position:sticky;bottom:0;background:var(--cream);padding:6px 0 max(8px,env(safe-area-inset-bottom));margin-top:6px}
+[data-screen=preview] #actor{height:clamp(163px,calc(100svh - 610px),325px)}
+[data-screen=preview] .panel{padding:14px 18px 6px}
+[data-screen=preview] .label{margin:9px 0 6px}
+[data-screen=preview] .playback{margin-top:6px}
+[data-screen=preview] .how{line-height:1.45}
+@media(max-width:365px){
+ #angle{padding:0 4%;gap:6px}
+ #angle button{font-size:14px}
+ .playback{gap:3%}
+ [data-screen=preview] .panel{padding:12px 13px 5px}
+ .actions button{font-size:15px}
+}

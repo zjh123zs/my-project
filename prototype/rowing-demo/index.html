@@ -5,8 +5,11 @@
 <title>MoveMate · 动小伴</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="companion.css">
+<link rel="stylesheet" href="personal.css">
 <script defer src="frames.js"></script><script defer src="lower-frames.js"></script>
-<script defer src="session.js"></script><script defer src="app.js"></script><script defer src="companion.js"></script><script defer src="usability-test.js"></script>
+<script defer src="storage.js"></script><script defer src="session.js"></script><script defer src="app.js"></script><script defer src="week.js"></script><script defer src="personal.js"></script>
+<script defer src="companion.js"></script>
+<!-- study-only --><script defer src="usability-test.js"></script>
 </head>
 <body data-screen="welcome">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -19,31 +22,16 @@
 <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10V8q0-3 3-3h14l-3-3m3 3-3 3m4 6v2q0 3-3 3H4l3-3m-3 3 3 3"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="leaf" viewBox="0 0 24 24"><path d="M6 18C0 3 14 5 21 2C20 13 20 22 6 18ZM3 22L15 10"/></symbol>
-<symbol id="room" viewBox="0 0 24 24"><path d="M2 12H22M7 7L2 12L7 17M17 7L22 12L17 17"/></symbol>
-<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H6L12 4V20L6 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="leftArrow" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 9a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13.5" r="4"/></symbol>
 </defs></svg>
-<svg id="park" viewBox="0 0 390 470" preserveAspectRatio="none" aria-hidden="true">
- <defs>
- <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#abe985"/><stop offset="1" stop-color="#e3f9af"/></linearGradient>
- <g id="tree"><path fill="#74ce85" d="M0 0C-34 5-35-29-20-36C-19-65 14-68 17-42C39-35 34-1 0 0"/><path d="M0 15V-35M0-8L-13-22M0-18L10-29" stroke="#4fa681" stroke-width="3" fill="none" stroke-linecap="round"/></g>
- <g id="flower"><path d="M0 5V-5M5 0H-5" stroke="white" stroke-width="7" stroke-linecap="round"/><circle r="4" fill="#ffe272"/></g>
- <path id="cloud" d="M0 0Q0-12 14-10Q21-34 43-16Q60-18 61-6Q76-7 77 0Z" fill="#fff" opacity=".84"/>
- </defs>
- <circle cx="198" cy="103" r="17" fill="#ffdf54"/><circle cx="198" cy="103" r="25" fill="none" stroke="#ffdb42" stroke-width="8" stroke-dasharray="3 10.1"/>
- <use href="#cloud" x="15" y="109"/><use href="#cloud" x="284" y="133"/>
- <path fill="#98e2bd" d="M0 185Q70 138 200 206Q298 137 390 173V300H0Z"/>
- <path fill="#c4f49b" d="M0 175Q175 225 390 180V300H0Z"/>
- <use href="#tree" transform="translate(23 198) scale(.96)"/><use href="#tree" transform="translate(59 207) scale(.58)"/>
- <use href="#tree" transform="translate(360 207) scale(1.12)"/><use href="#tree" transform="translate(320 211) scale(.6)"/>
- <path fill="url(#lawn)" d="M0 211Q60 184 201 219Q320 176 390 211V470H0Z"/>
- <g fill="none" stroke="#88d66b" stroke-linecap="round" stroke-width="3"><path d="M19 265l-3-5m8 4 4-7M72 350l-4-7m9 6 4-7M300 260l-3-6m9 6 4-5M263 369l-3-6m9 6 4-5M142 407l-3-6m9 6 4-5"/></g>
- <use href="#flower" x="47" y="234"/><use href="#flower" x="365" y="276"/><use href="#flower" x="26" y="365"/><use href="#flower" x="210" y="402"/><use href="#flower" x="337" y="380"/>
-</svg>
 <header>
   <button id="backHome" hidden aria-label="返回首页">‹</button>
   <h1 id="title" hidden>后拉划船</h1>
   <div class="brand" role="button" tabindex="0" aria-label="MoveMate Logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>MoveMate</div>
-  <button id="skipWelcome">跳过 ›</button>
+  <button id="skipWelcome">跳过，直接开始</button>
+  <button id="accountEntry" hidden><svg aria-hidden="true"><use href="#person"/></svg>个人中心</button>
   <button id="records" hidden><svg><use href="#history"/></svg>历史记录</button>
 </header>
 <section id="welcome">
@@ -51,12 +39,79 @@
   <div><h1>今天也一起动一动吧</h1><p>我们一起积攒活力</p></div>
   <button id="meet">认识我的运动伙伴</button>
 </section>
+<section id="preferences" hidden aria-labelledby="prefTitle">
+  <h1 id="prefTitle">平时怎么练更方便？</h1>
+  <p>选一项也可以，今天想怎么练随时能改。</p>
+  <fieldset>
+    <legend>你通常想练多久？</legend>
+    <p class="explain">作为默认跟练时长</p>
+    <div class="options">
+      <button data-duration="30">30 秒</button><button data-duration="60">1 分钟</button>
+      <button data-duration="120">2 分钟</button><button data-duration="any">不固定</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>平时最常在哪儿活动？</legend>
+    <p class="explain">影响每日动作推荐，所有动作仍可手选</p>
+    <div class="options">
+      <button data-environment="quiet">安静的宿舍</button><button data-environment="desk">课桌旁</button>
+      <button data-environment="open">空旷的地方</button><button data-environment="any">不固定</button>
+    </div>
+  </fieldset>
+  <p id="prefHint">偏好仅保存在本机，可在首页调整。</p>
+  <button id="savePreferences" disabled>保存并进入首页</button>
+  <div class="prefLinks"><button id="skipPreferences">先跳过</button><button id="resetPreferences" hidden>恢复默认</button></div>
+</section>
+<section id="account" class="mePage" hidden aria-labelledby="meTitle">
+  <div class="meTop">
+    <button id="accountBack" aria-label="返回首页"><svg><use href="#leftArrow"/></svg></button>
+    <h1 id="meTitle">个人中心</h1>
+  </div>
+  <div class="meCard identity">
+    <span class="userAvatar" id="userAvatar" aria-hidden="true"></span>
+    <div><h2 id="myName"></h2><p id="myPartner"></p></div>
+    <button id="editAccount">编辑资料 <svg aria-hidden="true"><use href="#leftArrow"/></svg></button>
+  </div>
+  <div class="meCard total">
+    <h2>累计运动天数</h2>
+    <p><strong id="totalDays"></strong> 天</p>
+    <small id="countRule">完成一组就打卡，同一天只计一次</small>
+  </div>
+  <button id="allRecords" class="meCard"><svg aria-hidden="true"><use href="#history"/></svg>全部训练记录<svg aria-hidden="true"><use href="#leftArrow"/></svg></button>
+</section>
+<section id="accountEdit" class="mePage" hidden aria-labelledby="editTitle">
+  <div class="meTop">
+    <button id="editBack" aria-label="取消编辑并返回个人中心"><svg><use href="#leftArrow"/></svg></button>
+    <h1 id="editTitle">编辑资料</h1>
+  </div>
+  <div class="meCard editForm">
+    <input type="file" id="avatarFile" accept="image/*" hidden>
+    <button id="pickAvatar" aria-label="从本机选择头像">
+      <span class="userAvatar" id="draftAvatar" aria-hidden="true"></span>
+      <svg aria-hidden="true"><use href="#camera"/></svg>
+    </button>
+    <button id="removeAvatar" hidden>恢复默认头像</button>
+    <label for="userName">昵称</label>
+    <input id="userName" type="text" placeholder="输入你的昵称" autocomplete="off" maxlength="48">
+    <fieldset>
+      <legend>性别（选填）</legend>
+      <div class="genders">
+        <button data-gender="private">保密</button><button data-gender="female">女</button><button data-gender="male">男</button>
+      </div>
+    </fieldset>
+    <label for="callName">希望伙伴怎么称呼你</label>
+    <input id="callName" type="text" placeholder="留空使用你的昵称" autocomplete="off" maxlength="48">
+    <p class="localNote">昵称和称呼各限 12 个字符。资料仅保存在本机。</p>
+    <p id="personalWarning" role="alert" hidden></p>
+  </div>
+  <button id="saveAccount">保存</button>
+</section>
 <div id="landing" hidden>
   <section id="garden">
-    <button id="editPartner" aria-label="更换伙伴或修改昵称"><span id="greeting"></span><span id="portrait"></span></button>
+    <button id="editPartner" aria-label="更换伙伴或修改伙伴名字"><span id="greeting"></span><span id="portrait"></span></button>
     <div id="hello"><span id="subtitle"></span></div>
   </section>
-  <p id="notice" role="status" hidden></p>
+  <div id="notice" role="status" hidden><span id="noticeText"></span><button id="retrySettings">重试保存</button><button id="keepSettings">直接继续</button></div>
   <section id="profile" hidden>
     <h2>选个小伙伴</h2>
     <div id="avatars" role="group" aria-label="伙伴形象"></div>
@@ -66,12 +121,22 @@
     <button id="saveProfile">一起出发</button><button id="skip">跳过，直接开始</button>
   </section>
   <section id="catalog" hidden>
+    <section id="week" aria-label="本周运动记录">
+      <div id="weekTop"><span id="weekCount" aria-live="polite"></span><small id="weekRange"></small></div>
+      <div id="weekGrid"></div>
+    </section>
+    <div id="assetError" role="alert" hidden>动作示范未能加载，暂时不能开始训练。<button id="reloadAssets">重新加载</button></div>
     <section id="today" aria-label="今日推荐">
+      <div class="todayHead">
+        <div class="badge"><svg><use href="#leaf"/></svg><span id="todayLabel">今日推荐</span></div>
+        <button id="editPreferences">调整偏好</button>
+      </div>
       <div class="featured">
-        <div><div class="badge"><svg><use href="#leaf"/></svg>今日推荐</div>
+        <div>
         <h2 id="todayName"></h2><p id="todayHint"></p><div id="todayTags"></div></div>
         <div id="todayDemo" aria-hidden="true"></div>
       </div>
+      <div class="choiceNote"><span id="timeHint" class="srCaption"></span><button id="restoreToday" hidden>换回推荐</button></div>
       <div class="todayTime" role="group" aria-label="推荐跟练时长">
         <button data-today="30" aria-pressed="true">30 秒</button>
         <button data-today="60" aria-pressed="false">60 秒</button>
@@ -111,6 +176,7 @@
 <section class="panel">
   <div id="setup">
     <h2><svg><use href="#leaf"/></svg>动作要领</h2>
+    <p id="conditions"></p>
     <p class="how">双臂向前伸展，双肘向后拉，肩胛骨轻轻靠拢，再缓慢还原。</p>
     <div class="tipLine"><span aria-hidden="true">✧</span><span id="safety">保持身体稳定，避免耸肩。</span></div>
     <div class="label">跟练时长<span hidden id="area"></span></div>
@@ -128,7 +194,7 @@
     <div id="smallPartner"></div>
     <div id="message" aria-live="polite">准备好了吗？我来帮你数拍！</div>
   </div>
-  <div id="warning" hidden role="alert">记录未保存。<button id="retry">重试保存</button></div>
+  <div id="warning" hidden role="alert"><span id="saveError">记录未保存。</span><button id="retry">重试保存</button></div>
   <div class="actions"><button id="secondary" hidden></button><button id="primary" disabled><svg><use href="#play"/></svg><span>开始跟练</span></button></div>
 </section>
 </main>
@@ -136,13 +202,13 @@
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
   <div id="details"></div>
-  <button id="clear" hidden>清空训练记录</button>
+  <button id="clear" hidden>清空全部训练记录</button>
   <div id="confirm" class="actions"><button id="end">确认结束</button><button id="cancel">返回训练</button></div>
 </dialog>
-<dialog id="testPanel" aria-labelledby="testHeading">
-  <div class="dialogHead"><h2 id="testHeading">测试模式</h2><button id="testClose" aria-label="关闭测试面板">×</button></div>
-  <p id="testStatus" role="status">开始前请取得体验者同意。仅记录匿名操作事件，不采集昵称、录屏或个人信息。</p>
-  <div class="actions"><button id="testStart">开始测试</button><button id="testEnd" hidden>结束测试并导出 CSV</button><button id="testExport" hidden>重新导出 CSV</button></div>
-</dialog>
+<!-- study-only --><dialog id="testPanel" aria-labelledby="testHeading">
+<!-- study-only -->  <div class="dialogHead"><h2 id="testHeading">测试模式</h2><button id="testClose" aria-label="关闭测试面板">×</button></div>
+<!-- study-only -->  <p id="testStatus" role="status">开始前请取得体验者同意。仅记录匿名操作事件，不采集昵称、录屏或个人信息。</p>
+<!-- study-only -->  <div class="actions"><button id="testStart">开始测试</button><button id="testEnd" hidden>结束测试并导出 CSV</button><button id="testExport" hidden>重新导出 CSV</button></div>
+<!-- study-only --></dialog>
 <noscript>请启用 JavaScript 后重新打开。</noscript>
 </body></html>

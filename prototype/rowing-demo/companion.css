@@ -1,8 +1,3 @@
-#park{display:none;position:absolute;z-index:-1;width:100%;left:0;top:0;pointer-events:none}
-:is([data-screen=welcome],[data-screen=profile],[data-screen=home]){background:linear-gradient(#a1ecfb,#ddfbf9 208px,#def7ac 360px,#e5f8b9)}
-:is([data-screen=welcome],[data-screen=profile],[data-screen=home]) #park{display:block;height:376px}
-[data-screen=welcome]{background:linear-gradient(#9beafa,#d4faf8 34%,#e3f9af 65%,#d9f795)}
-[data-screen=welcome] #park{height:69%;min-height:380px}
 [data-screen=welcome] header{height:12svh;min-height:65px}
 [data-screen=welcome] footer,[data-screen=profile] footer{display:none}
 #welcome{display:flex;flex-direction:column;justify-content:space-between;text-align:center;align-items:center;min-height:88svh;padding:4svh 0 max(22px,4svh);gap:20px}
@@ -19,7 +14,7 @@
 #landing{padding:0 16px}
 #garden{display:flex;align-items:center;gap:5%;padding-bottom:5px}
 #editPartner{flex:0 0 32%;display:flex;flex-direction:column;gap:0;min-width:0;padding:0;background:none}
-#greeting{display:block;max-width:132%;font-size:14px;color:#1e5847;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffc7;border-radius:20px;padding:4px 12px}
+#greeting{display:block;max-width:116%;font-size:14px;color:#1e5847;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffc7;border-radius:20px;padding:4px 12px}
 #portrait{display:block;width:100%}
 [data-screen=home] #editPartner:after{content:"换伙伴";font-size:11px;background:#ffffffa8;padding:1px 9px;border-radius:14px;color:#285943;margin-top:-4px}
 #portrait img,#avatars img,#smallPartner img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
@@ -36,18 +31,13 @@
 #saveProfile,#skip{width:100%;margin-top:14px;min-height:49px}
 #skip{margin-top:3px;color:#3d745e}
 #today{border-radius:26px;padding:16px;overflow:hidden}
-.featured{display:flex;align-items:center;position:relative;min-height:114px}
+.featured{display:flex;align-items:center;position:relative;min-height:118px}
 .featured>div:first-child{position:relative;z-index:1}
-.badge,#todayTags,.tags,.tags span,#todayTags span,.listHead,.todayTime,.todayActions{display:flex;align-items:center}
 .badge{width:fit-content;gap:4px;font-size:15px;font-weight:750;background:#e1f4de;color:#287552;border-radius:22px;padding:2px 10px}
-#todayName{font-size:25px;margin:7px 0 1px}
+#todayName{font-size:25px;margin:0 0 1px}
 #todayHint,.summary small{font-size:13px;color:var(--sub);font-weight:500}
-#todayTags,.tags{gap:6px;flex-wrap:wrap;margin-top:6px}
-#todayTags span,.tags span{border:1px solid #c7ded1;border-radius:18px;padding:2px 7px;gap:4px;white-space:nowrap;font-size:13px;color:#275945;font-weight:650}
-#todayTags svg,.tags svg{width:16px;height:16px;color:#2b8467}
-#todayDemo{pointer-events:none;position:absolute;right:-7px;top:-8px;bottom:-2px;width:40%;overflow:hidden}
+#todayDemo{pointer-events:none;position:absolute;right:-6px;top:0;bottom:0;width:38%;overflow:hidden}
 #todayDemo svg{width:100%;height:100%}
-#todayDemo.row svg{transform:scale(1.52);transform-origin:55% 5%}
 .todayTime,.todayActions{gap:10px;margin-top:12px}
 .todayActions{margin-top:15px}
 .todayActions button{flex:1;padding:0;min-height:48px;font-size:17px}
@@ -55,13 +45,10 @@
 #watchToday svg{width:16px}
 .listHead{justify-content:space-between;padding:12px 7px 7px}
 .listHead select{min-height:40px;background-color:var(--cream);font-size:15px;padding:0 12px}
-#cards{display:grid;gap:10px;max-height:clamp(244px,41svh,430px);overflow:auto;padding-bottom:4px;scrollbar-color:#70ae83 transparent;scrollbar-width:thin}
+#cards{display:grid;gap:10px;padding-bottom:4px;scrollbar-color:#70ae83 transparent;scrollbar-width:thin}
 #cards button{width:100%;padding:9px 15px 9px 7px;border-radius:20px;justify-content:flex-start;text-align:left;gap:10px;font-size:18px}
 #cards button>svg{flex:0 0 26%;width:26%;height:91px;stroke:none;stroke-width:1}
 .summary small{display:block;font-size:12px}
-.tags{margin:3px 0}
-.tags span{font-size:12px;padding:1px 6px}
-.tags svg{width:14px;height:14px}
 #cards b{margin-left:auto;font:30px Arial;color:var(--green)}
 #smallPartner img{transform-origin:50% 100%}
 .buddy:is([data-mood=row],[data-mood=finish]) img{transform:translateY(calc(-5px * var(--beat,0)))}
@@ -71,7 +58,6 @@
  #landing{padding:0 11px}
  #today{padding:12px}
  #todayDemo{width:36%}
- #todayTags span,.tags span{font-size:11px;padding:2px 5px;gap:2px}
  .todayActions button{font-size:15px}
  #hello{font-size:15px}
  #avatars{gap:2px}
@@ -79,3 +65,47 @@
  #cards button{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){#smallPartner img{transform:none!important}}
+/* B 版使用纯色背景，声音和空间为说明文字。 */
+:root{background:#e5f3eb}
+.badge,.listHead,.todayTime,.todayActions,.todayHead,.choiceNote,.prefLinks{display:flex;align-items:center}
+.todayHead,.choiceNote,.prefLinks{justify-content:space-between}
+.todayHead{margin-top:-6px}
+.featured>div:first-child{width:64%}
+#todayTags,.summary .conditions,#conditions{font-size:14px;font-weight:500;color:#315b4e;margin-top:6px}
+#conditions{margin:4px 0 7px}
+#todayDemo.row svg{transform:scale(1.35);transform-origin:55% 16%}
+#editPreferences,#restoreToday,.prefLinks button{background:transparent;color:var(--green);padding:0 5px;font-size:15px}
+#restoreToday{min-height:38px}
+#timeHint{font-size:14px;font-weight:600;color:var(--sub)}
+.todayTime{margin-top:7px}
+#cards .summary{flex:1}
+#cards .conditions{margin:2px 0;font-size:13px}
+#notice,#assetError{padding:12px;background:#fff0ce;border-radius:18px;margin-bottom:14px;font-size:15px}
+#notice button{display:inline-flex;background:transparent;text-decoration:underline}
+#noticeText{display:block}
+#assetError button{margin-top:6px}
+#preferences{padding:14px 22px 20px}
+#preferences h1{font-size:25px;letter-spacing:.5px;margin-bottom:5px}
+#preferences p{font-size:14px;color:var(--sub)}
+#preferences fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}
+#preferences legend{font-size:18px;font-weight:700;margin-bottom:10px;padding:0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.options button{border-radius:16px;border:2px solid transparent;padding:4px;min-height:49px}
+.options [aria-pressed=true]{background:#d0f1de;color:#11523c;border-color:var(--green)}
+.options [aria-pressed=true]:before{content:"✓";font-weight:bold}
+#prefHint{margin:16px 0 20px}
+#savePreferences{width:100%;background:var(--green);color:white;min-height:50px}
+#savePreferences:disabled{background:#d0e2d9;color:#49685c}
+.prefLinks{margin-top:4px}
+#skipPreferences:has(+ [hidden]){margin:auto}
+[data-screen=preferences] footer{display:none}
+@media(max-width:365px){
+ #preferences{padding:4px 14px 12px}
+ #preferences h1{font-size:22px}
+ #preferences fieldset{margin-top:13px}
+ .options button{min-height:44px;font-size:15px}
+ #prefHint{margin:12px 0}
+ #skipWelcome,#records{padding:0 8px;font-size:14px}
+ #cards button{padding-right:8px}
+ .entry b{font-size:13px}
+}

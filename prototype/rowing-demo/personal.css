@@ -1,0 +1,91 @@
+/* S5 · 个人中心、周历和偏好说明（B 版） */
+:root{background:#deefeb}
+#accountEntry{background:#ffffffbf;color:#146952;padding:0 13px;gap:5px}
+#accountEntry svg{width:21px;height:21px}
+#preferences .explain{margin:-4px 0 9px}
+#week{margin:0 0 12px}
+#weekTop{display:flex;align-items:center;justify-content:space-between;margin:0 4px 4px;font-weight:700;font-size:15px}
+#weekRange{font-size:13px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+#weekGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#weekGrid button{background:none;flex-direction:column;gap:3px;min-height:56px;border-radius:17px;padding:4px 0;font-size:13px;color:var(--sub);font-weight:500}
+#weekGrid b{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:650 15px system-ui;color:var(--ink)}
+#weekGrid .done b{background:#bcead7;color:#08674f}
+#weekGrid [aria-current=date]{color:white;background:var(--green);font-weight:700}
+#weekGrid [aria-current=date] b{color:#fff;background:#ffffff23}
+#weekGrid [aria-current=date].done b{color:#0f5b40;background:#d4f6c0}
+#weekGrid button:disabled b{color:#617972;font-weight:400}
+#weekGrid svg{stroke-width:3;width:18px}
+[data-screen=home] #garden{padding-bottom:8px}
+[data-screen=home] #greeting{padding:1px 10px}
+[data-screen=home] #portrait img{max-height:94px}
+[data-screen=home] #editPartner{flex-basis:28%}
+[data-screen=home] #hello{min-width:0;line-height:1.5}
+.srCaption{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap}
+.choiceNote{justify-content:flex-end}
+.choiceNote #restoreToday{margin-left:auto}
+#todayDemo.row svg{transform:scale(1.16);transform-origin:55% 24%}
+:is([data-screen=account],[data-screen=accountEdit]) :is(header,footer){display:none}
+.mePage{padding:0 16px 28px}
+.meTop{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;min-height:82px}
+.meTop h1{font-size:24px;text-align:center;line-height:1.3}
+.meTop button{background:#ffffffbd;padding:0;color:var(--green);width:44px}
+.meTop svg{width:23px;height:23px}
+.meCard{background:var(--cream);border-radius:24px;box-shadow:0 4px 10px #3868380b;padding:22px 18px;margin:0 0 16px}
+.identity{display:flex;align-items:center;gap:13px}
+.identity div{min-width:0;flex:1}
+.identity h2,.identity p{overflow-wrap:anywhere;line-height:1.4}
+.identity p{font-size:14px;color:var(--sub);margin-top:4px}
+.userAvatar{flex-shrink:0;display:grid;place-items:center;color:var(--green);background:#bcead8;border-radius:50%;overflow:hidden;width:66px;height:66px;font-size:27px;font-weight:700}
+.userAvatar img{width:100%;height:100%;object-fit:cover}
+#editAccount{padding:0 8px 0 12px;gap:1px;flex:none;background:#c0efdc;color:#125e4c;font-size:14px}
+#editAccount svg,#allRecords svg:last-child{transform:rotate(180deg);width:16px}
+.total{text-align:center;padding:26px 12px}
+.total h2{font-size:18px;color:var(--sub);font-weight:550}
+.total p{font-size:20px;color:var(--green);font-weight:650}
+#totalDays{font-size:52px;line-height:1.4;vertical-align:middle}
+.total small,.localNote{font-size:13px;color:var(--sub)}
+#allRecords{font-size:18px;display:flex;gap:10px;width:100%;justify-content:flex-start;padding:22px}
+#allRecords svg{color:var(--green);width:23px;height:23px}
+#allRecords svg:last-child{margin-left:auto}
+.editForm{text-align:center;padding:20px clamp(16px,6vw,36px)}
+#pickAvatar{padding:0;position:relative;margin:auto}
+#pickAvatar .userAvatar{width:78px;height:78px;font-size:29px}
+#pickAvatar svg{position:absolute;bottom:-1px;right:-3px;width:30px;height:30px;color:var(--green);background:var(--cream);border-radius:50%;padding:3px}
+#removeAvatar{margin:auto auto -12px;font-size:14px;color:var(--green)}
+.editForm fieldset{border:none;padding:0;min-width:0}
+.editForm fieldset,.editForm label{margin-top:17px;display:block}
+.editForm legend,.editForm label{font-weight:650;margin-bottom:8px;font-size:16px}
+.editForm input{padding:10px;width:100%;border-radius:14px;text-align:center;font-size:17px;font-weight:600}
+.editForm input,.genders button{border:1.5px solid #cce1d9;background:white}
+.editForm input::placeholder{font-weight:400;font-size:15px;color:#677b73}
+.genders{display:flex;gap:8px}
+.genders button{flex:1;color:var(--sub);padding:0 5px}
+.genders [aria-pressed=true]{background:#c5efdf;border-color:var(--green);color:#0d5d47}
+.localNote{margin:16px auto 0}
+#personalWarning{margin-top:10px;color:#92421f;font-size:14px}
+#saveAccount{width:100%;background:var(--green);color:white;font-size:18px;min-height:51px}
+#saveAccount:disabled{background:#c1d4ce;color:var(--sub)}
+@media(max-width:365px){
+ #accountEntry{font-size:14px;padding:0 9px}
+ .mePage{padding:0 11px 18px}
+ .identity{gap:9px;padding:17px 12px}
+ .identity h2{font-size:18px}
+ .identity p{font-size:12px}
+ .identity .userAvatar{width:52px;height:52px;font-size:22px}
+ #weekGrid{gap:1px}
+ #weekTop{font-size:14px}
+}
+@media(max-height:690px){
+ [data-screen=home] #portrait img{max-height:66px}
+ [data-screen=home] #garden{padding-bottom:6px}
+ #week{margin-bottom:8px}
+ #weekGrid button{gap:2px;min-height:52px;padding:2px 0}
+ .meTop{min-height:60px}
+ .editForm{padding:13px 16px}
+ .editForm fieldset,.editForm label{margin-top:12px}
+ .editForm label,.editForm legend{margin-bottom:5px}
+ .localNote{margin-top:9px}
+ #pickAvatar .userAvatar{width:60px;height:60px}
+ .featured{min-height:102px}
+ .todayActions{margin-top:10px}
+}
