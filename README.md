@@ -1,10 +1,20 @@
 # 动小伴（MoveMate）｜人机交互技术课程大作业
 
-**2026 年 12 月 28 日 · 第三阶段已通过，第四阶段补证据，第五阶段开发与集成中**
+**第 3 组 · 2026 年 12 月 31 日 · 0.5.4 组内试用中，待交叉验收**
 
-[第五阶段任务 #50](https://github.com/zjh123zs/my-project/issues/50) · [开发与验收](docs/planning/development-plan.md) · [首次偏好与推荐](docs/planning/preference-recommendation.md) · [第二轮执行单](docs/evaluation/round-two-checklist.md) · [总体技术报告框架](reports/technical-report-outline.md)
+[下载 0.5.4 普通 APK](https://github.com/zjh123zs/my-project/raw/15979651e5bf9b438e3fe3dafab2436933e71907/output/MoveMate-0.5.4-ordinary-debug.apk) · [配套源码 #57](https://github.com/zjh123zs/my-project/pull/57) · [编译与安装](https://github.com/zjh123zs/my-project/blob/00df71398fb5184fdad17ef3f2e2f5300e90c693/android/README.md) · [真机检查表](tests/README.md)
 
-12 月 29 日晚锁定候选范围，31 日交普通候选 APK。1 月 1–2 日由未参与打包的成员独立构建并验收，通过后再做第二轮定量测试。下方 0.5.1 是历史普通调试包。
+> 从源码复现 0.5.4 时请检出 [`00df7139`](https://github.com/zjh123zs/my-project/tree/00df71398fb5184fdad17ef3f2e2f5300e90c693)。存放 APK 的分支只新增了安装包。12 月 31 日核对的 [main 快照](https://github.com/zjh123zs/my-project/blob/d72f781131ca6bf2014f57c54c1f8fb756a2dd9d/app/build.gradle) 默认生成 0.5.2 测试版。
+
+| 我要做什么 | 从这里开始 |
+| --- | --- |
+| 查成员分工、待办与交接顺序 | [收尾清单](docs/README.md) · [组内讨论 #50](https://github.com/zjh123zs/my-project/issues/50) · [进度计划](docs/planning/schedule.md) |
+| 对照原型、修复和验收 | [设计交接](docs/design/figma-prototype/s4-s5/MoveMate-S4-S5-设计交接.md) · [迭代依据](docs/planning/iteration-requirements.md) · [开发与验收](docs/planning/development-plan.md) |
+| 准备两轮评估材料 | [评估索引](docs/evaluation/README.md) · [第二轮执行单](docs/evaluation/round-two-checklist.md) |
+| 整理课程提交包 | [五类成果与时间表](reports/README.md) · [技术报告七章分工](reports/technical-report-outline.md) |
+
+<details>
+<summary>查看早期规划、原型和历史版本</summary>
 
 [Android 0.5.1 调试包](output/MoveMate-0.5.1-debug.apk) · [安装与构建](android/README.md) · [交互与架构验证](docs/design/s3-integration.md) · [IA 与 HTA V1.1](docs/design/s3-review/README.md)
 
@@ -20,6 +30,8 @@
 [第二阶段成果与验收记录](docs/research/users/README.md) · [用户需求分析与产品定位](docs/research/users/s2-needs.md) · [首版范围确认表](docs/planning/s2-scope.md) · [D4 决策记录](docs/meetings/2026-12-19-d4.md)
 
 [规划文档导航](docs/planning/README.md) · [成员分工](docs/planning/team-roles.md) · [进度计划](docs/planning/schedule.md)
+
+</details>
 
 ## 一、项目基本信息
 
@@ -39,9 +51,7 @@
 
 ## 二、项目简介
 
-本项目以“健康第一”为主题，参考国内轻运动应用
-Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
-陪伴、轻运动引导与游戏化激励的原创交互系统。
+动小伴是一款以“健康第一”为主题的原创轻运动应用，参考了 Miko 的运动引导与陪伴方式。
 
 动小伴面向希望在学习间隙活动一下的大学生，优先考虑宿舍桌边等共享空间，兼顾其他场所。
 用户可按体力、空间和时间选择动作，静音跟练，中断后也能查看已完成的部分。
@@ -59,34 +69,16 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 - 提供清晰、友好的运动引导与反馈。
 - 通过真实用户评估持续优化系统体验。
 
-## 四、首版范围与后续候选
+## 四、0.5.4 试用范围
 
-### P0：核心功能
+| 范围 | 当前行为 | 还要检查 |
+| --- | --- | --- |
+| 伙伴、选动作、看示范（FR-01 至 FR-03） | 五位伙伴，三种站姿动作，三档时长，支持跳过设置和手动改选 | 首次进入、动作筛选、示范与计时参数是否一致 |
+| 跟练、结果、历史（FR-04 至 FR-06） | 准备取消无记录，跟练中断保留记录，完成并保存后自动打卡 | 后台与锁屏、失败重试、清空确认、跨天及同日去重 |
+| [首次偏好与推荐](docs/planning/preference-recommendation.md) | 时长带出默认值，环境调整推荐顺序与频次，全部动作仍可选 | 改选、跳过、恢复默认、次日轮换 |
+| 周历和个人中心 | 可查当天明细和累计天数，编辑个人资料及伙伴对自己的称呼 | 入口可发现性、头像选择与取消、重新打开后保留资料 |
 
-- [ ] 运动伙伴首页（可选形象、可改昵称、可跳过设置）
-- [ ] 轻运动任务选择（必须交付 3 个不同动作）
-- [ ] 运动动作演示
-- [ ] 运动计时与进度反馈
-- [ ] 本次结果与反馈（仅自然完成庆祝一次）
-- [ ] 本机历史记录（完成和中断分列，保留至用户确认清空）
-
-### P1：扩展功能
-
-- [ ] 虚拟伙伴成长（换装已排除）
-- [ ] 个性化运动推荐
-- [ ] 健康数据可视化（进度图表仅在原型探索）
-- [ ] 久坐提醒
-- [ ] 宠物情绪与动画反馈
-
-### P2：探索性功能
-
-- [ ] 摄像头人体姿态识别（首版不做）
-- [ ] 运动动作自动计数（首版不做）
-- [ ] 语音交互
-- [ ] AI 健康陪伴
-- [ ] 好友运动互动
-
-组长已确认 6 项 P0，勾选框用于跟踪实现。FR-08 简版按工时和回归结果决定是否入包，其他扩展不列作本轮必交。详见[功能需求清单](docs/planning/requirements.md)。[当前验证版](prototype/rowing-demo/README.md)已实现三个站姿动作、五位可选伙伴和三档时长。训练记录保存在本机，已取消最近 10 条的限制。本版供组内走查，验收状态另行记录。
+[需求清单](docs/planning/requirements.md)保留完整候选项。按[组内定稿范围](https://github.com/zjh123zs/my-project/issues/50#issuecomment-8175397573)，本轮沿用五位伙伴，不增设单独签到或贴纸系统。伙伴点击反馈只做原型。月度统计暂缓。功能是否通过以同一版本的[验收记录](tests/README.md)为准。
 
 ## 五、第一阶段分工与交付
 
@@ -106,9 +98,9 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 | 阶段一 | 12.16—12.17 | 项目立项与竞品分析 | 已完成（12 月 17 日） |
 | 阶段二 | 12.18—12.19 | [用户研究与需求分析](docs/research/users/README.md) | 已完成，12.19 确认定位与首版范围 |
 | 阶段三 | 12.21—12.23 | 交互设计与高保真原型 | [原型与设计材料](docs/design/README.md)，已通过 |
-| 阶段四 | 12.24—12.25 | 第一轮可用性评估 | 汇总待核，补原型证据与前后图 |
-| 阶段五 | 12.26—01.02 | 系统开发与功能实现 | 进行中，12 月 31 日交候选包 |
-| 阶段六 | 01.03—01.06 | 第二轮可用性评估与迭代 | 未开始 |
+| 阶段四 | 12.24—12.25 | 第一轮可用性评估 | [六场汇总 #48](https://github.com/zjh123zs/my-project/pull/48) 待合入，单列各载体证据 |
+| 阶段五 | 12.26—01.02 | 系统开发与功能实现 | 0.5.4 试用中，独立构建与离线验收待完成 |
+| 阶段六 | 01.03—01.06 | 第二轮可用性评估与迭代 | 待核实预约与试走结果，验收通过后开始 |
 | 阶段七 | 01.07—01.10 | 成果整理与最终提交 | 未开始 |
 
 ## 七、第一阶段任务反馈
@@ -140,7 +132,7 @@ Miko，拟设计并实现一款融合情感化设计、虚拟伙伴
 
 第三阶段使用 Figma 设计原型。Android 容器使用 Java 和 AndroidX WebKit 1.12.1，按[架构草图 V0.3](docs/design/architecture/README.md)接入本地资源和消息桥。
 
-## 九、项目目录规划
+## 九、工程入口
 
 ```text
 my-project/
@@ -154,26 +146,22 @@ my-project/
 │   ├── design/
 │   ├── evaluation/
 │   └── meetings/
-├── src/
+├── app/                     Android 工程和原生入口
+├── android/                 构建脚本和说明
+├── gradle/                  Gradle Wrapper 配置
+├── src/                     早期预留目录
 ├── assets/
-├── output/pdf/
-├── prototype/
-├── tests/
+├── output/                  归档 APK 与 PDF
+├── prototype/rowing-demo/   交互页面和动画源码
+├── tests/training/          自动化用例
 └── reports/
 ```
 
-- docs：项目过程文档
-- app：Android 应用源码与构建配置
-- android：构建脚本与安装说明
-- assets：图片、动画等资源
-- output/pdf：已归档的 PDF 材料
-- prototype/rowing-demo：网页源码、动作帧、伙伴素材和测试
-- tests：系统测试相关文件
-- reports：项目报告
-
-基础目录已建立。研究资料按[竞品分析](docs/research/competitor/)、[技术调研](docs/research/technology/)和[用户研究](docs/research/users/)分类存放。
+研究资料按[竞品分析](docs/research/competitor/)、[技术调研](docs/research/technology/)和[用户研究](docs/research/users/)分类存放。
 
 ## 十、开发与运行说明
+
+0.5.4 的源码与 APK 取用方式见页首。以下是早期版本的入口，供追溯原型和测试版差异。
 
 验收时核对实际包名。普通包为 `cn.movemate.course`，`cn.movemate.course.test` 仅供受控测试。旧版[调试包](output/MoveMate-0.5.1-debug.apk)供对照。详见[构建环境与真机走查](android/README.md)。桌面浏览器可直接运行[网页原型](prototype/README.md)。验收时由另一名成员独立复现，检查离线跟练、暂停恢复和记录保存。
 
@@ -189,6 +177,8 @@ my-project/
 8. 公开仓库仅收录可公开的资料。原始问卷、录音、联系方式、学号和签名保存在受限空间。
 
 ## 十二、最终交付成果
+
+按[最终交付核对表](reports/README.md)检查打包版本，以下勾选项只表示提交前的验收状态。
 
 - [ ] 完整项目源代码
 - [ ] 可安装、可运行的 Android APK

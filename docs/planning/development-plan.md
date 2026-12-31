@@ -4,6 +4,8 @@
 
 [迭代决定与证据](iteration-requirements.md) · [总体进度](https://github.com/zjh123zs/my-project/blob/070ed41d36ce20fe19a8b11b7878eb5932d2eff5/docs/planning/schedule.md) · [成员职责](https://github.com/zjh123zs/my-project/blob/070ed41d36ce20fe19a8b11b7878eb5932d2eff5/docs/planning/team-roles.md)
 
+> **12 月 31 日进度**　[0.5.4 配套源码 #57](https://github.com/zjh123zs/my-project/pull/57) 已提供首次两题、推荐、周历与个人中心。头像仅用于本机个人资料，伙伴形象仍沿用现有五位。见[范围决定](https://github.com/zjh123zs/my-project/issues/50#issuecomment-8175397573)和[独立验收清单](../../tests/README.md)。下文保留 12 月 28 日的排期与缩减预案。
+
 **目标**　1 月 2 日前拿出一份另一名组员能从源码构建、在 Android 手机上离线运行、可供第二轮测试的版本。12 月 31 日先交普通候选 APK。保住六项 P0、I-01 至 I-04 和数据可靠性，在此基础上优先实现 [I-07 简版问答与推荐](preference-recommendation.md)。
 
 第三阶段已通过。第四阶段仍要补齐场次核对和原型修改对照图。本次更新第四阶段迭代清单中 I-07 的排期。两题问答和每日推荐进入候选包开发目标，是否随包交付以回归为准。I-05 保留卡通表达，试一版更适合大学生的伙伴造型，仅用许可明确的素材。I-06 伙伴点击先做可交互原型。成就、抽卡、自定义上传等不进入本次开发。各人按[技术报告框架](../../reports/technical-report-outline.md)随工作留图，不另写四份阶段报告。

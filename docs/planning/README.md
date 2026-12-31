@@ -1,9 +1,12 @@
 # 动小伴（MoveMate）｜项目立项与规划
 
-**第 3 组 · 2026-12-28 更新 · 负责人周景昊**
+**第 3 组 · 2026-12-31 更新 · 负责人周景昊**
 
 | 文档 | 查阅内容 |
 | --- | --- |
+| [当前收尾清单](../README.md) | 安装包与源码、交接分工、第二轮前置条件 |
+| [真机检查表](../../tests/README.md) | 对照三种构建版本，登记独立验收与回归结果 |
+| [五类成果](../../reports/README.md) | 材料清单、命名、签字和学习通回执 |
 | [第五阶段开发与验收](development-plan.md) | 候选范围、工时、普通包与独立验收 |
 | [偏好与推荐](preference-recommendation.md) | 两题、六日加权轮换、R1–R7 |
 | [第二轮执行单](../evaluation/round-two-checklist.md) | 招募、任务判据、计时与退出 |
@@ -28,8 +31,12 @@
 
 12 月 19 日，周景昊确认蒋会芃的问卷调研成果通过验收，取消本阶段访谈摘要交付，完成[需求分析与产品定位](../research/users/s2-needs.md)和[首版范围确认](s2-scope.md)。详见[验收记录](../research/users/README.md)和[D4 决策记录](../meetings/2026-12-19-d4.md)。
 
-## 第三阶段准备
+## 第三阶段归档
 
 [产品设计初稿 V0.1](../design/product-design.md)整理了动作、时长、页面结构与伙伴方案。查阅[个人任务单与交接顺序](../design/README.md)，了解 12 月 21—23 日的计划交付物和验收前待核事项。
+
+## 第四、五阶段
+
+[设计交接与前后图](../design/figma-prototype/s4-s5/MoveMate-S4-S5-设计交接.md) · [迭代问题与修改依据](iteration-requirements.md) · [评估材料和空表](../evaluation/README.md) · [12 月 29 日时间线补录 #56](https://github.com/zjh123zs/my-project/pull/56)
 
 [返回项目首页](../../README.md)
