@@ -1,5 +1,7 @@
 # 第三阶段交互设计与高保真原型
 
+> **查阅当前版本**　第三阶段已通过。第四、五阶段请查看[设计交接与前后图](figma-prototype/s4-s5/MoveMate-S4-S5-设计交接.md)和[组内确认的 B 版文案](https://github.com/zjh123zs/my-project/pull/54#issuecomment-8178974422)。下文保留第三阶段当时的安排。
+
 **2026 年 12 月 22 日　设计进行中**　第二阶段已验收，组长已整理[产品设计初稿 V0.1](product-design.md)、[系统架构草图 V0.3](architecture/README.md) 和三份个人任务单。12 月 21—23 日计划完成可点击原型与首轮测试准备。[交互核对稿 V1.1](s3-review/README.md)已归档。当前[Android 0.5.1 验证版](../../android/README.md)包含三个动作、五位伙伴和三档时长。见[技术评估](technical-review.md)和[架构验证记录](s3-integration.md)。
 
 ## 谁先做什么

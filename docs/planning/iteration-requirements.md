@@ -4,11 +4,13 @@
 
 [开发计划](development-plan.md) · [功能与验收基准](https://github.com/zjh123zs/my-project/blob/070ed41d36ce20fe19a8b11b7878eb5932d2eff5/docs/planning/requirements.md) · [第一轮脚本与 D6](https://github.com/zjh123zs/my-project/blob/070ed41d36ce20fe19a8b11b7878eb5932d2eff5/docs/evaluation/第一轮任务脚本.md)
 
+> **12 月 31 日核对**　下文 P1–P4 和 12/12 是原评审时三场网页任务的统计。补录后按[六场汇总稿](https://github.com/zjh123zs/my-project/blob/4699056c18de66b27a23a93e7f173e2d0e11b6f7/docs/evaluation/第一轮记录与问题表.md)分任务列数。网页四场的 T1、T2、T4 各为 4/4，T3 为 3/3 可判，另 1 项保留冲突。两场 APK 不计算独立率。原型使用情况见[评估索引](../evaluation/README.md)。第 3 节的形象建议和问答状态以后续[范围决定](https://github.com/zjh123zs/my-project/issues/50#issuecomment-8175397573)为准。
+
 > 12 月 28 日补记　以下保留第四阶段评审依据。I-07 的后续安排以[六日轮换试行规则](preference-recommendation.md)与[第五阶段验收计划](development-plan.md)为准。场次补充以核定后的匿名汇总为准。
 
 **本次先改动作条件、历史记录和退出流程，同时解决异常数据影响保存的问题。** 伙伴形象与首次问答先做对照原型，等看过使用反馈和跨日推荐的估时，再确定进入哪个 APK 版本。
 
-## 1. 目前能确认到哪一步
+## 1. 12 月 27 日评审时的证据
 
 - 第三阶段已通过。第四阶段的[汇总稿 #48](https://github.com/zjh123zs/my-project/pull/48)列出 P1–P4。网页同屏 0.5.1 三场的 T1–T4 记录为 12/12 独立完成，P1 取复测。该比例只描述原表这三场。APK P3 提示层级缺失，独立性不可判，不补零。
 - [原方案](https://github.com/zjh123zs/my-project/blob/070ed41d36ce20fe19a8b11b7878eb5932d2eff5/docs/evaluation/第一轮测试方案.md)安排统一用 0.5.1 网页同屏版。汇总时保留原方案，另记实际执行差异。请各主持人核对版本、先后顺序、现场任务、提示和记录来源。网页同屏记录单列，未核实前不并到 APK 或 Figma 名下。
