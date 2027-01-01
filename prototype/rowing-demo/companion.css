@@ -109,3 +109,20 @@
  #cards button{padding-right:8px}
  .entry b{font-size:13px}
 }
+
+/* Partner selection */
+[data-screen=profile] #garden{flex-direction:column-reverse;gap:8px;margin-top:12px}
+[data-screen=profile] #hello{flex:auto;margin:0;padding:13px 24px;border-radius:var(--card-radius);font-size:18px}
+[data-screen=profile] #hello::before{left:50%;top:100%;border:10px solid transparent;border-top-color:var(--cream);transform:translateX(-50%)}
+[data-screen=profile] #editPartner{flex:auto;width:clamp(152px,30svh,270px);max-width:70%}
+[data-screen=profile] #greeting{display:none}
+#profile{background:none;box-shadow:none;padding:0;text-align:center;margin:0 auto}
+#profile label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#nickname{display:block;width:min(75%,260px);margin:0 auto 6px;text-align:center;font-weight:700;font-size:18px;border-radius:30px;background:var(--cream)}
+#nickname::placeholder{color:var(--ink);opacity:1}
+#avatars{gap:clamp(5px,2vw,12px);margin:clamp(14px,3svh,26px) auto;max-width:410px}
+#avatars button{font-size:0;gap:0;border-radius:50%;aspect-ratio:1;min-height:0;padding:2px;background:var(--cream);border:3px solid transparent}
+#avatars button[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px white}
+#avatars img{width:100%;height:auto}
+#saveProfile{margin:0 auto;width:min(78%,310px);font-size:20px;min-height:54px}
+#skip{background:none}

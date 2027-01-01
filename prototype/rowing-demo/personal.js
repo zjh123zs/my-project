@@ -70,17 +70,11 @@ function renderCalendar(now = new Date()) {
     day.innerHTML = '<span>'+(today?'今':weekday)+'</span><b>'+value+'</b>';
     day.onclick = () => {
       if (day.disabled || modal.open) return;
-      promptType='day';
-      window.testRecorder?.event('dialog_open','day');
-      $('#confirm').hidden=$('#clear').hidden=true;
-      set('#modalTitle',full+' · 周'+weekday);
-      const message = !entries.length ? '当天还没有训练记录。' : completed
-        ? '已打卡 · 完成 '+entries.filter(item=>item.result==='完成').length+' 组'
-        : '当天仅有中断记录，未计入运动天数。';
-      renderEntries(entries,message);
-      modal.showModal();
-      modal.scrollTop=0;
-      syncScreen();
+      const done = entries.filter(item => item.result === '完成').length;
+      const message = entries.length
+        ? '已完成 ' + done + ' 组 · 已中断 ' + (entries.length - done) + ' 组'
+        : '当天还没有训练记录。';
+      openJournal({title:full+'训练记录', entries, message});
     };
     grid.append(day);
   });
@@ -209,4 +203,60 @@ $('#accountBack').onclick=()=>openLanding();
 $('#editAccount').onclick=openAccountEdit;
 $('#editBack').onclick=openAccount;
 $('#saveAccount').onclick=saveAccount;
-$('#allRecords').onclick=()=>promptFor('history');
+const recordTabs = { tabAll:'', tabDone:'完成', tabStop:'中断' };
+let journalSource;
+let recordFilter = '';
+
+function openJournal(day) {
+  journalSource = { screen:document.body.dataset.screen, scroll:window.scrollY || 0 };
+  page('journal');
+  $('#recordTabs').hidden = !!day;
+  $('#clear').hidden = true;
+  recordFilter = '';
+  if (day) {
+    set('#journalTitle', day.title);
+    set('#recordSummary', day.message);
+    renderEntries(day.entries, false);
+  } else {
+    showHistory();
+  }
+  window.scrollTo(0, 0);
+  $('#journalBack').focus({preventScroll:true});
+}
+
+function closeJournal() {
+  page(journalSource.screen);
+  window.scrollTo(0, journalSource.scroll);
+  journalSource = null;
+}
+
+function showHistory() {
+  const {state, rows, invalid} = readHistory();
+  const messages = {
+    empty:'暂无记录，完成一组后就能在这里看到。',
+    partial:'有 ' + invalid + ' 条异常记录已保留，暂时无法显示。',
+    corrupt:'历史格式异常，原记录已保留。可确认清空全部训练记录后重试。',
+    unavailable:'无法读取本机记录，请检查存储权限后重新打开。'
+  };
+  set('#journalTitle', '历史记录');
+  $('#clear').hidden = state === 'empty' || state === 'unavailable';
+  for (const [id, value] of Object.entries(recordTabs)) {
+    $('#' + id).setAttribute('aria-pressed', String(value === recordFilter));
+  }
+  const visible = rows.filter(row => !recordFilter || row.result === recordFilter);
+  const stats = visible.length
+    ? '共 ' + visible.length + ' 组 · 累计打卡 ' + weekSummary(rows, new Date()).total + ' 天'
+    : '暂无' + recordFilter + '记录';
+  const summary = ['ok','partial'].includes(state) ? stats : '';
+  set('#recordSummary', [summary, messages[state]].filter(Boolean).join(' · '));
+  renderEntries(visible.sort((a,b) => b.at - a.at), true, !recordFilter);
+}
+
+for (const [id, value] of Object.entries(recordTabs)) {
+  $('#' + id).onclick = () => {
+    recordFilter = value;
+    showHistory();
+  };
+}
+$('#journalBack').onclick = closeJournal;
+$('#allRecords').onclick = () => openJournal();

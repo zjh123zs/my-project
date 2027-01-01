@@ -27,6 +27,8 @@
 <symbol id="camera" viewBox="0 0 24 24"><path d="M2 9a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13.5" r="4"/></symbol>
 </defs></svg>
 <header>
+  <button id="phaseBack" hidden aria-label="返回"><svg><use href="#leftArrow"/></svg></button>
+  <h1 id="profileTitle" hidden>选择运动伙伴</h1>
   <button id="backHome" hidden aria-label="返回首页">‹</button>
   <h1 id="title" hidden>后拉划船</h1>
   <div class="brand" role="button" tabindex="0" aria-label="MoveMate Logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="14" fill="#167854"/><g transform="rotate(-14 20 20)" fill="#e6ffac"><ellipse cx="9" cy="17" rx="3.2" ry="4.6"/><ellipse cx="17" cy="11" rx="3.2" ry="4.7"/><ellipse cx="26" cy="13" rx="3.2" ry="4.7"/><ellipse cx="31" cy="21" rx="3" ry="4.3"/><path d="M10 26Q20 8 28 27Q30 35 20 32Q8 34 10 26"/></g></svg>MoveMate</div>
@@ -113,11 +115,10 @@
   </section>
   <div id="notice" role="status" hidden><span id="noticeText"></span><button id="retrySettings">重试保存</button><button id="keepSettings">直接继续</button></div>
   <section id="profile" hidden>
-    <h2>选个小伙伴</h2>
-    <div id="avatars" role="group" aria-label="伙伴形象"></div>
     <label for="nickname">给伙伴起个昵称</label>
     <input id="nickname" autocomplete="off" placeholder="留空使用默认名字" maxlength="48">
     <small id="limit">最多 12 个字符，仅保存在本机</small>
+    <div id="avatars" role="group" aria-label="伙伴形象"></div>
     <button id="saveProfile">一起出发</button><button id="skip">跳过，直接开始</button>
   </section>
   <section id="catalog" hidden>
@@ -144,7 +145,7 @@
       </div>
       <div class="todayActions"><button id="watchToday"><svg><use href="#play"/></svg>查看示范</button><button id="startToday">开始运动</button></div>
     </section>
-    <div class="listHead"><h2>全部动作</h2><label><select id="filter" aria-label="按活动部位筛选"><option value="">全部</option><option value="row">肩背</option><option value="calf">小腿</option><option value="side">髋腿</option></select></label></div>
+    <div class="listHead"><h2>全部动作</h2><button id="filter" aria-haspopup="dialog" aria-label="按活动部位筛选">全部部位 ⌄</button></div>
     <div id="cards"></div>
   </section>
 </div>
@@ -158,6 +159,7 @@
   <svg id="detail" viewBox="137 267 65 65" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
     <use href="#figure"/>
   </svg>
+  <div id="countdown" hidden></div>
   <div class="tools">
     <span id="status" hidden></span><div class="cue" id="cue"></div>
     <span id="orientation" hidden></span>
@@ -186,6 +188,7 @@
     <div class="hint" id="plan"></div>
   </div>
   <div id="stats" hidden>
+    <div class="resultHead"><h2 id="resultMotion"></h2><span id="resultState"></span></div>
     <div class="numbers"><div><small id="timeLabel">剩余时间</small><strong id="time"></strong></div><div><small id="countLabel">已引导</small><strong id="count"></strong></div></div>
     <progress max="1" value="0" aria-label="训练进度"></progress>
     <div class="hint" id="note"></div>
@@ -199,10 +202,26 @@
 </section>
 </main>
 <footer><span>如有不适，请立即停止。</span><button id="license">动作绘制 · FebruarySea</button></footer>
+<section id="journal" aria-labelledby="journalTitle" hidden>
+  <div class="journalHead">
+    <button id="journalBack" aria-label="返回"><svg><use href="#leftArrow"/></svg></button>
+    <h1 id="journalTitle"></h1>
+    <button id="clear" hidden aria-label="清空全部训练记录">清空全部</button>
+  </div>
+  <div id="recordTabs" role="group" aria-label="记录类型">
+    <button id="tabAll">全部</button><button id="tabDone">已完成</button><button id="tabStop">已中断</button>
+  </div>
+  <p id="recordSummary" role="status"></p>
+  <div id="entries"></div>
+</section>
+<dialog id="areas" aria-labelledby="areasTitle">
+  <h2 id="areasTitle">想活动哪个部位？</h2>
+  <div id="areaChoices"></div>
+  <button id="areaCancel">取消</button>
+</dialog>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
   <div id="details"></div>
-  <button id="clear" hidden>清空全部训练记录</button>
   <div id="confirm" class="actions"><button id="end">确认结束</button><button id="cancel">返回训练</button></div>
 </dialog>
 <!-- study-only --><dialog id="testPanel" aria-labelledby="testHeading">
