@@ -59,9 +59,9 @@ test('C1: new user can open personal center, empty history and return to the wee
   app.click('accountEntry');
   checkTotal(app, 0);
   app.click('allRecords');
-  assert.ok(app.node('#modal').open && app.node('#clear').hidden);
+  assert.ok(app.screen()==='journal' && app.node('#clear').hidden);
   app.native('BACK');
-  assert.ok(!app.node('#modal').open);
+  assert.equal(app.screen(), 'account');
   checkTotal(app, 0);
   app.click('accountBack');
   checkWeek(app, 0);
@@ -85,9 +85,9 @@ test('C2: cancelled preparation adds nothing and an interruption remains visible
   checkWeek(app, 0);
   assert.equal(app.history()[0].result, '中断');
   app.node('#weekGrid').children[4].onclick();
-  assert.ok(app.node('#modal').open);
-  assert.equal(app.node('#details').children.length, 1);
-  app.click('close');
+  assert.equal(app.screen(), 'journal');
+  assert.equal(app.node('#entries').children.length, 1);
+  app.click('journalBack');
   app.click('accountEntry');
   checkTotal(app, 0);
 });
@@ -103,15 +103,15 @@ test('C3: multiple sets on Friday count once and the selected date filters saved
   checkWeek(app, 2);
   for (const [index, expected] of [[3, 1], [4, 2]]) {
     app.node('#weekGrid').children[index].onclick();
-    assert.ok(app.node('#modal').open);
-    assert.equal(app.node('#details').children.length, expected);
-    app.click('close');
+    assert.equal(app.screen(), 'journal');
+    assert.equal(app.node('#entries').children.length, expected);
+    app.click('journalBack');
     checkWeek(app, 2);
   }
   app.click('accountEntry');
   checkTotal(app, 2);
   app.click('allRecords');
-  assert.equal(app.node('#details').children.length, 3);
+  assert.equal(app.node('#entries').children.length, 3);
   at(4); // Next Monday
   const next = restart();
   checkWeek(next, 0);
@@ -135,8 +135,8 @@ test('C4: an unsaved set cannot light today, successful retry counts once on its
   checkWeek(app, 1);
   assert.equal(app.history().length, 1);
   app.node('#weekGrid').children[4].onclick();
-  assert.equal(app.node('#details').children.length, 1);
-  app.click('close');
+  assert.equal(app.node('#entries').children.length, 1);
+  app.click('journalBack');
   app.click('accountEntry');
   checkTotal(app, 1);
 });
@@ -201,10 +201,10 @@ test('C8: cancelling clear preserves counts, confirming clear updates both views
   checkWeek(app, 1);
   app.click('accountEntry');
   checkTotal(app, 1);
-  for (const id of ['allRecords', 'clear', 'cancel', 'close']) app.click(id);
+  for (const id of ['allRecords', 'clear', 'cancel', 'journalBack']) app.click(id);
   checkTotal(app, 1);
   assert.equal(app.history().length, 1);
-  for (const id of ['allRecords', 'clear', 'end', 'close']) app.click(id);
+  for (const id of ['allRecords', 'clear', 'end', 'journalBack']) app.click(id);
   checkTotal(app, 0);
   app.click('accountBack');
   checkWeek(app, 0);

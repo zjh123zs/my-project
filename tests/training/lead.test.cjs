@@ -41,10 +41,10 @@ test('H1: partial history stays readable and retains original entries on append'
   app.store.set(historyKey,raw);
   app.click('accountEntry');
   app.click('allRecords');
-  assert.match(app.node('#details').textContent,/5 条异常/);
-  assert.equal(app.node('#details').children.length,1);
+  assert.match(app.node('#recordSummary').textContent,/5 条异常/);
+  assert.equal(app.node('#entries').children.length,1);
   assert.equal(app.store.get(historyKey),raw);
-  app.click('close');
+  app.click('journalBack');
   app.click('accountBack');
   finish(app);
   assert.ok(app.store.get(historyKey).endsWith(raw.slice(1)));
@@ -59,7 +59,7 @@ test('H1/H4: invalid JSON and non-array are preserved until explicit reset, then
     assert.ok(!app.node('#warning').hidden);
     for(const id of ['retry','records','clear','cancel']) app.click(id);
     assert.equal(app.store.get(historyKey),raw);
-    for(const id of ['clear','end','close','retry','retry']) app.click(id);
+    for(const id of ['clear','end','journalBack','retry','retry']) app.click(id);
     assert.equal(app.history().length,1);
     assert.equal(app.history()[0].id,app.run('record.id'));
   }
@@ -73,7 +73,7 @@ test('H1: read failures forbid clearing and overwriting',()=>{
   app.click('allRecords');
   assert.ok(app.node('#clear').hidden);
   assert.equal(app.run('clearHistory()'),false);
-  app.click('close');
+  app.click('journalBack');
   app.click('accountBack');
   finish(app);
   assert.equal(app.writeCount(),0);
@@ -86,7 +86,7 @@ test('H2: prefer recorded counts, use stored beat only, never assume rowing',()=
     {...old,id:'c',reps:-2,beat:3000},{...old,id:'d',reps:4,beat:2000}]));
   app.click('accountEntry');
   app.click('allRecords');
-  const rows=app.node('#details').children;
+  const rows=app.node('#entries').children;
   assert.match(rows[0].children[1].textContent,/次数未知/);
   assert.match(rows[1].children[0].textContent,/未知动作/);
   for(const [i,n] of [[1,0],[2,20],[3,4]])
@@ -255,9 +255,9 @@ test('R7: both entries use manual selection, completion restores preferences, cl
   assert.equal(app.run('seconds'),60);
   const loaded=again(app);
   for (const id of ['accountEntry','allRecords','clear','cancel']) loaded.click(id);
-  assert.equal(loaded.node('#details').children.length,11);
+  assert.equal(loaded.node('#entries').children.length,11);
   assert.equal(loaded.history().length,11);
-  for (const id of ['clear','end','close']) loaded.click(id);
+  for (const id of ['clear','end','journalBack']) loaded.click(id);
   const clean=again(loaded);
   assert.equal(clean.screen(),'home');
   assert.equal(clean.run('seconds'),60);
