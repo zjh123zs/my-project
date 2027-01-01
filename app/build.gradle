@@ -11,6 +11,7 @@ def edition = providers.gradleProperty('movemateEdition').getOrElse('ordinary')
 if (!(edition in ['ordinary', 'study'])) {
     throw new GradleException('movemateEdition must be ordinary or study')
 }
+def preview = providers.gradleProperty('localPreview').getOrElse('false').toBoolean()
 def study = edition == 'study'
 
 // Keep the browser demo and the APK on the same web sources.
@@ -42,6 +43,12 @@ android {
         targetSdk = 35
         versionCode = 9
         versionName = '0.5.4'
+        if (preview && !study) {
+            def revision = providers.gradleProperty("previewRevision").getOrElse("2").toInteger()
+            applicationId = "cn.movemate.course.preview${revision}"
+            manifestPlaceholders.appLabel = "动小伴·预览${revision}"
+            versionName = "0.5.4-preview.${revision}"
+        }
     }
 
     // Reuse the original local test certificate when present for in-place upgrades.

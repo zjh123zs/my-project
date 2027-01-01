@@ -1,5 +1,31 @@
 'use strict';
-// Only the history key is ever removed. Never repair or truncate data on read.
+// Unfinished exercise is independent of history and never counts as a check-in.
+const progressKey = 'movemate.progress.v1';
+function writeProgress(progress) {
+  try {
+    if (progress) localStorage.setItem(progressKey, JSON.stringify(progress));
+    else localStorage.removeItem(progressKey);
+    return true;
+  } catch { return false; }
+}
+
+function readProgress() {
+  let value;
+  try { value = JSON.parse(localStorage.getItem(progressKey)); }
+  catch { return null; }
+  if (!value || typeof value.id !== 'string' || !value.id.trim() ||
+      !['row','calf','side'].includes(value.motion) ||
+      ![30,60,120].includes(value.seconds) ||
+      !Number.isFinite(value.elapsed) || value.elapsed < 0 ||
+      value.elapsed >= PREP + value.seconds * 1000) return null;
+  // A process may die between committing a result and removing its checkpoint.
+  if (readHistory().rows.some(row => row.id === value.id)) {
+    writeProgress(null);
+    return null;
+  }
+  return value;
+}
+
 const storageKey = 'movemate.row.v1';
 const preferenceKey = 'movemate.preferences.v1';
 

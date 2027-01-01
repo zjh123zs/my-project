@@ -38,6 +38,7 @@ class Session {
 
   resume(now) {
     if (!this.paused || this.result) return;
+    if (this.preparing) this.elapsed = 0;
     this.origin = now - this.elapsed;
     this.paused = false;
   }

@@ -29,6 +29,12 @@ let playing = !reduced, previewRate = 1, previewTime = 0, last = performance.now
 const START_CLICK_GUARD_MS = 350;
 let startedAt = -Infinity;
 let recordSaved = false;
+let trainingId, nextCheckpoint;
+function checkpoint() {
+  // Keep elapsed time only. A new WebView has a different performance.now() origin.
+  nextCheckpoint = session.elapsed + 5000;
+  writeProgress({id:trainingId, motion, seconds, elapsed:session.elapsed});
+}
 let pendingDeparture = null;
 const set = (selector, value) => {
   const node = $(selector);
@@ -140,7 +146,7 @@ function save() {
       summary = '中断已保存，不计打卡 · ';
     }
   }
-  set('#note', summary+'次数按引导节拍计算');
+  set('#note', summary+'按完整节拍计次');
   if (!recordSaved) {
     const errors = {
       corrupt:'历史格式异常，本组未保存。可在历史记录中确认清空后重试。',
@@ -153,39 +159,44 @@ function save() {
   return recordSaved;
 }
 
-function showHistory() {
-  const {state, rows, invalid} = readHistory();
-  const messages = {
-    empty:'暂无记录，完成一组后就能在这里看到。',
-    ok:'仅保存在本机。次数按完整引导节拍计算。',
-    partial:'有 ' + invalid + ' 条异常记录已保留，暂时无法显示。',
-    corrupt:'历史格式异常，原记录已保留。如需重新记录，可确认清空全部训练记录。',
-    unavailable:'无法读取本机记录，请检查存储权限后重新打开。'
-  };
-  set('#modalTitle','训练记录');
-  $('#clear').hidden = state === 'empty' || state === 'unavailable';
-  renderEntries(rows,messages[state]);
-}
-
-function renderEntries(rows,message) {
-  const details = $('#details');
+function renderEntries(rows, grouped, showState = true) {
+  const details = $('#entries');
   details.replaceChildren();
-  details.textContent = message;
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  let previousDay = '';
   for (const item of rows) {
     const row = document.createElement('div');
     const label = document.createElement('div');
     const info = document.createElement('b');
     const date = document.createElement('small');
     row.className = 'entry';
+    row.dataset.result = item.result;
     const name = Object.prototype.hasOwnProperty.call(exercises,item.motion)
       ? exercises[item.motion].name : '未知动作';
-    label.textContent = name + ' · ' + item.result;
-    date.textContent = new Date(item.at).toLocaleString('zh-CN',{hour12:false});
+    label.textContent = name;
+    if (showState) {
+      const badge = document.createElement('span');
+      badge.className = 'statusTag';
+      badge.textContent = '已' + item.result;
+      label.append(badge);
+    }
+    const when = new Date(item.at);
+    const day = when.toLocaleDateString('zh-CN', {year:'numeric', month:'long', day:'numeric'});
+    if (grouped && previousDay !== day) {
+      const key = when.toDateString();
+      row.dataset.day = key === today.toDateString() ? '今天'
+        : key === yesterday.toDateString() ? '昨天' : day;
+    }
+    previousDay = day;
+    date.textContent = when.toLocaleTimeString('zh-CN', {hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
     label.append(date);
     const count = recordedCount(item);
-    info.textContent = '有效时长 ' + asClock(Math.floor(item.ms/1000)) +
-      '\n本组引导 ' + (count === null ? '次数未知' : count + ' 次');
-    row.append(label,info);
+    const duration = document.createElement('span');
+    duration.textContent = '跟练时长 ' + asClock(Math.floor(item.ms/1000));
+    info.textContent = '本组引导 ' + (count === null ? '次数未知' : count + ' 次');
+    row.append(label, info, duration);
     details.append(row);
   }
 }
@@ -205,12 +216,13 @@ function settle() {
   if (record) return;
   window.testRecorder?.event('training_result',session.result,{active_ms:session.active,reps:session.reps});
   if (session.result==='取消') {
+    writeProgress(null);
     playing=false;
     returnToPreview();
     syncScreen();
     return;
   }
-  record = session.toRecord(motion, crypto.randomUUID?.() || Date.now()+'-'+Math.random(), Date.now());
+  record = session.toRecord(motion, trainingId, Date.now());
   recordSaved = false;
   window.scrollTo(0,0);
   page('result');
@@ -218,7 +230,9 @@ function settle() {
   $('.stage').classList.add('settled');
   set('#title',done?'训练完成':'提前结束');
   set('#status',exercise.name);
-  set('#cue',done?'完成本组':'本组已停止');
+  set('#resultMotion', exercise.name);
+  set('#resultState', done ? '已完成' : '已中断');
+  $('#resultState').dataset.result = record.result;
   if (done) {
     completedSets++;
     coach('happy',completedSets===1?'这一组完成啦，真棒！':'第 '+completedSets+' 组完成啦，击掌！');
@@ -233,16 +247,28 @@ function settle() {
   $('#primary use').setAttribute('href','#play');
   $('#records').hidden = false;
   save();
+  writeProgress(null);
 }
 function update(now) {
   if (!session || record) return;
   session.tick(now);
   const {preparing,elapsed,active,target,paused,reps,goal,result} = session;
+  if (!result && !paused && elapsed >= nextCheckpoint) checkpoint();
+  if (document.body.dataset.preparing !== String(preparing)) {
+    document.body.dataset.preparing = String(preparing);
+    $('#countdown').hidden = !preparing;
+    $('#stats').hidden = preparing;
+    set('#secondary', preparing ? '取消准备' : '结束跟练');
+  }
+  if (preparing) {
+    $('#countdown').dataset.paused = String(paused);
+    set('#countdown', paused ? '已暂停' : String(Math.ceil((PREP-elapsed)/1000)));
+  }
   window.testRecorder?.training(preparing,paused,active,reps);
   const pose = paint(active);
   if (!reduced && !paused) buddy.style.setProperty('--beat',String((1-Math.cos(2*Math.PI*active/session.beat))/2));
   set('#status',paused?'已暂停':preparing?'准备中':'跟练中');
-  if (!result) set('#cue',paused?'已暂停':preparing?'准备 · '+Math.ceil((PREP-elapsed)/1000):pose);
+  if (!result) set('#cue',paused ? (preparing ? '继续后重新倒数 3 秒' : '已暂停') : preparing ? '准备好，跟我一起动' : pose);
   set('#timeLabel',preparing?'准备倒计时':'剩余时间');
   set('#time',result?asClock(Math.floor(active/1000)):asClock(Math.ceil((preparing?PREP-elapsed:target-active)/1000)));
   if ($('#count').dataset.reps !== String(reps)) {
@@ -257,7 +283,18 @@ function update(now) {
   if ($('#primary use').getAttribute('href')!==icon) $('#primary use').setAttribute('href',icon);
   if (result) settle();
 }
-function start() {
+// WebView can show a focus ring on return even after a touch-only interaction.
+let keyboardNavigation = false;
+document.addEventListener('pointerdown', () => { keyboardNavigation = false; }, true);
+document.addEventListener('keydown', event => {
+  if (['Tab','Enter',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) {
+    keyboardNavigation = true;
+  }
+}, true);
+function releaseTouchFocus() {
+  if (!keyboardNavigation && document.activeElement === primary) primary.blur();
+}
+function start(progress = null) {
   if (modal.open || primary.disabled || (session && !record)) return;
   startedAt = performance.now();
   page('training');
@@ -265,9 +302,18 @@ function start() {
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = true;
   window.scrollTo(0,0);
-  primary.focus({preventScroll:true});
+  if (keyboardNavigation) primary.focus({preventScroll:true});
+  else releaseTouchFocus();
   session = new Session(seconds,startedAt,exercise.beat);
-  window.testRecorder?.event('training_start',motion,{duration_s:seconds});
+  trainingId = progress?.id || crypto.randomUUID?.() || Date.now()+'-'+Math.random();
+  if (progress) {
+    session.elapsed = progress.elapsed;
+    session.paused = true;
+    startedAt = -Infinity;
+  } else {
+    window.testRecorder?.event('training_start',motion,{duration_s:seconds});
+  }
+  checkpoint();
   record = null;
   recordSaved = false;
   $('#count').dataset.reps = '';
@@ -279,6 +325,7 @@ function start() {
   update(performance.now());
 }
 function resetTrainingView() {
+  $('#countdown').hidden = true;
   clearTimeout(restTimer);
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = false;
@@ -304,6 +351,7 @@ function returnToPreview() {
 function pause() {
   if (!session || record) return;
   session.pause(performance.now());
+  if (!session.result) checkpoint();
   update(performance.now());
 }
 function promptFor(type) {
@@ -317,13 +365,11 @@ function promptFor(type) {
   }
   window.testRecorder?.event('dialog_open',type);
   promptType = type;
-  $('#clear').hidden=true;
-  $('#confirm').hidden = type==='history';
-  if (type==='history') {
-    showHistory();
-  } else if (type==='clear') {
+  modal.dataset.kind = type;
+  $('#confirm').hidden=false;
+  if (type==='clear') {
     set('#modalTitle','确定清空全部训练记录？');
-    set('#details','本机已完成、已中断和无法显示的训练记录都会删除，无法撤销。运动天数会归零，个人资料、伙伴和偏好会保留。');
+    set('#details','已完成、已中断及异常记录都将删除，无法撤销。资料、伙伴和偏好会保留。');
     set('#cancel','取消');
     set('#end','确认清空');
   } else if (type==='resetPreferences') {
@@ -337,10 +383,10 @@ function promptFor(type) {
     set('#cancel','返回结果，重试保存');
     set('#end','放弃记录并离开');
   } else {
-    set('#end','确认结束');
-    set('#modalTitle','结束本次训练？');
-    set('#details',session.preparing?'还在准备中，退出不会生成训练记录。':'当前进度已暂停。现在结束将记为中断，只保留有效跟练时间与完整引导次数。');
-    set('#cancel',wasRunning?'继续训练':'返回暂停页');
+    set('#end',session.preparing ? '确认退出' : '确认结束');
+    set('#modalTitle',session.preparing ? '确定退出准备？' : '结束本次训练？');
+    set('#details',session.preparing?'本次不会产生运动记录。':'当前进度已暂停。现在结束将记为中断，只保留有效跟练时间与完整引导次数。');
+    set('#cancel',wasRunning ? (session.preparing ? '重新准备' : '继续训练') : '返回暂停页');
   }
   if (!modal.open) modal.showModal();
   modal.scrollTop=0;
@@ -354,8 +400,9 @@ function closeDialog(quit=false) {
       if (!clearHistory()) { set('#details','清空失败，请检查存储权限后重试。'); return; }
       renderCalendar();
       if (recordSaved) set('#note','训练记录已清空');
+      recordFilter = '';
+      showHistory();
     }
-    return promptFor('history');
   }
   modal.close();
   const type = promptType;
@@ -373,7 +420,7 @@ function closeDialog(quit=false) {
   }
   syncScreen();
 }
-$('#records').onclick = ()=>promptFor('history');
+$('#records').onclick = () => openJournal();
 $('#close').onclick = $('#cancel').onclick = ()=>closeDialog();
 $('#end').onclick = ()=>closeDialog(true);
 modal.oncancel = e=>{ e.preventDefault(); closeDialog(); };
@@ -450,6 +497,7 @@ if (screenBridge) {
     const data = event && event.data;
     if (data === 'PAUSE') { window.testRecorder?.event('app_background'); interrupt(); }
     else if (data === 'FOREGROUND') {
+      if (session?.paused && !record) releaseTouchFocus();
       window.testRecorder?.event('app_foreground');
       lastScreenState = null;
       syncScreen();
@@ -469,6 +517,7 @@ if (screenBridge) {
   else document.addEventListener('DOMContentLoaded', startScreenBridge, {once:true});
 }
 function interrupt() {
+  if (session && !record) releaseTouchFocus();
   if (!session && playing && !$('main').hidden && !primary.disabled) {
     playing=false;
     showPreview();

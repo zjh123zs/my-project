@@ -5,6 +5,9 @@ const partners = {
 };
 function page(name) {
   document.body.dataset.screen=name;
+  $('#phaseBack').hidden = !['profile','training'].includes(name);
+  $('#profileTitle').hidden = name !== 'profile';
+  if (name !== 'training') delete document.body.dataset.preparing;
   window.testRecorder?.event('page',name);
   $('#preferences').hidden=name!=='preferences';
   $('#welcome').hidden=name!=='welcome';
@@ -14,6 +17,7 @@ function page(name) {
   $('#title').hidden=$('main').hidden;
   $('#backHome').hidden=name!=='preview';
   $('#accountEntry').hidden=name!=='home';
+  $('#journal').hidden=name!=='journal';
   $('#account').hidden=name!=='account';
   $('#accountEdit').hidden=name!=='accountEdit';
   $('#records').hidden=name!=='result';
@@ -46,6 +50,7 @@ function renderPartner() {
   document.querySelectorAll('#avatars button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===draft)));
   if (!saved) set('#skip', '跳过昵称，使用「'+partners[draft][0]+'」');
   set('#greeting',nick.value.trim()||partners[draft][0]);
+  nick.placeholder = partners[draft][0] + '  ✎';
   const tooLong=Array.from(nick.value.trim()).length>12;
   $('#saveProfile').disabled=tooLong;
   set('#limit',tooLong?'昵称过长，请缩短至 12 个字符以内':'最多 12 个字符，仅保存在本机');
@@ -218,7 +223,9 @@ function openExercise(id) {
 function handleBack() {
   if(window.testRecorder?.closePanel()) return true;
   window.testRecorder?.event('system_back');
-  if (modal.open) closeDialog();
+  if ($('#areas').open) $('#areas').close();
+  else if (modal.open) closeDialog();
+  else if (document.body.dataset.screen==='journal') closeJournal();
   else if (document.body.dataset.screen==='accountEdit') openAccount();
   else if (document.body.dataset.screen==='account') openLanding();
   else if (document.body.dataset.screen==='preferences') backFromPreferences();
@@ -231,6 +238,7 @@ function handleBack() {
 for (const [id,[name]] of Object.entries(partners)) {
   const b=document.createElement('button');
   b.dataset.id=id;
+  b.setAttribute('aria-label', name);
   b.innerHTML=friend(id,'')+name;
   b.onclick=()=>{draft=id;renderPartner()};
   $('#avatars').append(b);
@@ -350,19 +358,46 @@ $('#skipWelcome').onclick=()=>{
   skipNickname=true;
   applyPreferences({},'skipped');
 };
-$('#filter').onchange=()=>{
-  const filter=$('#filter').value;
-  document.querySelectorAll('[data-task]').forEach(card=>card.hidden=!!filter && card.dataset.task!==filter);
+const areaLabels = { '':'全部部位', row:'肩背', calf:'小腿', side:'髋腿' };
+const areaPicker = $('#areas');
+const areaButton = $('#filter');
+areaButton.value = '';
+areaButton.onchange = () => {
+  const value = areaButton.value;
+  areaButton.textContent = areaLabels[value] + ' ⌄';
+  areaButton.setAttribute('aria-label', '按活动部位筛选，当前' + areaLabels[value]);
+  document.querySelectorAll('[data-task]').forEach(card => {
+    card.hidden = !!value && card.dataset.task !== value;
+  });
 };
+areaButton.onclick = () => {
+  const choices = $('#areaChoices');
+  choices.replaceChildren();
+  for (const [value, label] of Object.entries(areaLabels)) {
+    const option = document.createElement('button');
+    option.textContent = label;
+    option.setAttribute('aria-pressed', String(value === areaButton.value));
+    option.onclick = () => {
+      areaButton.value = value;
+      areaButton.onchange();
+      areaPicker.close();
+    };
+    choices.append(option);
+  }
+  areaPicker.showModal();
+};
+$('#areaCancel').onclick = () => areaPicker.close();
 nick.oninput=renderPartner;
 $('#editPartner').onclick=editPartner;
 $('#saveProfile').onclick=()=>finishProfile(false);
 $('#skip').onclick=()=>finishProfile(true);
 $('#backHome').onclick=openLanding;
+$('#phaseBack').onclick = () => handleBack();
 $('#replay').onclick=()=>{playing=true;previewTime=0;last=performance.now();showPreview()};
 $('#license').onclick=async()=>{
   promptType='license';
-  $('#clear').hidden=$('#confirm').hidden=true;
+  modal.dataset.kind='license';
+  $('#confirm').hidden=true;
   set('#modalTitle','动作绘制与授权');
   set('#details','FebruarySea Workout Motion · PolyForm Noncommercial 1.0.0 · 详见随包 ATTRIBUTION.txt');
   modal.showModal();
@@ -375,3 +410,9 @@ $('#license').onclick=async()=>{
 if (!saved && readHistory().rows.length) saved = {partnerId:'cat',nickname:'',setup:'skipped'};
 seconds = defaultSeconds();
 if (saved) openLanding(); else page('welcome');
+const unfinished = !primary.disabled && readProgress();
+if (unfinished) {
+  updateTodayTime(unfinished.seconds);
+  openExercise(unfinished.motion);
+  if (!primary.disabled) start(unfinished);
+}
