@@ -29,6 +29,12 @@ let playing = !reduced, previewRate = 1, previewTime = 0, last = performance.now
 const START_CLICK_GUARD_MS = 350;
 let startedAt = -Infinity;
 let recordSaved = false;
+let trainingId, nextCheckpoint;
+function checkpoint() {
+  // Keep elapsed time only. A new WebView has a different performance.now() origin.
+  nextCheckpoint = session.elapsed + 5000;
+  writeProgress({id:trainingId, motion, seconds, elapsed:session.elapsed});
+}
 let pendingDeparture = null;
 const set = (selector, value) => {
   const node = $(selector);
@@ -210,12 +216,13 @@ function settle() {
   if (record) return;
   window.testRecorder?.event('training_result',session.result,{active_ms:session.active,reps:session.reps});
   if (session.result==='取消') {
+    writeProgress(null);
     playing=false;
     returnToPreview();
     syncScreen();
     return;
   }
-  record = session.toRecord(motion, crypto.randomUUID?.() || Date.now()+'-'+Math.random(), Date.now());
+  record = session.toRecord(motion, trainingId, Date.now());
   recordSaved = false;
   window.scrollTo(0,0);
   page('result');
@@ -240,11 +247,13 @@ function settle() {
   $('#primary use').setAttribute('href','#play');
   $('#records').hidden = false;
   save();
+  writeProgress(null);
 }
 function update(now) {
   if (!session || record) return;
   session.tick(now);
   const {preparing,elapsed,active,target,paused,reps,goal,result} = session;
+  if (!result && !paused && elapsed >= nextCheckpoint) checkpoint();
   if (document.body.dataset.preparing !== String(preparing)) {
     document.body.dataset.preparing = String(preparing);
     $('#countdown').hidden = !preparing;
@@ -274,7 +283,18 @@ function update(now) {
   if ($('#primary use').getAttribute('href')!==icon) $('#primary use').setAttribute('href',icon);
   if (result) settle();
 }
-function start() {
+// WebView can show a focus ring on return even after a touch-only interaction.
+let keyboardNavigation = false;
+document.addEventListener('pointerdown', () => { keyboardNavigation = false; }, true);
+document.addEventListener('keydown', event => {
+  if (['Tab','Enter',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) {
+    keyboardNavigation = true;
+  }
+}, true);
+function releaseTouchFocus() {
+  if (!keyboardNavigation && document.activeElement === primary) primary.blur();
+}
+function start(progress = null) {
   if (modal.open || primary.disabled || (session && !record)) return;
   startedAt = performance.now();
   page('training');
@@ -282,9 +302,18 @@ function start() {
   $('.stage').classList.remove('settled');
   $('#backHome').hidden = $('#slow').hidden = true;
   window.scrollTo(0,0);
-  primary.focus({preventScroll:true});
+  if (keyboardNavigation) primary.focus({preventScroll:true});
+  else releaseTouchFocus();
   session = new Session(seconds,startedAt,exercise.beat);
-  window.testRecorder?.event('training_start',motion,{duration_s:seconds});
+  trainingId = progress?.id || crypto.randomUUID?.() || Date.now()+'-'+Math.random();
+  if (progress) {
+    session.elapsed = progress.elapsed;
+    session.paused = true;
+    startedAt = -Infinity;
+  } else {
+    window.testRecorder?.event('training_start',motion,{duration_s:seconds});
+  }
+  checkpoint();
   record = null;
   recordSaved = false;
   $('#count').dataset.reps = '';
@@ -322,6 +351,7 @@ function returnToPreview() {
 function pause() {
   if (!session || record) return;
   session.pause(performance.now());
+  if (!session.result) checkpoint();
   update(performance.now());
 }
 function promptFor(type) {
@@ -467,6 +497,7 @@ if (screenBridge) {
     const data = event && event.data;
     if (data === 'PAUSE') { window.testRecorder?.event('app_background'); interrupt(); }
     else if (data === 'FOREGROUND') {
+      if (session?.paused && !record) releaseTouchFocus();
       window.testRecorder?.event('app_foreground');
       lastScreenState = null;
       syncScreen();
@@ -486,6 +517,7 @@ if (screenBridge) {
   else document.addEventListener('DOMContentLoaded', startScreenBridge, {once:true});
 }
 function interrupt() {
+  if (session && !record) releaseTouchFocus();
   if (!session && playing && !$('main').hidden && !primary.disabled) {
     playing=false;
     showPreview();

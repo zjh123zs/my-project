@@ -410,3 +410,9 @@ $('#license').onclick=async()=>{
 if (!saved && readHistory().rows.length) saved = {partnerId:'cat',nickname:'',setup:'skipped'};
 seconds = defaultSeconds();
 if (saved) openLanding(); else page('welcome');
+const unfinished = !primary.disabled && readProgress();
+if (unfinished) {
+  updateTodayTime(unfinished.seconds);
+  openExercise(unfinished.motion);
+  if (!primary.disabled) start(unfinished);
+}

@@ -44,9 +44,10 @@ android {
         versionCode = 9
         versionName = '0.5.4'
         if (preview && !study) {
-            applicationId = 'cn.movemate.course.preview2'
-            manifestPlaceholders.appLabel = '动小伴·预览2'
-            versionName = '0.5.4-preview.2'
+            def revision = providers.gradleProperty("previewRevision").getOrElse("2").toInteger()
+            applicationId = "cn.movemate.course.preview${revision}"
+            manifestPlaceholders.appLabel = "动小伴·预览${revision}"
+            versionName = "0.5.4-preview.${revision}"
         }
     }
 

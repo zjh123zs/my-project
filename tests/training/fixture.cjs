@@ -120,6 +120,7 @@ function boot({store = new Map(), skipWelcome = true, date = Date} = {}) {
   const click = id => node(`#${id}`).onclick();
   return {
     node, document, run, events, messages, advance, click, store,
+    dispatch: (type, event) => listeners.get(type)?.forEach(callback => callback(event)),
     screen: () => document.body.dataset.screen,
     native: data => bridgeListeners.forEach(callback => callback({ data })),
     openExercise(id, seconds = 60) {
